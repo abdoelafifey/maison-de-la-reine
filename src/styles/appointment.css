@@ -1,0 +1,80 @@
+/* request an appointment */
+.booking{--bar:86px}
+#book{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;padding-top:var(--bar);padding-bottom:clamp(64px,10svh,144px)}
+
+/* the picture of what will be seen, in the same 4:5 frame as the product pages */
+.scene{--foot:clamp(20px,3.4svh,40px);position:sticky;top:var(--bar);padding:12px 0 var(--foot) var(--pad)}
+.shots{position:relative;overflow:hidden;background:#04140f;aspect-ratio:4/5;width:min(calc((max(100svh - var(--bar),520px) - 12px - var(--foot)) * .8),calc(48vw - var(--pad)))}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.shots img.on{opacity:1}
+.scene figcaption{position:absolute;left:var(--pad);right:0;bottom:var(--foot);padding:72px 28px 24px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:var(--ivory)}
+.scene figcaption span{display:block;font-family:var(--title);font-size:clamp(22px,1.9vw,30px);line-height:1.2}
+.scene figcaption small{display:block;font-size:15px;color:var(--rose-lt)}
+.scene [hidden]{display:none}
+
+.sheet{width:100%;max-width:calc(960px + clamp(32px,5vw,96px) + var(--pad));padding:clamp(36px,6svh,80px) var(--pad) 0 clamp(32px,5vw,96px)}
+.sheet [hidden]{display:none}
+.sheet h1{font-size:clamp(36px,3.8vw,68px);margin-bottom:14px}
+.offline{margin-top:24px;padding:16px 0;border-block:1px solid rgba(80,2,15,.28);color:var(--wine);font-size:16px}
+
+#request fieldset{border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:8px;margin-top:44px;min-width:0}
+#request legend{float:left;width:100%;grid-column:1/-1;font-family:var(--title);font-size:clamp(24px,2vw,30px);line-height:1.3;color:var(--wine)}
+.key{grid-column:1/-1;font-size:14px;opacity:.75;margin-bottom:8px}
+.field{min-width:0;padding-top:12px}
+.field.wide{grid-column:1/-1}
+.field label{display:flex;gap:6px;align-items:baseline;font-size:14px;letter-spacing:.02em}
+.field label i{font-style:normal;color:var(--wine)}
+.field label small{margin-left:auto;font-size:13px;opacity:.68}
+.field input,.field select,.field textarea{display:block;width:100%;min-width:0;min-height:50px;padding:10px 0;font-size:17px;line-height:1.5;border-bottom:1px solid rgba(0,0,0,.42);transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;appearance:none;color-scheme:light;text-align:left}
+.field input::-webkit-date-and-time-value{text-align:left}
+.field textarea{resize:vertical;min-height:96px}
+.field select{cursor:pointer;text-overflow:ellipsis;padding-right:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350020F' stroke-width='1.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center/22px no-repeat}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#000}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--wine);box-shadow:0 1px 0 var(--wine)}
+.error{min-height:24px;padding-top:4px;font-size:14px;line-height:1.45;color:#a3001e}
+.field.bad input{border-color:#a3001e;box-shadow:0 1px 0 #a3001e}
+/* on phones the chosen picture travels with the choice, in the emblem's frame */
+.medal{display:none}
+.choose{padding-bottom:16px}
+
+.problem{color:#a3001e;font-size:15px;margin-top:20px}
+.problem:empty{margin:0}
+#request .btn{margin-top:24px;min-width:240px;background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+#request .btn:hover:not(:disabled){color:#23100b;border-color:var(--rose)}
+#request .btn:disabled{cursor:progress}
+#request .btn:disabled::before{display:none}
+.sheet .note{font-size:14px;margin-top:18px;opacity:.8}
+.sheet .note .link{font-size:14px;margin-left:6px}
+
+#received{padding-top:clamp(8px,4svh,56px);animation:answer .6s}
+#received:focus{outline:0}
+#received .mark{width:76px;height:78px;fill:var(--wine);margin-bottom:28px}
+#received h2{font-size:clamp(34px,3.6vw,62px);margin-bottom:18px}
+#received strong{font-weight:400;color:var(--wine);overflow-wrap:anywhere}
+#received dl{margin:36px 0;border-top:1px solid rgba(80,2,15,.28)}
+#received dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(80,2,15,.28)}
+#received dt{font-family:var(--title);font-size:19px;color:var(--wine);line-height:1.5}
+#received dd{font-size:16px;overflow-wrap:anywhere;white-space:pre-line}
+#received .btn{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+#received .btn:hover{color:#23100b;border-color:var(--rose)}
+
+/* narrow screens, and phones turned on their side */
+@media(max-width:900px),(orientation:landscape) and (max-height:500px){
+  .booking{--bar:70px}
+  #book{grid-template-columns:minmax(0,1fr);padding-bottom:72px}
+  .scene{display:none}
+  .sheet{max-width:680px;margin:0 auto;padding:28px var(--pad) 0}
+  .sheet h1{font-size:clamp(34px,9.4vw,56px)}
+  #request fieldset{margin-top:36px}
+  .choose{display:flex;gap:18px;align-items:center}
+  .choose>div{flex:1;min-width:0}
+  .medal{display:block;flex:none;width:66px;aspect-ratio:100/133.2}
+  .medal span{display:block;width:100%;height:100%;overflow:hidden;clip-path:url(#frame);background:#000}
+  .medal img{width:100%;height:100%;object-fit:cover}
+}
+@media(max-width:600px){
+  #request fieldset{grid-template-columns:minmax(0,1fr)}
+  #request .btn{width:100%}
+  #received dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){.shots img,#received{transition:none;animation:none}}

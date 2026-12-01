@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Request an appointment | Maison de La Reine</title>
+<meta name="description" content="Request an appointment at Maison de La Reine. Our team contacts you to arrange your visit.">
+</head>
+<body class="booking">
+<!--@defs-->
+
+<!--@header-->
+
+<main>
+<section id="book" class="paper" data-head="light" aria-labelledby="bkTitle">
+  <figure class="scene">
+    <div class="shots"></div>
+    <figcaption hidden><span></span><small></small></figcaption>
+  </figure>
+
+  <div class="sheet">
+    <h1 id="bkTitle">Request an appointment.</h1>
+    <p class="lead">Tell us who you are and what you would like to see.</p>
+    <p class="offline">Appointments are not confirmed online. Our team will contact you to arrange your visit.</p>
+
+    <form id="request" novalidate>
+      <fieldset>
+        <legend>Your details</legend>
+        <p class="key"><span aria-hidden="true">*</span> Required</p>
+        <div class="field wide">
+          <label for="fName">Full name <i aria-hidden="true">*</i></label>
+          <input id="fName" name="name" autocomplete="name" required maxlength="100" aria-describedby="eName">
+          <p class="error" id="eName"></p>
+        </div>
+        <div class="field">
+          <label for="fEmail">Email address <i aria-hidden="true">*</i></label>
+          <input id="fEmail" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="eEmail">
+          <p class="error" id="eEmail"></p>
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone number <i aria-hidden="true">*</i></label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" required maxlength="30" aria-describedby="ePhone">
+          <p class="error" id="ePhone"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your visit</legend>
+        <div class="field wide choose">
+          <span class="medal" aria-hidden="true"><span><img alt=""></span></span>
+          <div>
+            <label for="fInterest">Creation or collection of interest</label>
+            <select id="fInterest" name="interest"><option value="">Not sure yet</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fDate">Preferred date <small>Optional</small></label>
+          <input id="fDate" name="date" type="date" aria-describedby="eDate">
+          <p class="error" id="eDate"></p>
+        </div>
+        <div class="field">
+          <label for="fTime">Preferred time <small>Optional</small></label>
+          <input id="fTime" name="time" type="time">
+        </div>
+        <div class="field wide">
+          <label for="fMessage">Message <small>Optional</small></label>
+          <textarea id="fMessage" name="message" rows="3" maxlength="1500"></textarea>
+        </div>
+      </fieldset>
+
+      <p class="problem" id="problem" role="alert"></p>
+      <button class="btn" type="submit">Send request</button>
+      <p class="note">We use these details to arrange your visit. <a class="link" href="#p" data-page="Privacy Policy">Privacy Policy</a></p>
+    </form>
+
+    <div id="received" hidden tabindex="-1" aria-labelledby="rcTitle">
+      <svg class="mark" viewBox="1218 366 222 224" aria-hidden="true"></svg>
+      <h2 id="rcTitle">Your request has been received.</h2>
+      <p class="lead">This is not a confirmed appointment. Our team will contact you to arrange your visit, and an acknowledgment will be sent to <strong id="rcEmail"></strong>.</p>
+      <dl></dl>
+      <div class="row"><a class="btn" href="index.html#creations">View the creations</a><a class="link" href="index.html">Return home</a></div>
+      <p class="note">Prototype: nothing has been sent or saved.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--@footer-->
+
+<div id="toast" role="status"></div>
+
+<script type="module" src="/src/appointment.js"></script>
+</body>
+</html>

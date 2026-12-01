@@ -21,7 +21,7 @@ export function initCreation(viewer) {
   // the creation travels with the request, so the saved record names it
   const about = reference && reference !== 'To be supplied' ? `${name} (${reference})` : name;
   $('#ask').dataset.page = `General inquiry, subject: ${about}`;
-  $('#visitPiece').dataset.page = `Request an appointment, with ${about} selected`;
+  $('#visitPiece').href = `appointment.html?c=${slug(name)}`;
 
   const slides = $('.slides'), thumbs = $('.thumbs');
   slides.innerHTML = gallery.map((g, i) => `<button class="slide" style="--bg:${g.bg || '#000'}" aria-label="Enlarge: ${g.alt}"><img src="${g.image}" alt="${g.alt}" ${i ? ' loading="lazy"' : ''}></button>`).join('');

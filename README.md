@@ -34,3 +34,8 @@ CMS wiring, the other pages, real URLs and SEO, and testing on real devices.
 
 ## Deployment
 The repository is connected to Vercel (project maison-de-la-reine). A push to `main` publishes to https://maison-de-la-reine.vercel.app; other branches get preview deployments.
+
+## Request an appointment
+- `appointment.html` (BRD-C1-040 to 045). `?c=<creation slug>` or `?house=<collection slug>` fills in the interest (AP-021).
+- Required fields: name, email, phone. Interest, date, time and message are optional.
+- Front end only: saving the record, notifying staff and the acknowledgment email (BRD-C1-046 to 048) are not built.

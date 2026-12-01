@@ -1,6 +1,6 @@
 // Choosing what to see: the picture follows, and the request starts with it filled in
 import { $, $$ } from '../util.js';
-import { collections, visit } from '../data.js';
+import { collections, visit, slug } from '../data.js';
 
 export function initAppointment() {
   const root = $('#appointment'), holder = $('.ph', root), chips = $('.chips', root), book = $('#book');
@@ -17,6 +17,6 @@ export function initAppointment() {
       img.classList.toggle('on', on);
       img.setAttribute('aria-hidden', !on);
     });
-    book.dataset.page = chosen ? `Request an appointment, with The House of ${chosen.name} selected` : 'Request an appointment';
+    book.href = chosen ? `appointment.html?house=${slug(chosen.name)}` : 'appointment.html';
   });
 }

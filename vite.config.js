@@ -23,5 +23,5 @@ export default defineConfig({
   plugins: [partials, ...(page ? [viteSingleFile()] : [])],
   build: page
     ? { outDir: `dist-single/${page}`, rollupOptions: { input: `${page}.html` } }
-    : { rollupOptions: { input: { home: 'index.html', creation: 'creation.html' } } },
+    : { rollupOptions: { input: { home: 'index.html', creation: 'creation.html', appointment: 'appointment.html' } } },
 });
