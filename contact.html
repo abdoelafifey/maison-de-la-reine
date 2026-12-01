@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact us | Maison de La Reine</title>
+<meta name="description" content="Contact Maison de La Reine: store details, opening hours and general inquiries.">
+</head>
+<body class="booking contact">
+<!--@defs-->
+
+<!--@header-->
+
+<main>
+<section id="contact" class="paper" data-head="light" aria-labelledby="ctTitle">
+  <div class="sheet intro" data-before>
+    <h1 id="ctTitle">Contact us.</h1>
+    <p class="lead">Ask about a creation, a collection or a visit to the Maison.</p>
+  </div>
+
+  <aside class="store" aria-labelledby="stTitle">
+    <div class="card">
+      <svg class="mark" viewBox="1218 366 222 224" aria-hidden="true"></svg>
+      <h2 id="stTitle">Visit the Maison</h2>
+      <dl>
+        <div><dt>Address</dt><dd data-store="address">To be supplied</dd></div>
+        <div><dt>Opening hours</dt><dd data-store="hoursText">To be supplied</dd></div>
+        <div><dt>Telephone</dt><dd data-store="phone">To be supplied</dd></div>
+        <div><dt>Email</dt><dd data-store="email">To be supplied</dd></div>
+      </dl>
+      <p class="see">To see a creation in person, <a class="link" id="visitStore" href="appointment.html">request an appointment</a></p>
+    </div>
+  </aside>
+
+  <div class="sheet">
+    <form id="request" novalidate>
+      <fieldset>
+        <legend>Send an inquiry</legend>
+        <p class="key"><span aria-hidden="true">*</span> Required</p>
+        <div class="about wide" id="about" hidden>
+          <span class="medal" aria-hidden="true"><span><img alt=""></span></span>
+          <p><strong></strong><small></small></p>
+          <button type="button" class="link">Remove</button>
+        </div>
+        <div class="field wide">
+          <label for="fName">Full name <i aria-hidden="true">*</i></label>
+          <input id="fName" name="name" autocomplete="name" required maxlength="100" aria-describedby="eName">
+          <p class="error" id="eName"></p>
+        </div>
+        <div class="field">
+          <label for="fEmail">Email address <i aria-hidden="true">*</i></label>
+          <input id="fEmail" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="eEmail">
+          <p class="error" id="eEmail"></p>
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone number <small>Optional</small></label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="ePhone">
+          <p class="error" id="ePhone"></p>
+        </div>
+        <div class="field wide">
+          <label for="fSubject">Subject <i aria-hidden="true">*</i></label>
+          <input id="fSubject" name="subject" required maxlength="150" aria-describedby="eSubject">
+          <p class="error" id="eSubject"></p>
+        </div>
+        <div class="field wide">
+          <label for="fMessage">Message <i aria-hidden="true">*</i></label>
+          <textarea id="fMessage" name="message" rows="5" required maxlength="1500" aria-describedby="eMessage"></textarea>
+          <p class="error" id="eMessage"></p>
+        </div>
+      </fieldset>
+
+      <p class="problem" id="problem" role="alert"></p>
+      <button class="btn" type="submit">Send inquiry</button>
+      <p class="note">We use these details to answer your inquiry. <a class="link" href="#p" data-page="Privacy Policy">Privacy Policy</a></p>
+    </form>
+
+    <div id="received" hidden tabindex="-1" aria-labelledby="rcTitle">
+      <svg class="mark" viewBox="1218 366 222 224" aria-hidden="true"></svg>
+      <h2 id="rcTitle">Your inquiry has been received.</h2>
+      <p class="lead">Our team will reply to you, and an acknowledgment will be sent to <strong id="rcEmail"></strong>.</p>
+      <dl></dl>
+      <div class="row"><a class="btn" href="index.html#creations">View the creations</a><a class="link" href="index.html">Return home</a></div>
+      <p class="note">Prototype: nothing has been sent or saved.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--@footer-->
+
+<div id="toast" role="status"></div>
+
+<script type="module" src="/src/contact.js"></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 // The appointment request (BRD-C1-040 to 045). What the visitor chooses is shown beside the form.
-// Prototype: nothing is sent or saved. The CMS record and the emails belong to the build.
 import { $, $$ } from '../util.js';
 import images from '../images.js';
 import { collections, products, slug, visit } from '../data.js';
 import { listPicker, datePicker, timePicker, longDate } from './pickers.js';
+import { wireForm, rules, required, value } from '../forms.js';
 
 export function initRequest() {
-  const form = $('#request'), select = $('#fInterest'), done = $('#received');
+  const select = $('#fInterest');
 
   // every choice carries its picture and, for a creation, the name that is saved with the request (AP-021)
   const houses = [...collections].reverse().map((c) => ({ value: `house:${slug(c.name)}`, label: `The House of ${c.name}`, under: '', image: c.image, focus: c.focus }));
@@ -53,59 +53,14 @@ export function initRequest() {
   datePicker($('#bDate'), $('#fDate'), 'Preferred date');
   timePicker($('#bTime'), $('#fTime'), 'Preferred time', visit.hours);
 
-  const rules = {
-    fName: (v) => (v ? '' : 'Enter your full name.'),
-    fEmail: (v) => (!v ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter an email address in the form name@example.com.'),
-    fPhone: (v) => (!v ? 'Enter your phone number.' : /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a phone number with at least 7 digits. You can start with + and the country code.'),
-  };
-  const check = (input) => {
-    const message = rules[input.id](input.value.trim(), input);
-    $(`#${input.getAttribute('aria-describedby')}`).textContent = message;
-    input.setAttribute('aria-invalid', !!message);
-    input.closest('.field').classList.toggle('bad', !!message);
-    return !message;
-  };
-  const checked = Object.keys(rules).map((id) => $(`#${id}`));
-  const problem = $('#problem');
-  checked.forEach((input) => {
-    // speak up when the field is left, and clear as soon as it is put right
-    input.addEventListener('blur', () => { if (input.value) check(input); });
-    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true' && check(input) && !$('.bad', form)) problem.textContent = ''; });
-  });
-
-  let sending = false;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (sending) return;
-    const wrong = checked.filter((input) => !check(input));
-    if (wrong.length) {
-      problem.textContent = wrong.length === 1 ? 'Check the highlighted field.' : `Check the ${wrong.length} highlighted fields.`;
-      wrong[0].focus();
-      return;
-    }
-    if (!navigator.onLine) { problem.textContent = 'Your request was not sent. Check your connection and try again.'; return; }
-    problem.textContent = '';
-    sending = true;
-    const button = $('button[type=submit]', form);
-    button.disabled = true; button.textContent = 'Sending';
-    setTimeout(() => {
-      const value = (id) => $(`#${id}`).value.trim();
+  wireForm({
+    checks: { fName: rules.name, fEmail: rules.email, fPhone: required('Enter your phone number.', rules.phone) },
+    failed: 'Your request was not sent. Check your connection and try again.',
+    rows: () => {
       const o = choices.find((c) => c.value === select.value) || any;
       const day = value('fDate') ? longDate(value('fDate')) : '';
-      const rows = [['Name', value('fName')], ['Phone', value('fPhone')], ['Interest', o.saved || o.label],
+      return [['Name', value('fName')], ['Phone', value('fPhone')], ['Interest', o.saved || o.label],
         ['Preferred time', [day, value('fTime')].filter(Boolean).join(', ')], ['Message', value('fMessage')]];
-      const list = $('dl', done);
-      list.replaceChildren(...rows.filter(([, v]) => v).map(([k, v]) => {
-        const row = document.createElement('div'), term = document.createElement('dt'), text = document.createElement('dd');
-        term.textContent = k; text.textContent = v; row.append(term, text);
-        return row;
-      }));
-      $('#rcEmail').textContent = value('fEmail');
-      $$('.sheet>h1, .sheet>.lead, .sheet>.offline').forEach((el) => { el.hidden = true; });
-      form.hidden = true; done.hidden = false;
-      $('.mark', done).innerHTML = $$('header .mk path').map((p) => `<path d="${p.getAttribute('d')}"/>`).join('');
-      done.focus({ preventScroll: true });
-      scrollTo({ top: 0 });
-    }, 900);
+    },
   });
 }

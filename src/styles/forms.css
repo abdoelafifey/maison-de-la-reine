@@ -1,4 +1,4 @@
-/* request an appointment */
+/* the two request forms: appointment and contact */
 .booking{--bar:86px}
 #book{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;padding-top:var(--bar);padding-bottom:clamp(64px,10svh,144px)}
 
@@ -42,7 +42,7 @@
 #request .btn:disabled{cursor:progress}
 #request .btn:disabled::before{display:none}
 .sheet .note{font-size:14px;margin-top:18px;opacity:.8}
-.sheet .note .link{font-size:14px;margin-left:6px}
+.sheet .note .link{font-size:14px;margin-left:6px;padding:0}
 
 #received{padding-top:clamp(8px,4svh,56px);animation:answer .6s}
 #received:focus{outline:0}

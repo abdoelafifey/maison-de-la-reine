@@ -19,8 +19,7 @@ export function initCreation(viewer) {
   houseLink.textContent = `The House of ${house}`;
   houseLink.dataset.page = `Collection details: ${house}`;
   // the creation travels with the request, so the saved record names it
-  const about = reference && reference !== 'To be supplied' ? `${name} (${reference})` : name;
-  $('#ask').dataset.page = `General inquiry, subject: ${about}`;
+  $('#ask').href = `contact.html?c=${slug(name)}`;
   $('#visitPiece').href = `appointment.html?c=${slug(name)}`;
 
   const slides = $('.slides'), thumbs = $('.thumbs');
