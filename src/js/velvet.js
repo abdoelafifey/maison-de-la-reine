@@ -1,5 +1,5 @@
 // WebGL layer: moving velvet and the rose-gold foil logo
-import velvetSrc from '../assets/velvet-wine.jpg';
+import velvetSrc from '../assets/velvet-wine.webp';
 import { logoSVG } from './logo.js';
 
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';

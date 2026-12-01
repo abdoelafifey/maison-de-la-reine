@@ -35,7 +35,7 @@
 .specs dd{font-size:16px;overflow-wrap:anywhere}
 
 /* other creations */
-#more{background:#071f19 url('../assets/velvet-green.jpg') center/cover;padding:clamp(72px,9vw,150px) var(--pad)}
+#more{background:#071f19 url('../assets/velvet-green.webp') center/cover;padding:clamp(72px,9vw,150px) var(--pad)}
 #more h2{margin-bottom:clamp(30px,4vw,60px);text-align:center}
 #more ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);max-width:1500px;margin:0 auto;text-align:center}
 #more .shot{display:block;aspect-ratio:4/5;overflow:hidden;background:#000;outline:1px solid rgba(217,179,165,.35);outline-offset:-12px;position:relative}

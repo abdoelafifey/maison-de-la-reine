@@ -22,7 +22,7 @@ h2{font-size:clamp(36px,5vw,78px);letter-spacing:-.005em}
 h3{font-size:clamp(24px,2.3vw,34px)}
 p{text-wrap:pretty}
 .lead{font-size:clamp(16px,1.25vw,19px);max-width:46ch}
-.paper{background:linear-gradient(rgba(243,242,241,.72),rgba(243,242,241,.72)),var(--ivory) url('../assets/paper.jpg');background-size:auto,640px}
+.paper{background:linear-gradient(rgba(243,242,241,.72),rgba(243,242,241,.72)),var(--ivory) url('../assets/paper.webp');background-size:auto,640px}
 .dark{color:var(--ivory)}
 .sec{position:relative;padding:clamp(96px,13vw,200px) var(--pad)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border:1px solid currentColor;font-size:15px;letter-spacing:.05em;position:relative;overflow:hidden;isolation:isolate;transition:color .45s,border-color .45s}
@@ -51,7 +51,7 @@ header sup{font-size:11px;margin-left:3px}
 #hero .stick{position:relative}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-#heroFallback{position:absolute;inset:0;background:url('../assets/velvet-wine.jpg') center/cover;display:none}
+#heroFallback{position:absolute;inset:0;background:url('../assets/velvet-wine.webp') center/cover;display:none}
 #heroFallback svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,78vw);fill:#e3c0b2}
 .no-gl #gl{display:none}.no-gl #heroFallback{display:block}
 #aperture{position:absolute;inset:0;clip-path:polygon(50% 50%,50% 50%,50% 50%);will-change:clip-path}
@@ -98,7 +98,7 @@ header sup{font-size:11px;margin-left:3px}
 .steps button[aria-current=true] i{height:3px;opacity:1;background:var(--rose)}
 
 /* vitrine */
-#vitrine{background:#071f19 url('../assets/velvet-green.jpg') center/cover;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:32px 0;text-align:center;overflow:hidden}
+#vitrine{background:#071f19 url('../assets/velvet-green.webp') center/cover;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:32px 0;text-align:center;overflow:hidden}
 #vitrine h2{padding:0 var(--pad);margin-bottom:clamp(18px,3svh,44px);font-size:clamp(32px,min(4.4vw,7svh),68px)}
 .case{--w:min(34vw,calc((100svh - 322px) * .8),520px);position:relative;height:calc(var(--w) * 1.25);touch-action:pan-y;cursor:grab;user-select:none}
 .case:active{cursor:grabbing}
@@ -152,7 +152,7 @@ header sup{font-size:11px;margin-left:3px}
 #craft .steps{position:absolute;z-index:2;right:var(--pad);bottom:clamp(36px,7vh,80px);margin:0}
 
 /* appointment */
-#appointment{display:grid;grid-template-columns:1.1fr 1fr;background:#2a030b url('../assets/velvet-wine.jpg') center/cover}
+#appointment{display:grid;grid-template-columns:1.1fr 1fr;background:#2a030b url('../assets/velvet-wine.webp') center/cover}
 #appointment .ph{min-height:min(92vh,860px);background:#04140f;position:relative;overflow:hidden}
 #appointment .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:0;transform:scale(1.06);transition:opacity .8s,transform 1.6s cubic-bezier(.2,.7,.2,1)}
 #appointment .ph img.on{opacity:1;transform:none}
@@ -211,7 +211,7 @@ legend{font-family:var(--title);font-size:clamp(21px,6vw,25px);line-height:1.25;
 
 /* footer: the end of the visit */
 main{position:relative;z-index:1;background:#000;border-bottom:1px solid var(--rose);box-shadow:0 30px 70px 10px rgba(0,0,0,.75)}
-footer{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(24px,4svh,44px) var(--pad) clamp(18px,2.6svh,28px);background:#1c0207 url('../assets/velvet-wine.jpg') center/cover;color:var(--ivory);isolation:isolate}
+footer{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(24px,4svh,44px) var(--pad) clamp(18px,2.6svh,28px);background:#1c0207 url('../assets/velvet-wine.webp') center/cover;color:var(--ivory);isolation:isolate}
 footer.under{position:sticky;bottom:0;z-index:0}
 .candle{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.45) 55%,rgba(0,0,0,.82))}
 .candle::before{content:"";position:absolute;inset:0;opacity:var(--flame,1);background:radial-gradient(ellipse min(620px,110vw) 440px at var(--x,50%) var(--y,22%),rgba(255,190,140,.19),transparent 70%)}
@@ -225,7 +225,7 @@ footer.lit .emblem path{fill-opacity:1;stroke-dashoffset:0;stroke-opacity:0}
 .houses li{flex:none;width:var(--mw)}
 .houses a{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.8svh,18px)}
 .art{position:relative;display:block;width:100%;aspect-ratio:100/133.2;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
-.face{position:absolute;inset:3.5%;clip-path:url(#frame);background:#103127 url('../assets/velvet-green.jpg') center/cover}
+.face{position:absolute;inset:3.5%;clip-path:url(#frame);background:#103127 url('../assets/velvet-green.webp') center/cover}
 .seal{position:absolute;left:18%;top:28%;width:64%;height:44%;fill:url(#foilG);transition:opacity .5s}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity .6s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none}

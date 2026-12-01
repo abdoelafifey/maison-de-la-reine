@@ -2,7 +2,7 @@
 
     npm install
     npm run dev      # local development
-    npm run build    # dist/index.html, a single file for client review
+    npm run build    # hosted site in dist/
 
 ## Structure
 - index.html            markup of every section
@@ -31,3 +31,6 @@ CMS wiring, the other pages, real URLs and SEO, and testing on real devices.
 - Shared header, footer and drawings are in `src/partials/`.
 - `npm run build` builds the hosted site into `dist/` (serve it over HTTP). `PAGE=index npx vite build` or `PAGE=creation npx vite build` makes a single-file copy in `dist-single/`.
 - "More creations" on the product page is an addition beyond the BRD.
+
+## Deployment
+The repository is connected to Vercel (project maison-de-la-reine). A push to `main` publishes to https://maison-de-la-reine.vercel.app; other branches get preview deployments.
