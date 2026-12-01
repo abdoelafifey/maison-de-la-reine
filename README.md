@@ -1,0 +1,33 @@
+# Maison de La Reine — Home
+
+    npm install
+    npm run dev      # local development
+    npm run build    # dist/index.html, a single file for client review
+
+## Structure
+- index.html            markup of every section
+- src/styles/main.css   brand tokens and layout
+- src/js/intro.js       entrance (logo, foil, frame opening)
+- src/js/hero.js        hero geometry and parallax
+- src/js/velvet.js      WebGL velvet and foil
+- src/js/shape.js       the emblem frame, shared by the hero and the corridor
+- src/js/sections/      one file per interactive section
+- src/js/data.js        placeholder content, to move to the CMS
+
+## v12
+Home: hero, brand message, selected creations, featured collections (the walk),
+craft, three questions (from `faqs` in data.js), appointment invitation, footer with visit details and BRD page links.
+The boutique section stays hidden until `visit.photo` in data.js is supplied.
+Links marked data-page point to pages not designed yet. Sign in is optional
+(pending BRD update). The entrance plays once per visit and again on reload.
+
+## Before production
+Final photography with usage rights, copy, store details, brand web fonts,
+CMS wiring, the other pages, real URLs and SEO, and testing on real devices.
+
+## v12: Product Details page
+- `creation.html?c=<slug>` (BRD-C1-022 to 030): name, reference, description, materials and gemstones, gallery with enlarged view, inquiry and appointment actions. No prices.
+- Product content lives in `products` in `src/js/data.js`. Descriptions and specifications are drafts; pictures are placeholders; detail pictures are crops.
+- Shared header, footer and drawings are in `src/partials/`.
+- `npm run build` builds the hosted site into `dist/` (serve it over HTTP). `PAGE=index npx vite build` or `PAGE=creation npx vite build` makes a single-file copy in `dist-single/`.
+- "More creations" on the product page is an addition beyond the BRD.

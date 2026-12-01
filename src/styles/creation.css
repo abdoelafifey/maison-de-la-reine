@@ -1,0 +1,103 @@
+/* one creation */
+.creation{--bar:86px}
+#piece{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;padding-top:var(--bar)}
+.gallery{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.2vw,36px);padding:12px 0 clamp(20px,3.4svh,40px) var(--pad);min-height:520px}
+.thumbs{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.thumbs button{position:relative;width:clamp(48px,4.4vw,70px);aspect-ratio:100/133.2;transition:transform .4s}
+.thumbs span{position:absolute;inset:3px;overflow:hidden;clip-path:url(#frame);background:#000}
+.thumbs img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .4s}
+.thumbs .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rose);stroke-width:1.6;opacity:0;transition:opacity .4s}
+.thumbs button:hover img,.thumbs [aria-current=true] img{opacity:1}
+.thumbs [aria-current=true] .rim{opacity:1}
+/* the picture is always shown whole: the jewel is never trimmed to fit a screen */
+.slides{grid-column:2;grid-row:1;position:relative;overflow:hidden;background:#000;align-self:center;width:100%;aspect-ratio:4/5;max-height:100%}
+.slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;cursor:zoom-in;overflow:hidden;transition:opacity .7s}
+.slide.on{opacity:1;pointer-events:auto}
+.slide{background:var(--bg,#000)}
+.slide img{width:100%;height:100%;object-fit:contain;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.slide:hover img{transform:scale(1.045)}}
+.slide:focus-visible{outline-offset:-6px}
+.enlarge{grid-column:2;grid-row:1;align-self:end;justify-self:end;margin:0 16px 16px 0;position:relative;z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:var(--ivory);border:1px solid rgba(217,179,165,.55)}
+.enlarge svg,.round svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+
+.info{align-self:center;padding:clamp(40px,6svh,96px) var(--pad) clamp(48px,7svh,104px) clamp(32px,5vw,96px);max-width:700px}
+.info h1{font-size:clamp(40px,min(4.8vw,8.4svh),84px);margin-bottom:12px}
+.info .house{color:var(--wine);margin-bottom:clamp(18px,3svh,34px)}
+.info .lead{margin-bottom:clamp(24px,4svh,40px)}
+.info .row{column-gap:30px;row-gap:8px}
+.info .btn{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+.info .btn:hover{color:#23100b;border-color:var(--rose)}
+.info .note{font-size:14px;margin-top:18px;opacity:.78}
+.specs{margin-top:clamp(28px,5svh,52px);border-top:1px solid rgba(80,2,15,.28)}
+.specs div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid rgba(80,2,15,.28)}
+.specs div[hidden]{display:none}
+.specs dt{font-family:var(--title);font-size:19px;color:var(--wine);line-height:1.5}
+.specs dd{font-size:16px;overflow-wrap:anywhere}
+
+/* other creations */
+#more{background:#071f19 url('../assets/velvet-green.jpg') center/cover;padding:clamp(72px,9vw,150px) var(--pad)}
+#more h2{margin-bottom:clamp(30px,4vw,60px);text-align:center}
+#more ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);max-width:1500px;margin:0 auto;text-align:center}
+#more .shot{display:block;aspect-ratio:4/5;overflow:hidden;background:#000;outline:1px solid rgba(217,179,165,.35);outline-offset:-12px;position:relative}
+#more .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#more a:hover img,#more a:focus-visible img{transform:scale(1.05)}
+#more h3{margin:20px 0 6px;font-size:clamp(22px,2vw,30px)}
+#more p{font-size:15px;color:var(--rose-lt)}
+
+/* the enlarged picture */
+html.viewing{overflow:hidden}
+#viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000;color:var(--ivory);overflow:hidden}
+#viewer[open]{display:block;animation:answer .4s}
+#viewer .view{position:absolute;inset:0 0 88px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none}
+#viewer .view.close-up{cursor:grab}
+#viewer .view.close-up:active{cursor:grabbing}
+#viewer img{max-width:100%;max-height:100%;min-height:0;pointer-events:none;will-change:transform}
+.round{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(241,241,242,.4);border-radius:50%;background:rgba(0,0,0,.6);transition:border-color .3s}
+.round:hover{border-color:var(--rose-lt)}
+#viewer .close{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;z-index:2}
+#viewer .controls{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:18px}
+.zoom[aria-pressed=true] .v{display:none}
+
+@media(max-width:900px){
+  .creation{--bar:70px}
+  #piece{grid-template-columns:minmax(0,1fr)}
+  /* the pictures run edge to edge and are swiped; the shaped thumbnails sit under them */
+  .gallery{position:relative;top:0;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:14px;padding:0}
+  .slides{order:-1;aspect-ratio:auto;max-height:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(125vw,calc(100svh - 270px));min-height:240px}
+  .slides::-webkit-scrollbar{display:none}
+  .slide{position:relative;flex:0 0 100%;opacity:1;pointer-events:auto;scroll-snap-align:start;scroll-snap-stop:always}
+  .slides,.enlarge{grid-column:1;grid-row:1}
+  .thumbs{grid-row:2;flex-direction:row;gap:14px}
+  .enlarge{margin:0 14px 14px 0}
+  .thumbs button{width:46px}
+  .info{align-self:stretch;max-width:none;padding:28px var(--pad) 56px}
+  .info h1{font-size:clamp(34px,10vw,60px)}
+  #more{padding:64px 0}
+  #more h2{padding:0 var(--pad)}
+  #more ul{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(64vw,300px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px var(--pad) 10px;scroll-padding:0 var(--pad);scrollbar-width:none;justify-content:safe center}
+  #more li{scroll-snap-align:start}
+}
+@media(max-width:360px){.info .row .btn{width:100%}}
+/* a phone turned on its side: pictures beside the words again */
+@media(orientation:landscape) and (max-height:500px){
+  #piece{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gallery{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:0 0 8px}
+  .slides{order:-1;height:100%;min-height:0;aspect-ratio:auto}
+  .thumbs{flex-direction:row;justify-content:center}
+  .slides,.enlarge{grid-column:1;grid-row:1}
+  .thumbs{grid-column:1;grid-row:2;gap:12px}
+  .thumbs button{width:34px}
+  .enlarge{align-self:start;margin:10px 10px 0 0}
+  .info{padding:20px var(--pad) 40px 28px}
+  .info h1{font-size:32px}
+}
+@media(min-width:1900px) and (min-height:1000px){
+  .info{max-width:900px}
+  .info h1{font-size:clamp(84px,4.4vw,124px)}
+  .info .lead{font-size:24px}
+  .specs dd,.info .note{font-size:19px}
+  .specs dt{font-size:24px}
+  .specs div{grid-template-columns:180px minmax(0,1fr)}
+  #more{padding-left:10vw;padding-right:10vw}
+}
+@media(prefers-reduced-motion:reduce){.slide,.slide img,#viewer[open]{transition:none;animation:none}}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Creation | Maison de La Reine</title>
+<meta name="description" content="">
+</head>
+<body class="creation">
+<!--@defs-->
+
+<!--@header-->
+
+<main>
+<section id="piece" class="paper" data-head="light" aria-labelledby="pName">
+  <div class="gallery">
+    <div class="thumbs" role="group" aria-label="Choose a picture"></div>
+    <div class="slides" tabindex="0" aria-label="Pictures of this creation"></div>
+    <button class="enlarge" aria-label="Enlarge picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg></button>
+  </div>
+  <div class="info">
+    <h1 id="pName"></h1>
+    <a class="link house" href="#p"></a>
+    <p class="lead" id="pText"></p>
+    <div class="row"><a class="btn" id="ask" href="#p">Ask about this creation</a><a class="link" id="visitPiece" href="#p">Request an appointment</a></div>
+    <p class="note">Prices are not published online. Our team will answer your inquiry.</p>
+    <dl class="specs">
+      <div><dt>Materials</dt><dd id="pMaterials"></dd></div>
+      <div><dt>Gemstones</dt><dd id="pStones"></dd></div>
+      <div id="pRefRow"><dt>Reference</dt><dd id="pRef"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="more" class="dark" aria-labelledby="moreTitle">
+  <h2 id="moreTitle">More creations.</h2>
+  <ul></ul>
+</section>
+</main>
+
+<!--@footer-->
+
+<dialog id="viewer" aria-label="Enlarged picture">
+  <div class="view"><img alt="" draggable="false"></div>
+  <button class="round close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="controls">
+    <button class="round" data-move="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="round zoom" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="v" d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+    <button class="round" data-move="1" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script type="module" src="/src/creation.js"></script>
+</body>
+</html>
