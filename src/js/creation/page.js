@@ -51,11 +51,15 @@ export function initCreation(viewer) {
   $('.gallery').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(current - 1); if (e.key === 'ArrowRight') show(current + 1); });
   addEventListener('resize', () => show(current));
   mark(0);
-  // the enlarge button rides on the picture's lower corner, wherever the picture ends
+  // the enlarge button rides on a corner of the picture, wherever the frame ends
   const button = $('.enlarge');
   const corner = () => {
     button.style.translate = '';
-    if (button.offsetParent && getComputedStyle(button).alignSelf !== 'start') button.style.translate = `0 ${slides.getBoundingClientRect().bottom - 16 - button.getBoundingClientRect().bottom}px`;
+    if (!button.offsetParent) return;
+    const style = getComputedStyle(button), frame = slides.getBoundingClientRect(), own = button.getBoundingClientRect();
+    const x = frame.right - parseFloat(style.marginRight) - own.right;
+    const y = style.alignSelf === 'start' ? frame.top + parseFloat(style.marginTop) - own.top : frame.bottom - parseFloat(style.marginBottom) - own.bottom;
+    button.style.translate = `${x}px ${y}px`;
   };
   new ResizeObserver(corner).observe(slides);
   addEventListener('resize', corner);

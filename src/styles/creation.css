@@ -1,7 +1,8 @@
 /* one creation */
 .creation{--bar:86px}
-#piece{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;padding-top:var(--bar)}
-.gallery{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.2vw,36px);padding:12px 0 clamp(20px,3.4svh,40px) var(--pad);min-height:520px}
+/* the gallery column is as wide as its picture; the words take what is left */
+#piece{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;padding-top:var(--bar);padding-bottom:clamp(64px,10svh,144px)}
+.gallery{--foot:clamp(20px,3.4svh,40px);position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;grid-template-columns:auto auto;gap:clamp(16px,2.2vw,36px);padding:12px 0 var(--foot) var(--pad);min-height:520px}
 .thumbs{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
 .thumbs button{position:relative;width:clamp(48px,4.4vw,70px);aspect-ratio:100/133.2;transition:transform .4s}
 .thumbs span{position:absolute;inset:3px;overflow:hidden;clip-path:url(#frame);background:#000}
@@ -9,8 +10,8 @@
 .thumbs .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rose);stroke-width:1.6;opacity:0;transition:opacity .4s}
 .thumbs button:hover img,.thumbs [aria-current=true] img{opacity:1}
 .thumbs [aria-current=true] .rim{opacity:1}
-/* the picture is always shown whole: the jewel is never trimmed to fit a screen */
-.slides{grid-column:2;grid-row:1;position:relative;overflow:hidden;background:#000;align-self:center;width:100%;aspect-ratio:4/5;max-height:100%}
+/* the frame keeps the pictures' own 4:5 shape, so each one fills it edge to edge and the jewel is never trimmed */
+.slides{grid-column:2;grid-row:1;position:relative;overflow:hidden;background:#000;align-self:center;aspect-ratio:4/5;width:min(calc((max(100svh - var(--bar),520px) - 12px - var(--foot)) * .8),calc(55vw - var(--pad) - 110px))}
 .slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;cursor:zoom-in;overflow:hidden;transition:opacity .7s}
 .slide.on{opacity:1;pointer-events:auto}
 .slide{background:var(--bg,#000)}
@@ -20,7 +21,7 @@
 .enlarge{grid-column:2;grid-row:1;align-self:end;justify-self:end;margin:0 16px 16px 0;position:relative;z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:var(--ivory);border:1px solid rgba(217,179,165,.55)}
 .enlarge svg,.round svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
 
-.info{align-self:center;padding:clamp(40px,6svh,96px) var(--pad) clamp(48px,7svh,104px) clamp(32px,5vw,96px);max-width:700px}
+.info{align-self:center;padding:clamp(40px,6svh,96px) var(--pad) clamp(48px,7svh,104px) clamp(32px,5vw,96px)}
 .info h1{font-size:clamp(40px,min(4.8vw,8.4svh),84px);margin-bottom:12px}
 .info .house{color:var(--wine);margin-bottom:clamp(18px,3svh,34px)}
 .info .lead{margin-bottom:clamp(24px,4svh,40px)}
@@ -60,17 +61,17 @@ html.viewing{overflow:hidden}
 
 @media(max-width:900px){
   .creation{--bar:70px}
-  #piece{grid-template-columns:minmax(0,1fr)}
-  /* the pictures run edge to edge and are swiped; the shaped thumbnails sit under them */
-  .gallery{position:relative;top:0;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:14px;padding:0}
-  .slides{order:-1;aspect-ratio:auto;max-height:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(125vw,calc(100svh - 270px));min-height:240px}
+  #piece{grid-template-columns:minmax(0,1fr);padding-bottom:32px}
+  /* the pictures are swiped, as wide as the screen allows while the name stays in view; the shaped thumbnails sit under them */
+  .gallery{--h:max(240px,min(125vw,100svh - 270px));position:relative;top:0;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:14px;padding:0}
+  .slides{order:-1;justify-self:center;aspect-ratio:auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:var(--h);width:min(100%,calc(var(--h) * .8))}
   .slides::-webkit-scrollbar{display:none}
   .slide{position:relative;flex:0 0 100%;opacity:1;pointer-events:auto;scroll-snap-align:start;scroll-snap-stop:always}
   .slides,.enlarge{grid-column:1;grid-row:1}
   .thumbs{grid-row:2;flex-direction:row;gap:14px}
   .enlarge{margin:0 14px 14px 0}
   .thumbs button{width:46px}
-  .info{align-self:stretch;max-width:none;padding:28px var(--pad) 56px}
+  .info{align-self:stretch;padding:28px var(--pad) 56px}
   .info h1{font-size:clamp(34px,10vw,60px)}
   #more{padding:64px 0}
   #more h2{padding:0 var(--pad)}
@@ -82,7 +83,7 @@ html.viewing{overflow:hidden}
 @media(orientation:landscape) and (max-height:500px){
   #piece{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .gallery{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:0 0 8px}
-  .slides{order:-1;height:100%;min-height:0;aspect-ratio:auto}
+  .slides{order:-1;justify-self:center;align-self:center;height:auto;width:min(100%,calc((100svh - var(--bar) - 48px) * .8));aspect-ratio:4/5}
   .thumbs{flex-direction:row;justify-content:center}
   .slides,.enlarge{grid-column:1;grid-row:1}
   .thumbs{grid-column:1;grid-row:2;gap:12px}
@@ -92,7 +93,6 @@ html.viewing{overflow:hidden}
   .info h1{font-size:32px}
 }
 @media(min-width:1900px) and (min-height:1000px){
-  .info{max-width:900px}
   .info h1{font-size:clamp(84px,4.4vw,124px)}
   .info .lead{font-size:24px}
   .specs dd,.info .note{font-size:19px}
