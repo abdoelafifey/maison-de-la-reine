@@ -39,3 +39,4 @@ The repository is connected to Vercel (project maison-de-la-reine). A push to `m
 - `appointment.html` (BRD-C1-040 to 045). `?c=<creation slug>` or `?house=<collection slug>` fills in the interest (AP-021).
 - Required fields: name, email, phone. Interest, date, time and message are optional.
 - Front end only: saving the record, notifying staff and the acknowledgment email (BRD-C1-046 to 048) are not built.
+- The interest, date and time drop-downs are custom (`src/js/appointment/pickers.js`). Times run 10:00 to 20:00 in half hours until `visit.hours` in data.js is supplied.

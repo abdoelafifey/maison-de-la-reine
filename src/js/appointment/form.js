@@ -2,7 +2,8 @@
 // Prototype: nothing is sent or saved. The CMS record and the emails belong to the build.
 import { $, $$ } from '../util.js';
 import images from '../images.js';
-import { collections, products, slug } from '../data.js';
+import { collections, products, slug, visit } from '../data.js';
+import { listPicker, datePicker, timePicker, longDate } from './pickers.js';
 
 export function initRequest() {
   const form = $('#request'), select = $('#fInterest'), done = $('#received');
@@ -46,16 +47,16 @@ export function initRequest() {
   select.addEventListener('change', () => picture());
   picture(true);
 
-  // a visit cannot be asked for in the past
-  const date = $('#fDate');
-  const now = new Date();
-  date.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  // the drop-downs are the Maison's own
+  const grouped = (list, group) => list.map((o) => ({ ...o, group }));
+  listPicker($('#bInterest'), select, [any, ...grouped(pieces, 'Creations'), ...grouped(houses, 'Collections')], 'Creation or collection of interest');
+  datePicker($('#bDate'), $('#fDate'), 'Preferred date');
+  timePicker($('#bTime'), $('#fTime'), 'Preferred time', visit.hours);
 
   const rules = {
     fName: (v) => (v ? '' : 'Enter your full name.'),
     fEmail: (v) => (!v ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter an email address in the form name@example.com.'),
     fPhone: (v) => (!v ? 'Enter your phone number.' : /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a phone number with at least 7 digits. You can start with + and the country code.'),
-    fDate: (v, input) => (input.validity.badInput ? 'Enter a complete date.' : v && v < date.min ? 'Choose today or a later date.' : ''),
   };
   const check = (input) => {
     const message = rules[input.id](input.value.trim(), input);
@@ -90,7 +91,7 @@ export function initRequest() {
     setTimeout(() => {
       const value = (id) => $(`#${id}`).value.trim();
       const o = choices.find((c) => c.value === select.value) || any;
-      const day = value('fDate') ? new Date(`${value('fDate')}T00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      const day = value('fDate') ? longDate(value('fDate')) : '';
       const rows = [['Name', value('fName')], ['Phone', value('fPhone')], ['Interest', o.saved || o.label],
         ['Preferred time', [day, value('fTime')].filter(Boolean).join(', ')], ['Message', value('fMessage')]];
       const list = $('dl', done);

@@ -50,18 +50,20 @@
         <div class="field wide choose">
           <span class="medal" aria-hidden="true"><span><img alt=""></span></span>
           <div>
-            <label for="fInterest">Creation or collection of interest</label>
-            <select id="fInterest" name="interest"><option value="">Not sure yet</option></select>
+            <label id="lInterest" for="bInterest">Creation or collection of interest</label>
+            <button type="button" class="pick down" id="bInterest" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="lInterest bInterest"><span>Not sure yet</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <select id="fInterest" name="interest" hidden><option value="">Not sure yet</option></select>
           </div>
         </div>
         <div class="field">
-          <label for="fDate">Preferred date <small>Optional</small></label>
-          <input id="fDate" name="date" type="date" aria-describedby="eDate">
-          <p class="error" id="eDate"></p>
+          <label id="lDate" for="bDate">Preferred date <small>Optional</small></label>
+          <button type="button" class="pick" id="bDate" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="lDate bDate"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3.5V7M16 3.5V7"/></svg></button>
+          <input id="fDate" name="date" type="hidden">
         </div>
         <div class="field">
-          <label for="fTime">Preferred time <small>Optional</small></label>
-          <input id="fTime" name="time" type="time">
+          <label id="lTime" for="bTime">Preferred time <small>Optional</small></label>
+          <button type="button" class="pick" id="bTime" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="lTime bTime"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></button>
+          <input id="fTime" name="time" type="hidden">
         </div>
         <div class="field wide">
           <label for="fMessage">Message <small>Optional</small></label>
