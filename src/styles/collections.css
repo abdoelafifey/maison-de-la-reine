@@ -10,19 +10,28 @@
 .door img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .door .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:url(#foilG);stroke-width:1.3px}
 .door .rim path{vector-effect:non-scaling-stroke}
-a:hover>.door,a:focus-visible>.door,.turn:hover .door,.turn:focus-visible .door{transform:translateY(-6px);filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+a:hover>.door:not(.x),.turn:hover .door,.turn:focus-visible .door{transform:translateY(-6px);filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
 a:hover>.door img,a:focus-visible>.door img{transform:scale(1.05)}
 
 /* overview */
 #intro{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(62svh,620px);padding:calc(var(--bar) + clamp(40px,8svh,96px)) var(--pad) clamp(40px,7svh,88px)}
 #intro h1{font-size:clamp(52px,min(8.4vw,15svh),150px);line-height:1;margin-bottom:clamp(16px,3svh,30px)}
-.house{--w:min(32vw,calc(66svh * .7506),460px);display:grid;grid-template-columns:var(--w) minmax(0,1fr);align-items:center;column-gap:clamp(40px,8vw,140px);padding:clamp(56px,9svh,120px) var(--pad);min-height:min(100svh,880px)}
-.house.wine .portrait{order:2}
-.house.wine{grid-template-columns:minmax(0,1fr) var(--w)}
-.portrait{display:block}
-.house .words{max-width:560px}
-.house h2{font-size:clamp(42px,min(5.4vw,9svh),92px);margin-bottom:clamp(14px,2.4svh,26px)}
+#houses{--w:min(34vw,calc((100svh - var(--bar) - 72px) * .7506),500px);position:relative;isolation:isolate;display:grid;grid-template-columns:var(--w) minmax(0,1fr);column-gap:clamp(48px,9vw,160px);padding:0 var(--pad);background:#071f19}
+#houses .bg{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .9s;background-attachment:fixed}
+#houses[data-velvet=wine] .bg.wine,#houses[data-velvet=green] .bg.green{opacity:1}
+.stage{position:sticky;top:var(--bar);align-self:start;height:calc(100svh - var(--bar));display:grid;align-items:center}
+.stage .door{filter:drop-shadow(0 26px 40px rgba(0,0,0,.45))}
+.stage .pane img{position:absolute;inset:0;opacity:0;transform:scale(1.12);transition:opacity .9s,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.stage .pane img.on{opacity:1;transform:none}
+.list{list-style:none;padding-block:12svh}
+.house{min-height:76svh;display:flex;align-items:center;opacity:.26;transition:opacity .7s}
+.house.on{opacity:1}
+.house.wine,.house.green{background:none}
+.house .portrait{display:none}
+.house .words{max-width:600px}
+.house h2{font-size:clamp(44px,min(6.2vw,10.5svh),112px);margin-bottom:clamp(14px,2.4svh,26px)}
 .house .lead{margin-bottom:clamp(26px,4svh,44px)}
+.house:not(.on) .btn{pointer-events:none}
 
 /* details */
 #house{--w:min(36vw,calc((100svh - var(--bar) - 80px) * .7506),520px);display:grid;grid-template-columns:minmax(0,1fr) var(--w);grid-template-areas:"back portrait" "words portrait";grid-template-rows:auto 1fr;column-gap:clamp(40px,7vw,120px);align-items:start;min-height:100svh;padding:calc(var(--bar) + clamp(18px,3svh,36px)) var(--pad) clamp(40px,7svh,88px)}
@@ -62,10 +71,15 @@ a:hover>.door img,a:focus-visible>.door img{transform:scale(1.05)}
 @media(max-width:900px){
   .collections,.collection{--bar:70px}
   #intro{min-height:0;padding-bottom:44px}
-  .house,.house.wine{--w:min(66vw,300px);grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:34px;min-height:0;padding:56px var(--pad) 64px;text-align:center}
-  .house.wine .portrait{order:0}
-  .portrait{width:var(--w)}
+  #houses{--w:min(66vw,300px,calc((100svh - 60px) * .7506));display:block;padding:0;background:none}
+  #houses .bg,.stage{display:none}
+  .list{padding:0}
+  .house{display:flex;flex-direction:column;align-items:center;gap:34px;min-height:0;opacity:1;padding:56px var(--pad) 64px;text-align:center}
+  .house.wine{background:#1c0207 url('../assets/velvet-wine.webp') center/cover}
+  .house.green{background:#071f19 url('../assets/velvet-green.webp') center/cover}
+  .house .portrait{display:block;width:var(--w)}
   .house .words{max-width:none}
+  .house:not(.on) .btn{pointer-events:auto}
   .house .lead{margin-inline:auto}
   #house{--w:min(60vw,280px);grid-template-columns:minmax(0,1fr);grid-template-areas:"back" "portrait" "words";grid-template-rows:none;justify-items:center;min-height:0;row-gap:18px;text-align:center;padding-bottom:56px}
   #house .back{justify-self:start}
@@ -75,20 +89,13 @@ a:hover>.door img,a:focus-visible>.door img{transform:scale(1.05)}
 }
 /* a phone turned on its side: picture beside the words again */
 @media(orientation:landscape) and (max-height:500px){
-  .house,.house.wine{--w:min(34vw,calc((100svh - 56px) * .7506));text-align:left;justify-items:stretch;min-height:100svh;padding-block:28px}
-  .house{grid-template-columns:var(--w) minmax(0,1fr)}
-  .house.wine{grid-template-columns:minmax(0,1fr) var(--w)}
-  .house.wine .portrait{order:2}
-  .house .words{max-width:520px}
-  .house .lead{margin-inline:0}
-  .portrait{width:auto}
   #house{--w:min(34vw,calc((100svh - var(--bar) - 40px) * .7506));grid-template-columns:minmax(0,1fr) var(--w);grid-template-areas:"back portrait" "words portrait";grid-template-rows:auto 1fr;justify-items:stretch;text-align:left;row-gap:0;min-height:100svh}
   #house .lead,#house .about{margin-inline:0}
   #house .row{justify-content:flex-start}
   #house h1{font-size:clamp(34px,8svh,52px)}
 }
 @media(min-width:1900px) and (min-height:1000px){
-  .house{--w:min(32vw,calc(66svh * .7506),620px)}
+  #houses{--w:min(34vw,calc((100svh - var(--bar) - 72px) * .7506),640px)}
   #house{--w:min(36vw,calc((100svh - var(--bar) - 80px) * .7506),680px)}
   .house .lead,#house .lead{font-size:24px}
   #house .about{font-size:20px}
