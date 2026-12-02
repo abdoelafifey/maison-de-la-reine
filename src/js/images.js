@@ -34,5 +34,15 @@ import stacked_rings from '../assets/stacked-rings.webp';
 import d_stacked_rings from '../assets/d-stacked-rings.webp';
 import molten_ring from '../assets/molten-ring.webp';
 import d_molten_ring from '../assets/d-molten-ring.webp';
+import regent_crown from '../assets/regent-crown.webp';
+import d_regent_crown from '../assets/d-regent-crown.webp';
+import ruby_tiara from '../assets/ruby-tiara.webp';
+import d_ruby_tiara from '../assets/d-ruby-tiara.webp';
+import verdant_collar from '../assets/verdant-collar.webp';
+import d_verdant_collar from '../assets/d-verdant-collar.webp';
+import spiral_pendant from '../assets/spiral-pendant.webp';
+import d_spiral_pendant from '../assets/d-spiral-pendant.webp';
+import veil_ring from '../assets/veil-ring.webp';
+import d_veil_ring from '../assets/d-veil-ring.webp';
 
-export default { 'onyx-cascade': onyx_cascade, 'd-onyx-cascade': d_onyx_cascade, 'night-drops': night_drops, 'd-night-drops': d_night_drops, 'ruby-drop': ruby_drop, 'd-ruby-drop': d_ruby_drop, 'emerald-pair': emerald_pair, 'd-emerald-pair': d_emerald_pair, 'stacked-rings': stacked_rings, 'd-stacked-rings': d_stacked_rings, 'molten-ring': molten_ring, 'd-molten-ring': d_molten_ring, 'd-collar': d_collar, 'd-emerald': d_emerald, 'd-drops': d_drops, 'd-band': d_band, 'd-dome': d_dome, 'd-seal': d_seal, 'rings-card': rings_card, 'rings': rings, 'collar': collar, 'collar-card': collar_card, 'collar-worn': collar_worn, 'emerald': emerald, 'emerald-worn': emerald_worn, 'drops': drops, 'drops-worn': drops_worn, 'column': column, 'crown': crown, 'curtain': curtain, 'mono': mono, 'queen': queen, 'ruby': ruby, 'veil': veil, 'velvet-green': velvet_green, 'velvet-wine': velvet_wine };
+export default { 'regent-crown': regent_crown, 'd-regent-crown': d_regent_crown, 'ruby-tiara': ruby_tiara, 'd-ruby-tiara': d_ruby_tiara, 'verdant-collar': verdant_collar, 'd-verdant-collar': d_verdant_collar, 'spiral-pendant': spiral_pendant, 'd-spiral-pendant': d_spiral_pendant, 'veil-ring': veil_ring, 'd-veil-ring': d_veil_ring, 'onyx-cascade': onyx_cascade, 'd-onyx-cascade': d_onyx_cascade, 'night-drops': night_drops, 'd-night-drops': d_night_drops, 'ruby-drop': ruby_drop, 'd-ruby-drop': d_ruby_drop, 'emerald-pair': emerald_pair, 'd-emerald-pair': d_emerald_pair, 'stacked-rings': stacked_rings, 'd-stacked-rings': d_stacked_rings, 'molten-ring': molten_ring, 'd-molten-ring': d_molten_ring, 'd-collar': d_collar, 'd-emerald': d_emerald, 'd-drops': d_drops, 'd-band': d_band, 'd-dome': d_dome, 'd-seal': d_seal, 'rings-card': rings_card, 'rings': rings, 'collar': collar, 'collar-card': collar_card, 'collar-worn': collar_worn, 'emerald': emerald, 'emerald-worn': emerald_worn, 'drops': drops, 'drops-worn': drops_worn, 'column': column, 'crown': crown, 'curtain': curtain, 'mono': mono, 'queen': queen, 'ruby': ruby, 'veil': veil, 'velvet-green': velvet_green, 'velvet-wine': velvet_wine };

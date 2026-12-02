@@ -52,7 +52,7 @@ export const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').rep
 
 // Product pages. reference: leave empty where a creation has none, and the line is not shown.
 // Descriptions and specifications are drafts written from the placeholder pictures, for the client to replace.
-// The last six use pictures cropped from the brand guidelines, so they are low resolution and only stand in for real photography.
+// The last eleven use pictures cropped from the brand guidelines, so they are low resolution and only stand in for real photography.
 // bg: the colour behind a picture whose own background is not black.
 export const products = [
   { name: 'The Cascade Collar', house: 'Her Crown', reference: 'To be supplied',
@@ -129,6 +129,41 @@ export const products = [
     gallery: [
       { image: I['molten-ring'], alt: 'The Molten Ring worn, with a matching gold earring' },
       { image: I['d-molten-ring'], alt: 'The textured gold of The Molten Ring, seen closely' },
+    ] },
+  { name: 'The Regent Crown', house: 'Her Crown', reference: 'To be supplied',
+    description: 'A crown of gold and set stones, raised above the head with both hands.',
+    materials: 'Gold', stones: 'Set stones',
+    gallery: [
+      { image: I['regent-crown'], alt: 'The Regent Crown held above the head' },
+      { image: I['d-regent-crown'], alt: 'The crown of The Regent Crown, seen closely' },
+    ] },
+  { name: 'The Ruby Tiara', house: 'Her Crown', reference: 'To be supplied',
+    description: 'A band of gold set with red stones, worn high with a drop earring to match.',
+    materials: 'Gold', stones: 'Rubies',
+    gallery: [
+      { image: I['ruby-tiara'], alt: 'The Ruby Tiara worn in profile with a drop earring' },
+      { image: I['d-ruby-tiara'], alt: 'The Ruby Tiara and its red stones, seen closely' },
+    ] },
+  { name: 'The Verdant Collar', house: 'Her Symbols', reference: 'To be supplied',
+    description: 'Rows of diamonds and pale green stones that follow the line of the neck.',
+    materials: 'To be supplied', stones: 'Diamonds and green stones',
+    gallery: [
+      { image: I['verdant-collar'], alt: 'The Verdant Collar necklace worn with a black velvet neckline' },
+      { image: I['d-verdant-collar'], alt: 'The rows of The Verdant Collar, seen closely' },
+    ] },
+  { name: 'The Spiral Pendant', house: 'Her Jewellery', reference: 'To be supplied',
+    description: 'Fine gold lines wound into a single oval, worn on a long chain.',
+    materials: 'Gold', stones: 'None',
+    gallery: [
+      { image: I['spiral-pendant'], alt: 'The Spiral Pendant worn at the collarbone' },
+      { image: I['d-spiral-pendant'], alt: 'The Spiral Pendant, seen closely' },
+    ] },
+  { name: 'The Veil Ring', house: 'Her Legacy', reference: 'To be supplied',
+    description: 'An oval red stone in a halo of diamonds, worn on one finger and held close.',
+    materials: 'To be supplied', stones: 'Ruby and diamonds',
+    gallery: [
+      { image: I['veil-ring'], alt: 'The Veil Ring worn on a hand held to the chest' },
+      { image: I['d-veil-ring'], alt: 'The ruby of The Veil Ring, seen closely' },
     ] },
 ];
 
