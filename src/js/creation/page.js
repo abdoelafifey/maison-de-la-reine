@@ -63,5 +63,5 @@ export function initCreation(viewer) {
   new ResizeObserver(corner).observe(slides);
   addEventListener('resize', corner);
 
-  $('#more ul').innerHTML = products.filter((p) => p !== product).map((p) => `<li><a href="creation.html?c=${slug(p.name)}"><span class="shot"><img src="${p.gallery[0].image}" alt="${p.gallery[0].alt}" loading="lazy"></span><h3>${p.name}</h3><p>The House of ${p.house}</p></a></li>`).join('');
+  $('#more ul').innerHTML = [...products.slice(products.indexOf(product) + 1), ...products.slice(0, products.indexOf(product))].slice(0, 3).map((p) => `<li><a href="creation.html?c=${slug(p.name)}"><span class="shot"><img src="${p.gallery[0].image}" alt="${p.gallery[0].alt}" loading="lazy"></span><h3>${p.name}</h3><p>The House of ${p.house}</p></a></li>`).join('');
 }

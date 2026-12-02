@@ -22,5 +22,17 @@ import d_band from '../assets/d-band.webp';
 import d_dome from '../assets/d-dome.webp';
 import d_seal from '../assets/d-seal.webp';
 import rings_card from '../assets/rings-card.webp';
+import onyx_cascade from '../assets/onyx-cascade.webp';
+import d_onyx_cascade from '../assets/d-onyx-cascade.webp';
+import night_drops from '../assets/night-drops.webp';
+import d_night_drops from '../assets/d-night-drops.webp';
+import ruby_drop from '../assets/ruby-drop.webp';
+import d_ruby_drop from '../assets/d-ruby-drop.webp';
+import emerald_pair from '../assets/emerald-pair.webp';
+import d_emerald_pair from '../assets/d-emerald-pair.webp';
+import stacked_rings from '../assets/stacked-rings.webp';
+import d_stacked_rings from '../assets/d-stacked-rings.webp';
+import molten_ring from '../assets/molten-ring.webp';
+import d_molten_ring from '../assets/d-molten-ring.webp';
 
-export default { 'd-collar': d_collar, 'd-emerald': d_emerald, 'd-drops': d_drops, 'd-band': d_band, 'd-dome': d_dome, 'd-seal': d_seal, 'rings-card': rings_card, 'rings': rings, 'collar': collar, 'collar-card': collar_card, 'collar-worn': collar_worn, 'emerald': emerald, 'emerald-worn': emerald_worn, 'drops': drops, 'drops-worn': drops_worn, 'column': column, 'crown': crown, 'curtain': curtain, 'mono': mono, 'queen': queen, 'ruby': ruby, 'veil': veil, 'velvet-green': velvet_green, 'velvet-wine': velvet_wine };
+export default { 'onyx-cascade': onyx_cascade, 'd-onyx-cascade': d_onyx_cascade, 'night-drops': night_drops, 'd-night-drops': d_night_drops, 'ruby-drop': ruby_drop, 'd-ruby-drop': d_ruby_drop, 'emerald-pair': emerald_pair, 'd-emerald-pair': d_emerald_pair, 'stacked-rings': stacked_rings, 'd-stacked-rings': d_stacked_rings, 'molten-ring': molten_ring, 'd-molten-ring': d_molten_ring, 'd-collar': d_collar, 'd-emerald': d_emerald, 'd-drops': d_drops, 'd-band': d_band, 'd-dome': d_dome, 'd-seal': d_seal, 'rings-card': rings_card, 'rings': rings, 'collar': collar, 'collar-card': collar_card, 'collar-worn': collar_worn, 'emerald': emerald, 'emerald-worn': emerald_worn, 'drops': drops, 'drops-worn': drops_worn, 'column': column, 'crown': crown, 'curtain': curtain, 'mono': mono, 'queen': queen, 'ruby': ruby, 'veil': veil, 'velvet-green': velvet_green, 'velvet-wine': velvet_wine };
