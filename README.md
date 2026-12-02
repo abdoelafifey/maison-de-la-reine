@@ -45,3 +45,9 @@ The repository is connected to Vercel (project maison-de-la-reine). A push to `m
 - `contact.html` (BRD-C1-032 to 036): store details from `visit` in data.js, and the general inquiry form (name, email, subject, message required; phone optional).
 - `?c=<creation slug>` fills the subject and keeps the creation with the inquiry (AP-021).
 - Both forms share `src/js/forms.js` and `src/styles/forms.css`. Front end only (BRD-C1-037 to 039 not built).
+
+## Collections
+
+- `collections.html` lists every collection in `data.js` with its picture, introduction and a way in. `collection.html?c=<slug>` shows one collection: description, its creations (products whose `house` matches the collection name), and the next collection.
+- A collection with no creations shows a short "will be shown here soon" note. The `description` texts are draft wording for the client to replace.
+- Header, footer medallions, the walk on the home page and the house link on each product page all point to these pages.

@@ -3,13 +3,14 @@ import I from './images.js';
 
 // Featured collections, in the order they are walked through. Staff can reorder,
 // hide or add collections, so nothing else may assume there are five.
-// image: representative image. wall / tint: the velvet around that doorway.
+// description: the longer text on the collection page (draft wording, for the client to replace).
+// image: representative image, with focus as the part to keep in the emblem frame.
 export const collections = [
-  { name: 'Her Legacy', focus: '50% 40%', intro: 'Creations conceived to endure across chapters and generations.', image: I.veil },
-  { name: 'Her Power Stones', focus: '50% 25%', intro: 'Stones selected for clarity, symbolism and permanence.', image: I.ruby },
-  { name: 'Her Jewellery', focus: '30% 50%', intro: 'The language of her identity, composed with balance and intention.', image: I.mono },
-  { name: 'Her Symbols', focus: '50% 30%', intro: 'Forms that carry meaning, chosen for what they say to the one who wears them.', image: I.column },
-  { name: 'Her Crown', focus: '50% 30%', intro: 'Presence, made visible. Creations that shape how she stands in the world.', image: I.crown },
+  { name: 'Her Legacy', description: 'Each one is conceived with its own chapter in mind, and made to stay beautiful long after it is first worn.', focus: '50% 40%', intro: 'Creations conceived to endure across chapters and generations.', image: I.veil },
+  { name: 'Her Power Stones', description: 'Each stone is chosen one by one and set so that it is the first thing you see.', focus: '50% 25%', intro: 'Stones selected for clarity, symbolism and permanence.', image: I.ruby },
+  { name: 'Her Jewellery', description: 'Creations that speak softly together, or stand alone.', focus: '30% 50%', intro: 'The language of her identity, composed with balance and intention.', image: I.mono },
+  { name: 'Her Symbols', description: 'Each symbol is drawn in gold and stone, for the one who wears it.', focus: '50% 30%', intro: 'Forms that carry meaning, chosen for what they say to the one who wears them.', image: I.column },
+  { name: 'Her Crown', description: 'From the collar to the earring, each creation is made to be noticed without being loud.', focus: '50% 30%', intro: 'Presence, made visible. Creations that shape how she stands in the world.', image: I.crown },
 ];
 
 // Selected creations. The second picture comes from the same product gallery.
@@ -87,3 +88,6 @@ export const products = [
       { bg: '#d8c4a6', image: I['d-seal'], alt: 'The Seal: an oval face of pavé diamonds' },
     ] },
 ];
+
+// The creations that belong to a collection, in the order staff arrange them
+export const piecesOf = (collection) => products.filter((p) => p.house === collection.name);

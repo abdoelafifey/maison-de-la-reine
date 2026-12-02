@@ -2,7 +2,7 @@
 // a candle follows the hand, and each house opens its picture
 import { $, $$, clamp, lerp, calm } from '../util.js';
 import { shape } from '../shape.js';
-import { visit, collections } from '../data.js';
+import { visit, collections, slug } from '../data.js';
 import { scroller } from '../scroll.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -15,7 +15,7 @@ export function initFooter() {
   emblem.innerHTML = emblemPaths;
   // one medallion for every published collection, in the brand's order
   [...collections].reverse().forEach((c) => {
-    list.insertAdjacentHTML('beforeend', `<li><a href="#p" data-page="Collection details: ${c.name}"><span class="art"><span class="face"><img src="${c.image}" alt="" style="object-position:${c.focus || '50% 40%'}"></span></span><span class="name">${c.name}</span></a></li>`);
+    list.insertAdjacentHTML('beforeend', `<li><a href="collection.html?c=${slug(c.name)}"><span class="art"><span class="face"><img src="${c.image}" alt="" style="object-position:${c.focus || '50% 40%'}"></span></span><span class="name">${c.name}</span></a></li>`);
   });
 
   $$('.art', footer).forEach((art) => {

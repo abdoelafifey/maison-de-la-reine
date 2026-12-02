@@ -17,7 +17,7 @@ export function initCreation(viewer) {
   $('#pRefRow').hidden = !reference;
   const houseLink = $('.house');
   houseLink.textContent = `The House of ${house}`;
-  houseLink.dataset.page = `Collection details: ${house}`;
+  houseLink.href = `collection.html?c=${slug(house)}`;
   // the creation travels with the request, so the saved record names it
   $('#ask').href = `contact.html?c=${slug(name)}`;
   $('#visitPiece').href = `appointment.html?c=${slug(name)}`;

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collection | Maison de La Reine</title>
+<meta name="description" content="">
+</head>
+<body class="collection">
+<!--@defs-->
+
+<!--@header-->
+
+<main>
+<section id="house" class="dark wine" data-head="dark" aria-labelledby="hName">
+  <a class="link back" href="collections.html">All collections</a>
+  <div class="words">
+    <h1 id="hName"></h1>
+    <p class="lead" id="hIntro"></p>
+    <p class="about" id="hText"></p>
+    <div class="row"><a class="btn" id="hVisit" href="appointment.html">Request an appointment</a><a class="link" id="hSee" href="#works">See the creations</a></div>
+  </div>
+  <div class="portrait" id="hDoor"></div>
+</section>
+
+<section id="works" class="paper" data-head="light" aria-labelledby="crTitle">
+  <h2 id="crTitle"></h2>
+  <ul class="pieces"></ul>
+  <div class="empty" hidden>
+    <p>The creations of this collection will be shown here soon.</p>
+    <a class="link" id="hAsk" href="contact.html">Ask the Maison about it</a>
+  </div>
+</section>
+
+<section id="next" class="dark green" data-head="dark" aria-label="Next collection">
+  <a class="turn" id="nextLink" href="collections.html">
+    <span class="medal" id="nextDoor"></span>
+    <span class="say"><span class="small">Continue to</span><h2 id="nextName"></h2></span>
+  </a>
+</section>
+</main>
+
+<!--@footer-->
+
+<div id="toast" role="status"></div>
+
+<script type="module" src="/src/collection.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // The walk: a pair of doors in the shape of the emblem's frame for each featured collection
 import { $, $$, clamp, smooth, lerp, calm } from '../util.js';
 import { shape } from '../shape.js';
-import { collections } from '../data.js';
+import { collections, slug } from '../data.js';
 import { scroller } from '../scroll.js';
 import images from '../images.js';
 
@@ -29,6 +29,8 @@ export function initCorridor() {
   const count = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][N - 1] || N;
   $('#arrive h2').textContent = `${count} ${N === 1 ? 'house' : 'houses'}, one Maison.`;
   const arrival_ = $('#arrive'), thumb = $('img', sign);
+  // the same houses, reachable by keyboard without walking
+  $('.sr', section).innerHTML = collections.map((c) => `<li><a href="collection.html?c=${slug(c.name)}">The House of ${c.name}</a></li>`).join('');
   // the emblem, struck on the doors
   const emblem = $$('#draw path').map((p) => new Path2D(p.getAttribute('d')));
   const dust = Array.from({ length: 80 }, () => [Math.random(), Math.random(), Math.random() * 1.4 + .3, Math.random() * 6.28]);
@@ -218,6 +220,7 @@ export function initCorridor() {
       $('h2', sign).textContent = 'The House of ' + collections[i].name;
       $('p', sign).textContent = collections[i].intro;
       thumb.src = collections[i].image;
+      $('a', sign).href = `collection.html?c=${slug(collections[i].name)}`;
       [...rail.children].forEach((b, j) => b.setAttribute('aria-current', i === j));
       if (!calm) sign.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
     }
