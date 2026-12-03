@@ -51,3 +51,7 @@ The repository is connected to Vercel (project maison-de-la-reine). A push to `m
 - `collections.html` lists every collection in `data.js` with its picture, introduction and a way in. `collection.html?c=<slug>` shows one collection: description, its creations (products whose `house` matches the collection name), and the next collection.
 - A collection with no creations shows a short "will be shown here soon" note. The `description` texts are draft wording for the client to replace.
 - Header, footer medallions, the walk on the home page and the house link on each product page all point to these pages.
+
+## About the Maison
+
+- `about.html` shows the brand text from the brand guidelines (story, purpose, vision, mission, craftsmanship). In the live site the text and pictures come from the CMS (BRD-C1-014, 015). The header, footer and home links point to it.
