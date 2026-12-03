@@ -40,13 +40,49 @@ export const craftStops = [
 // "Open now" appears only when real hours are given.
 export const visit = { photo: '', address: '', hoursText: '', phone: '', email: '', hours: null };
 
-// The first three published questions appear on the home page; the rest live on the FAQs page.
-// Draft wording, for the client to approve.
+// The first three published questions appear on the home page; all of them live on the FAQs page.
+// group: the heading a question sits under on that page. Draft wording, for the client to approve.
 export const faqs = [
-  { q: 'Are prices shown on the website?', a: 'No. Prices are not published online. Send an inquiry about a creation and our team will be in touch.' },
-  { q: 'Can I ask about a particular creation?', a: 'Yes. Send an inquiry or an appointment request and tell us which creation or collection interests you.' },
-  { q: 'Do I need an account to send a request?', a: 'No. You can explore the Maison and send a request without registering.' },
+  { group: 'The creations', q: 'Are prices shown on the website?', a: 'No. Prices are not published online. Send an inquiry about a creation and our team will be in touch.' },
+  { group: 'The creations', q: 'Can I ask about a particular creation?', a: 'Yes. Send an inquiry or an appointment request and tell us which creation or collection interests you.' },
+  { group: 'The website', q: 'Do I need an account to send a request?', a: 'No. You can explore the Maison and send a request without registering.' },
+  { group: 'The creations', q: 'Can I buy a creation on the website?', a: 'No. The website presents the Maison and its collections. Creations are discussed with our team, by inquiry or at an appointment.' },
+  { group: 'The creations', q: 'Where can I see the creations in person?', a: 'At the Maison, by appointment. Request one from the appointment page and tell us which collection you would like to see.' },
+  { group: 'Appointments', q: 'How do I request an appointment?', a: 'Choose a day and a time on the appointment page, add your details and send the request. You can mention the creation or collection you are interested in.' },
+  { group: 'Appointments', q: 'Is my appointment confirmed once I send the request?', a: 'Not yet. You will receive an email confirming that we received your request. Our team reviews it and confirms the appointment with you.' },
+  { group: 'Appointments', q: 'Can I change or cancel a request?', a: 'Yes. Write to us through the contact page with your name and the date you asked for, and we will arrange it with you.' },
+  { group: 'The website', q: 'How is the information I send used?', a: 'Only to answer your inquiry or arrange your visit. The Privacy Policy explains what we keep and how to ask us to remove it.' },
 ];
+
+// The Privacy Policy and the Website Terms. Placeholder wording to show the layout, not legal advice:
+// the client supplies and approves the final text (BRD-C1-050, BRD-C1-052). Each section: a heading and its paragraphs.
+export const legal = {
+  privacy: {
+    title: 'Privacy Policy', lead: 'What we ask for, why we ask, and how you can have it removed.', updated: 'To be supplied',
+    sections: [
+      { h: 'Who we are', p: ['Maison de La Reine is a high jewellery Maison. This policy describes how the Maison handles the information you send through this website.'] },
+      { h: 'What we collect', p: ['When you send an inquiry or request an appointment, we ask for your name and email address. You may add a phone number, a message, the creation or collection you are interested in and the day and time you would like to visit.', 'We do not ask you to create an account, and the website does not take payments.'] },
+      { h: 'How we use it', p: ['We use your details to reply to your inquiry, to review your appointment request, and to send you an email confirming that we received it. We do not use them for anything else without asking you first.'] },
+      { h: 'Who can see it', p: ['Your request is seen by the Maison team who answer it. It is stored with the service providers that host this website and send its email, who may process it only for those purposes.'] },
+      { h: 'How long we keep it', p: ['We keep a request for as long as we need it to deal with it and to keep a record of our conversation with you. The exact period is to be supplied by the Maison.'] },
+      { h: 'Your choices', p: ['You can ask us what we hold about you, ask us to correct it, or ask us to delete it. Write to us through the contact page and we will answer you.'] },
+      { h: 'Changes to this policy', p: ['If this policy changes, the new version will appear on this page with its date.'] },
+    ],
+  },
+  terms: {
+    title: 'Website Terms', lead: 'The terms for using this website.', updated: 'To be supplied',
+    sections: [
+      { h: 'Using the website', p: ['By using this website you agree to these terms. If you do not agree, please do not use it.'] },
+      { h: 'What the website offers', p: ['The website presents Maison de La Reine, its collections and its creations. It is not an online shop: it shows no prices and takes no orders or payments.', 'Pictures and descriptions are given to inform you. A creation may differ in small ways from how it appears on screen.'] },
+      { h: 'Inquiries and appointments', p: ['Sending an inquiry or an appointment request does not create a booking. An appointment exists only once the Maison has confirmed it with you.'] },
+      { h: 'Ownership of the content', p: ['The pictures, text, designs and marks on this website belong to Maison de La Reine or are used with permission. You may not copy, change or reuse them without written agreement from the Maison.'] },
+      { h: 'Your use of the website', p: ['Please use the website lawfully and do not try to disturb it or reach parts that are not meant for you. Information you send us should be true and be yours to share.'] },
+      { h: 'Links to other sites', p: ['The website may link to other sites. The Maison is not responsible for their content or their policies.'] },
+      { h: 'Limits of liability', p: ['We take care over what this website says, but we cannot promise that it is always complete, current or free of interruption. The extent of the Maison’s liability is to be supplied.'] },
+      { h: 'Changes and governing law', p: ['We may update these terms, and the new version will appear on this page. The law that applies to them is to be supplied by the Maison.'] },
+    ],
+  },
+};
 
 export const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
