@@ -13,6 +13,12 @@
 a:hover>.door:not(.x),.turn:hover .door,.turn:focus-visible .door{transform:translateY(-6px);filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
 a:hover>.door img,a:focus-visible>.door img{transform:scale(1.05)}
 
+/* a plain plate: the picture and a fine line set inside it */
+.plate{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#000}
+.plate::after{content:"";position:absolute;inset:clamp(8px,1vw,14px);border:1px solid rgba(233,200,186,.55);pointer-events:none}
+.plate img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.turn:hover .plate img,.turn:focus-visible .plate img{transform:scale(1.05)}
+
 /* overview */
 #intro{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(62svh,620px);padding:calc(var(--bar) + clamp(40px,8svh,96px)) var(--pad) clamp(40px,7svh,88px)}
 #intro h1{font-size:clamp(52px,min(8.4vw,15svh),150px);line-height:1;margin-bottom:clamp(16px,3svh,30px)}
@@ -63,7 +69,7 @@ a:hover>.door img,a:focus-visible>.door img{transform:scale(1.05)}
 #next{padding:clamp(56px,8vw,112px) var(--pad)}
 #next[hidden]{display:none}
 .turn{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3svh,30px);text-align:center}
-.turn .medal{display:block;width:clamp(96px,9vw,132px)}
+.turn .medal{display:block;width:clamp(120px,11vw,170px)}
 .turn .small{display:block;font-size:15px;color:var(--rose-lt);letter-spacing:.03em}
 .turn h2{display:inline;font-size:clamp(36px,5vw,76px);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s}
 .turn:hover h2,.turn:focus-visible h2{background-size:100% 1px}

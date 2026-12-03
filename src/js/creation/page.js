@@ -24,7 +24,7 @@ export function initCreation(viewer) {
 
   const slides = $('.slides'), thumbs = $('.thumbs');
   slides.innerHTML = gallery.map((g, i) => `<button class="slide" style="--bg:${g.bg || '#000'}" aria-label="Enlarge: ${g.alt}"><img src="${g.image}" alt="${g.alt}" ${i ? ' loading="lazy"' : ''}></button>`).join('');
-  thumbs.innerHTML = gallery.map((g, i) => `<button aria-label="Picture ${i + 1} of ${gallery.length}"><svg class="rim" viewBox="0 0 100 133.2" aria-hidden="true"><use href="#shape"/></svg><span><img src="${g.image}" alt=""></span></button>`).join('');
+  thumbs.innerHTML = gallery.map((g, i) => `<button aria-label="Picture ${i + 1} of ${gallery.length}"><span><img src="${g.image}" alt=""></span></button>`).join('');
   const items = $$('.slide', slides), picks = $$('button', thumbs);
   let current = 0;
 

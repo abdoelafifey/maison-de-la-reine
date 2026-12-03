@@ -16,8 +16,8 @@
 
 #request .about{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:14px 0;margin-bottom:6px;border-block:1px solid rgba(80,2,15,.28)}
 #request .about[hidden]{display:none}
-.about .medal{display:block;flex:none;width:52px;aspect-ratio:100/133.2}
-.about .medal span{display:block;width:100%;height:100%;overflow:hidden;clip-path:url(#frame);background:#000}
+.about .medal{display:block;flex:none;width:52px;aspect-ratio:4/5}
+.about .medal span{display:block;width:100%;height:100%;overflow:hidden;background:#000}
 .about .medal img{width:100%;height:100%;object-fit:cover}
 .about p{flex:1;min-width:0;line-height:1.4}
 .about strong{display:block;font:400 20px/1.3 var(--title);color:var(--wine)}

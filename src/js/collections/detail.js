@@ -1,7 +1,7 @@
 // One collection: its description, its creations, and the next collection to walk into
 import { $ } from '../util.js';
 import { collections, products, piecesOf, slug } from '../data.js';
-import { door, collectionUrl } from './door.js';
+import { plate, collectionUrl } from './door.js';
 
 export function initDetail() {
   const wanted = new URLSearchParams(location.search).get('c');
@@ -13,7 +13,7 @@ export function initDetail() {
   $('#hName').textContent = c.name;
   $('#hIntro').textContent = c.intro;
   $('#hText').textContent = c.description;
-  $('#hDoor').innerHTML = door(c);
+  $('#hDoor').innerHTML = plate(c);
   $('#hVisit').href = `appointment.html?house=${slug(c.name)}`;
   $('#hSee').hidden = !pieces.length;
 
@@ -33,5 +33,5 @@ export function initDetail() {
   $('#next').hidden = collections.length < 2;
   $('#nextLink').href = collectionUrl(next);
   $('#nextName').textContent = next.name;
-  $('#nextDoor').innerHTML = door(next, true);
+  $('#nextDoor').innerHTML = plate(next, true);
 }

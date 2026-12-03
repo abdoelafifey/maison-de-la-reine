@@ -171,8 +171,8 @@ legend{font-family:var(--title);font-size:clamp(21px,6vw,25px);line-height:1.25;
 
 /* pictures set inside the brand statement */
 #say b{font-weight:inherit;white-space:nowrap}
-#say .pic{display:inline-block;width:1.02em;height:1.36em;vertical-align:-.38em;margin:-.3em .08em;padding:0;position:relative;font-style:normal;opacity:0;transform:scale(.55) rotate(-7deg);transition:opacity .6s,transform .9s cubic-bezier(.2,.7,.2,1);background:linear-gradient(135deg,#9a6c5f,#f6ddd0 38%,#a9786a 60%,#ebcabc);clip-path:url(#frame)}
-#say .pic>i{position:absolute;inset:2px;overflow:hidden;clip-path:url(#frame);background:#14080a}
+#say .pic{display:inline-block;width:1.02em;height:1.36em;vertical-align:-.38em;margin:-.3em .08em;padding:0;position:relative;font-style:normal;opacity:0;transform:scale(.55) rotate(-7deg);transition:opacity .6s,transform .9s cubic-bezier(.2,.7,.2,1);background:linear-gradient(135deg,#9a6c5f,#f6ddd0 38%,#a9786a 60%,#ebcabc)}
+#say .pic>i{position:absolute;inset:2px;overflow:hidden;background:#14080a}
 #say .pic img{width:100%;height:100%;object-fit:cover}
 #say img[data-src="drops-worn"]{transform:scale(1.75);transform-origin:52% 36%}
 #say img[data-src="rings"]{transform:scale(1.9);transform-origin:52% 46%}
@@ -221,30 +221,11 @@ footer>:not(.candle){translate:0 var(--rise,0)}
 footer.lit .emblem path{fill-opacity:1;stroke-dashoffset:0;stroke-opacity:0}
 .tagline{font-family:var(--title);font-size:clamp(34px,min(4.4vw,7.2svh),74px);line-height:1.1;text-align:center;margin-top:clamp(10px,1.8svh,22px);max-width:100%}
 .houses{width:100%;margin-top:clamp(16px,3.4svh,40px)}
-.houses ul{--mw:min(158px,16.6svh,13.4vw);list-style:none;display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;gap:clamp(24px,4.6vw,68px);padding:12px 8px 8px}
-.houses li{flex:none;width:var(--mw)}
-.houses a{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.8svh,18px)}
-.art{position:relative;display:block;width:100%;aspect-ratio:100/133.2;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
-.face{position:absolute;inset:3.5%;clip-path:url(#frame);background:#103127 url('../assets/velvet-green.webp') center/cover}
-.seal{position:absolute;left:18%;top:28%;width:64%;height:44%;fill:url(#foilG);transition:opacity .5s}
-.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity .6s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none}
-.rim path{vector-effect:non-scaling-stroke;transition:opacity .5s,stroke-width .5s}
-.rim .a{stroke:url(#foilG);stroke-width:1.5}
-.rim .b{stroke:var(--rose-lt);stroke-width:.7;opacity:0}
-.name{font-family:var(--title);font-size:16px;white-space:nowrap;color:var(--rose-lt);padding-bottom:5px;background:linear-gradient(var(--rose-lt),var(--rose-lt)) center bottom/0 1px no-repeat;transition:background-size .5s,color .3s}
-.houses li.on .art,.houses a:focus-visible .art{transform:translateY(-5px);filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
-.houses li.on img,.houses a:focus-visible img{opacity:1;transform:none}
-.houses li.on .seal,.houses a:focus-visible .seal{opacity:0}
-.houses li.on .b,.houses a:focus-visible .b{opacity:.55}
-.houses li.on .name,.houses a:focus-visible .name{color:#fff;background-size:100% 1px}
-@media(hover:hover){
-  .houses a:hover .art{transform:translateY(-5px);filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
-  .houses a:hover img{opacity:1;transform:none}
-  .houses a:hover .seal{opacity:0}
-  .houses a:hover .b{opacity:.55}
-  .houses a:hover .name{color:#fff;background-size:100% 1px}
-}
+.houses ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px clamp(28px,4.4vw,72px);padding:8px}
+.houses a{display:block;padding:6px 0}
+.name{font-family:var(--title);font-size:clamp(18px,1.7vw,26px);white-space:nowrap;color:var(--rose-lt);padding-bottom:6px;background:linear-gradient(var(--rose-lt),var(--rose-lt)) center bottom/0 1px no-repeat;transition:background-size .5s,color .3s}
+.houses a:focus-visible .name{color:#fff;background-size:100% 1px}
+@media(hover:hover){.houses a:hover .name{color:#fff;background-size:100% 1px}}
 .cols{width:100%;margin-top:auto;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:30px;border-top:1px solid rgba(217,179,165,.3);padding-top:clamp(18px,3.2svh,32px);font-size:15px;line-height:1.5}
 footer .houses+.cols{margin-top:auto}
 .houses{margin-bottom:clamp(16px,3svh,36px)}
@@ -330,15 +311,10 @@ header .only{display:none}
   #creations .row .btn{padding:0 16px}
   .steps{margin-top:0}
 }
-@media(min-width:601px) and (max-width:900px){
-  .houses ul{--mw:min(124px,14.4vw);gap:22px}
-}
 @media(max-width:600px){
   .tagline{max-width:9em}
-  .houses{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);width:auto;align-self:stretch}
-  .houses ul{--mw:min(124px,34vw);justify-content:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px calc(50% - var(--mw) / 2);scrollbar-width:none}
-  .houses ul::-webkit-scrollbar{display:none}
-  .houses li{scroll-snap-align:center}
+  .houses ul{gap:6px 26px}
+  .name{font-size:19px}
 }
 @media(max-width:600px){
   #say{font-size:clamp(27px,min(9.4vw,6.4svh),52px);line-height:1.5}
@@ -477,8 +453,8 @@ header .only{display:none}
   legend{font-size:32px}
   .chips span{min-height:58px;padding:0 26px}
   .tagline{font-size:clamp(90px,min(4.4vw,8svh),128px)}
-  .houses ul{--mw:min(220px,16.6svh);gap:96px}
-  .name{font-size:22px}
+  .houses ul{gap:16px 96px}
+  .name{font-size:30px}
   .cols h2{font-size:28px}
   .word{width:360px}
 }

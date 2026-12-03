@@ -66,8 +66,8 @@
   #request fieldset{margin-top:36px}
   .choose{display:flex;gap:18px;align-items:center}
   .choose>div{flex:1;min-width:0}
-  .medal{display:block;flex:none;width:66px;aspect-ratio:100/133.2}
-  .medal span{display:block;width:100%;height:100%;overflow:hidden;clip-path:url(#frame);background:#000}
+  .medal{display:block;flex:none;width:58px;aspect-ratio:4/5}
+  .medal span{display:block;width:100%;height:100%;overflow:hidden;background:#000}
   .medal img{width:100%;height:100%;object-fit:cover}
 }
 @media(max-width:600px){
@@ -101,8 +101,8 @@ html.picking{overflow:hidden}
 
 .option{display:flex;align-items:center;gap:16px;width:100%;padding:8px 10px;text-align:left;transition:background-color .25s}
 .option:hover,.option:focus-visible{background:rgba(80,2,15,.07)}
-.option .thumb{flex:none;width:36px;aspect-ratio:100/133.2}
-.option .thumb>span{display:block;width:100%;height:100%;overflow:hidden;clip-path:url(#frame);background:#000}
+.option .thumb{flex:none;width:38px;aspect-ratio:4/5}
+.option .thumb>span{display:block;width:100%;height:100%;overflow:hidden;background:#000}
 .option .thumb img{width:100%;height:100%;object-fit:cover}
 .option .words{min-width:0;font-size:16px;line-height:1.4}
 .option .words>*{display:block}
@@ -120,8 +120,8 @@ html.picking{overflow:hidden}
 .week{margin-top:12px;padding-bottom:8px;border-bottom:1px solid rgba(80,2,15,.22);font-size:13px;color:var(--wine)}
 .days{padding-top:6px;grid-auto-rows:46px}
 .day{position:relative;display:grid;place-items:center;font-size:16px;isolation:isolate}
-/* the chosen day sits in the emblem's frame */
-.day::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:33px;height:44px;translate:-50% -50%;clip-path:url(#frame);background:transparent;transition:background-color .25s}
+/* the chosen day sits in a circle */
+.day::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:40px;height:40px;border-radius:50%;translate:-50% -50%;background:transparent;transition:background-color .25s}
 .day:hover:not(:disabled)::before,.day:focus-visible::before{background:rgba(80,2,15,.12)}
 .day:focus-visible{outline:0!important}
 .day:focus-visible span{text-decoration:underline;text-underline-offset:5px}

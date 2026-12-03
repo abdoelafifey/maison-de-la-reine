@@ -59,3 +59,6 @@ The repository is connected to Vercel (project maison-de-la-reine). A push to `m
 
 ## FAQs, Privacy Policy, Website Terms, 404
 `faqs.html`, `privacy.html` and `terms.html` share one template (`src/js/info/page.js`, `src/styles/info.css`) filled from `faqs` and `legal` in `src/js/data.js`. The legal wording is placeholder text that shows the layout: the client supplies and approves the final version (BRD-C1-050, BRD-C1-052). `404.html` is the page-not-found screen; hosting serves it for unknown addresses.
+
+## The emblem frame
+The frame is kept for the big moments: the logo, the home opening, the doors on the Collections overview and the opening onto the crown that ends the About page. Everywhere else a picture is a plain plate (`plate()` in `src/js/collections/door.js`) with a fine rose-gold line set inside it, so the shape does not wear out.

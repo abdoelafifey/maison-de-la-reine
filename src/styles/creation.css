@@ -4,12 +4,11 @@
 #piece{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;padding-top:var(--bar);padding-bottom:clamp(64px,10svh,144px)}
 .gallery{--foot:clamp(20px,3.4svh,40px);position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;grid-template-columns:auto auto;gap:clamp(16px,2.2vw,36px);padding:12px 0 var(--foot) var(--pad);min-height:520px}
 .thumbs{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
-.thumbs button{position:relative;width:clamp(48px,4.4vw,70px);aspect-ratio:100/133.2;transition:transform .4s}
-.thumbs span{position:absolute;inset:3px;overflow:hidden;clip-path:url(#frame);background:#000}
+.thumbs button{position:relative;width:clamp(48px,4.4vw,70px);aspect-ratio:4/5;transition:transform .4s}
+.thumbs span{position:absolute;inset:0;overflow:hidden;background:#000;outline:1px solid transparent;outline-offset:3px;transition:outline-color .4s}
 .thumbs img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .4s}
-.thumbs .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rose);stroke-width:1.6;opacity:0;transition:opacity .4s}
 .thumbs button:hover img,.thumbs [aria-current=true] img{opacity:1}
-.thumbs [aria-current=true] .rim{opacity:1}
+.thumbs [aria-current=true] span{outline-color:var(--rose)}
 /* the frame keeps the pictures' own 4:5 shape, so each one fills it edge to edge and the jewel is never trimmed */
 .slides{grid-column:2;grid-row:1;position:relative;overflow:hidden;background:#000;align-self:center;aspect-ratio:4/5;width:min(calc((max(100svh - var(--bar),520px) - 12px - var(--foot)) * .8),calc(55vw - var(--pad) - 110px))}
 .slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;cursor:zoom-in;overflow:hidden;transition:opacity .7s}
