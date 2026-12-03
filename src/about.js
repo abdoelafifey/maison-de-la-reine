@@ -10,7 +10,7 @@ import { initFooter } from './js/sections/footer.js';
 import { initAbout } from './js/about/page.js';
 import './js/scroll.js';
 
-initAbout();
+const update = initAbout();
 initPages();
-const frame = [initHeader({ stay: true }), initFooter()];
+const frame = [initHeader({ stay: true }), initFooter(), update];
 gsap.ticker.add((time) => frame.forEach((update) => update(time * 1000)));

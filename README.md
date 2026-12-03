@@ -55,3 +55,4 @@ The repository is connected to Vercel (project maison-de-la-reine). A push to `m
 ## About the Maison
 
 - `about.html` shows the brand text from the brand guidelines (story, purpose, vision, mission, craftsmanship). In the live site the text and pictures come from the CMS (BRD-C1-014, 015). The header, footer and home links point to it.
+- The page is staged on scroll: a full-screen opening picture, a story that passes beside a fixed picture, a pinned three-line promise, purpose / vision / mission that lay themselves over one another, and a closing sentence that lights word by word. The markup stays plain text; the movement is in `src/js/about/page.js`, and reduced-motion users get the same content without it.
