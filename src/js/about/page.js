@@ -1,22 +1,30 @@
 // About the Maison: the brand text sits in the page. The pictures, the craft notes and every
 // movement on scroll are set here, so the markup stays plain text a CMS can fill.
-import { $, $$, clamp, calm } from '../util.js';
+// Each part moves in its own way: the opening drifts, the vision floats, the promise travels
+// sideways, the aims read in turn, the craft rises at three speeds, and the emblem opens on the crown.
+import { $, $$, clamp, smooth, lerp, calm, FRAME } from '../util.js';
 import I from '../images.js';
 import { craftStops } from '../data.js';
-import { door } from '../collections/door.js';
+
+// the emblem frame as numbers, so it can be redrawn at any size around any point
+const frameNums = FRAME.match(/[MLCZ]|-?[\d.]+/g);
+function framePath(cx, cy, h) {
+  const k = h / 133.2; let n = 0;
+  return frameNums.map((t) => {
+    if (/[MLCZ]/.test(t)) return t;
+    const v = +t, axis = n++ % 2;
+    return +(axis ? cy + (v - 66.6) * k : cx + (v - 50) * k).toFixed(1);
+  }).join(' ');
+}
 
 export function initAbout() {
   $('#leadImg').src = I.queen;
   $('#kingdomImg').src = I.crown;
-  $('#storyDoor').innerHTML = door({ image: I.column, focus: '50% 40%' });
-  $('#makingList').innerHTML = craftStops.map((s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`).join('');
-  [I['d-band'], I['d-seal']].forEach((src, i) => { $$('#making .shot img')[i].src = src; });
-
-  // the promise: one picture for each line, shown as the line lights
-  const picks = [{ image: I.ruby, focus: '50% 30%' }, { image: I.curtain, focus: '50% 30%' }, { image: I.mono, focus: '30% 50%' }];
-  $('#promiseDoor').innerHTML = `<span class="door"><span class="pane">${picks.map((c) => `<img src="${c.image}" alt="" style="object-position:${c.focus}">`).join('')}</span><svg class="rim" viewBox="0 0 100 133.2" aria-hidden="true"><path d="M50 0L85.9 35.165C94.9 43.823 100 55.278 100 66.6C100 78.322 94.9 89.377 85.9 97.902L50 133.2L14.1 97.902C5.1 89.377 0 78.322 0 66.6C0 55.278 5.1 43.823 14.1 35.165Z"/></svg></span>`;
-  const aims = [{ image: I.veil, focus: '50% 55%' }, { image: I['regent-crown'], focus: '50% 40%' }, { image: I['emerald-pair'], focus: '50% 40%' }];
-  $$('[data-door]').forEach((el) => { el.innerHTML = door(aims[+el.dataset.door]); });
+  $('#note .a img').src = I.column; $('#note .a img').style.objectPosition = '80% 40%';
+  $('#note .b img').src = I['spiral-pendant'];
+  [I.curtain, I.veil, I.mono].forEach((src, i) => { $$('#promise .photo img')[i].src = src; });
+  const macro = [I['d-emerald'], I['d-band'], I['d-dome']];
+  $('#makingList').innerHTML = craftStops.map((s, i) => `<li><figure><img src="${macro[i]}" alt=""></figure><h3>${s.title}</h3><p>${s.text}</p></li>`).join('');
 
   // the closing sentence arrives word by word
   const say = $('#kingdomText');
@@ -24,43 +32,71 @@ export function initAbout() {
   const words = $$('span', say);
 
   const lead = $('#lead'), leadBg = $('.bg', lead), words1 = $('.words', lead);
-  const promise = $('#promise'), pimgs = $$('#promiseDoor img'), lines = $$('.lines li', promise);
-  const paras = $$('#story .texts p');
-  const kingdom = $('#kingdom'), kbg = $('.bg', kingdom);
-  const shots = $$('#making .shot');
+  const note = $('#note'), figs = $$('.fig', note), paras = $$('#note .texts p');
+  const promise = $('#promise'), track = $('.track', promise), panels = $$('.panel', promise), pphotos = $$('.photo img', promise), bar = $('.bar i', promise);
+  const aims = $$('#aims .aim');
+  const making = $$('#makingList li');
+  const kingdom = $('#kingdom'), kbg = $('.bg', kingdom), kimg = $('img', kbg), ring = $('.ring path', kingdom), row = $('.row', kingdom), shade = $('.shade', kingdom), close = $('.close', kingdom);
   addEventListener('load', () => lead.classList.add('in'));
   requestAnimationFrame(() => lead.classList.add('in'));
 
   return () => {
-    if (calm) { words.forEach((w) => w.classList.add('on')); lines.forEach((l) => l.classList.add('on')); pimgs[0].classList.add('on'); paras.forEach((p) => { p.style.opacity = 1; }); return; }
+    const W = innerWidth, H = innerHeight, stacked = W <= 900;
+    if (calm) {
+      words.forEach((w) => w.classList.add('on')); panels.forEach((p) => p.classList.add('on'));
+      [...paras, ...aims].forEach((p) => { p.style.opacity = 1; }); kbg.style.clipPath = 'none'; ring.removeAttribute('d'); return;
+    }
     // the opening picture drifts upward more slowly than the page; the words leave first
-    const y = clamp(scrollY / innerHeight, 0, 1.2);
+    const y = clamp(scrollY / H, 0, 1.2);
     leadBg.style.transform = `translate3d(0,${y * 12}svh,0)`;
     words1.style.transform = `translate3d(0,${-y * 8}svh,0)`;
     words1.style.opacity = clamp(1.25 - y * 1.5);
 
-    // the story: the sentence nearest the middle of the screen is the one that reads
+    // the vision: the sentence nearest the middle reads, the two pictures float at their own pace
     paras.forEach((p) => {
-      const r = p.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .5) / innerHeight;
-      p.style.opacity = clamp(1.3 - d * 2.4, .18, 1).toFixed(3);
+      const r = p.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - H * .5) / H;
+      p.style.opacity = clamp(1.3 - d * 2.4, .14, 1).toFixed(3);
+    });
+    const nr = note.getBoundingClientRect(), np = (nr.top + nr.height / 2 - H / 2) / H;
+    figs.forEach((f, i) => { f.style.transform = stacked ? '' : `translate3d(0,${np * (i ? -240 : 130)}px,0)`; });
+
+    // the promise: the page scrolls, the row of pictures travels sideways
+    const pr = promise.getBoundingClientRect(), q = clamp(-pr.top / (pr.height - H));
+    if (stacked) {
+      track.style.transform = ''; pphotos.forEach((m) => { m.style.transform = ''; });
+      panels.forEach((p) => { const r = p.getBoundingClientRect(); p.classList.toggle('on', r.top < H * .62 && r.bottom > H * .3); });
+    } else {
+      track.style.transform = `translate3d(${-q * 200}vw,0,0)`;
+      pphotos.forEach((m, i) => { m.style.transform = `translate3d(${(i - q * 2) * 6}vw,0,0)`; });
+      panels.forEach((p, i) => p.classList.toggle('on', Math.abs(i - q * 2) < .55));
+      bar.style.transform = `scaleX(${q})`;
+    }
+
+    // purpose, vision, mission: the one in the middle is the one that reads
+    aims.forEach((a) => {
+      const r = a.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - H * .5) / H;
+      a.style.opacity = clamp(1.45 - d * 2.2, .16, 1).toFixed(3);
     });
 
-    // the promise: the section is tall, the scene stays still while the lines change
-    const pr = promise.getBoundingClientRect(), q = clamp(-pr.top / (pr.height - innerHeight));
-    const at = Math.min(lines.length - 1, Math.floor(q * lines.length * .999));
-    lines.forEach((l, i) => l.classList.toggle('on', i === at));
-    pimgs.forEach((m, i) => m.classList.toggle('on', i === at));
-
-    // the two craft pictures move at different speeds
-    shots.forEach((s, i) => {
-      const r = s.parentElement.getBoundingClientRect(), p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      s.style.transform = `translate3d(0,${p * (i ? -90 : 60)}px,0)`;
+    // the craft: three close pictures climb at three speeds
+    making.forEach((m, i) => {
+      const r = m.getBoundingClientRect(), p = (r.top + r.height / 2 - H / 2) / H;
+      m.style.transform = stacked ? '' : `translate3d(0,${p * [-40, 70, -110][i]}px,0)`;
     });
 
-    // the closing: a slow push into the picture, and the sentence lights word by word
-    const kr = kingdom.getBoundingClientRect(), kp = clamp((innerHeight - kr.top) / (kr.height + innerHeight));
-    kbg.style.transform = `translate3d(0,${(kp - .5) * 14}svh,0) scale(${1.08 + (kp) * .08})`;
-    const lit = clamp((innerHeight * .8 - say.getBoundingClientRect().top) / (innerHeight * .5));
+    // the closing: the emblem opens until the crown fills the screen, then the sentence lights
+    const kr = kingdom.getBoundingClientRect(), kq = clamp(-kr.top / (kr.height - H));
+    const open = smooth(0, .55, kq);
+    if (open >= 1) { kbg.style.clipPath = 'none'; ring.setAttribute('d', ''); }
+    else {
+      const d = framePath(W / 2, H / 2, lerp(H * .56, H * 4.6, open));
+      kbg.style.clipPath = `path('${d}')`; ring.setAttribute('d', d); ring.style.opacity = clamp(1 - open * 1.6);
+    }
+    shade.style.opacity = open.toFixed(3);
+    kimg.style.transform = `scale(${lerp(1.3, 1.02, open)})`;
+    close.style.opacity = clamp((kq - .5) / .12);
+    const lit = clamp((kq - .56) / .3);
     words.forEach((w, i) => w.classList.toggle('on', i < lit * words.length));
+    row.classList.toggle('on', kq > .9);
   };
 }
