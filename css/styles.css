@@ -217,11 +217,10 @@ body.menu-open{overflow:hidden}
 
 /* ---------- tablet ---------- */
 @media (max-width:1100px){
-  .hd{grid-template-columns:auto 1fr auto;padding-inline:var(--pad)}
+  .hd{grid-template-columns:1fr auto;padding-inline:var(--pad)}
   .hd nav,.hd .hd__r{display:none}
-  .hd__logo{width:84px;height:48px;grid-column:2;justify-self:center}
-  .burger{display:block;grid-column:3}
-  .hd::before{content:"";grid-column:1}
+  .hd__logo{width:84px;height:48px;grid-column:1;justify-self:start}
+  .burger{display:block;grid-column:2;margin-right:-10px}
   .cats__grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
   .tile{aspect-ratio:3/4;grid-column:auto!important;grid-row:auto!important}
   .tile:last-child{grid-column:1/-1!important;aspect-ratio:16/10}
