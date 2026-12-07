@@ -111,7 +111,7 @@
       const imgs = items.map((w) => $('img', w));
       const tl = gsap.timeline({ scrollTrigger: { trigger: key, start: opts.start || 'top 85%', once: true } });
       tl.to(items, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power4.inOut', stagger: opts.stagger ?? 0.12 }, 0)
-        .fromTo(imgs, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'power3.out', stagger: opts.stagger ?? 0.12 }, 0);
+        .fromTo(imgs, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'power3.out', stagger: opts.stagger ?? 0.12, clearProps: 'transform,scale,translate,rotate' }, 0);
     });
   };
   imgReveal('.tile', { group: '.cats__grid', stagger: 0.14, start: 'top 80%' });

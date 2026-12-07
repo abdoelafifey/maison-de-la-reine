@@ -92,7 +92,7 @@ body.menu-open{overflow:hidden}
 .cats__grid{display:grid;grid-template-columns:360fr 290fr 290fr 320fr;grid-template-rows:308px 308px;gap:12px;margin-top:48px}
 .tile{position:relative;overflow:hidden;background:var(--ivory);display:block}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.tile:hover img{transform:scale(1.04)}
+
 .tile--tall{grid-row:span 2}
 .tile__label{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:18px;padding:12px 14px 12px 18px;background:var(--white);font:400 24px/30px var(--title);color:var(--ink)}
 .tile__label .ico{width:20px;height:20px;transition:transform .3s var(--ease)}
@@ -148,7 +148,7 @@ body.menu-open{overflow:hidden}
 .ctile{flex:none;width:400px;scroll-snap-align:start;display:flex;flex-direction:column;gap:16px}
 .ctile__img{position:relative;width:100%;height:520px;overflow:hidden;background:var(--ivory)}
 .ctile__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.ctile:hover .ctile__img img{transform:scale(1.04)}
+
 .ctile__cap{display:flex;justify-content:space-between;align-items:center;font:400 28px/34px var(--title)}
 .ctile__cap .ico{width:20px;height:20px;transition:transform .3s var(--ease)}
 .ctile:hover .ctile__cap .ico{transform:translate(2px,-2px)}
@@ -157,7 +157,7 @@ body.menu-open{overflow:hidden}
 .maison{padding:0;overflow:hidden}
 .maison__row{position:relative;min-height:720px;display:grid;grid-template-columns:45.83% minmax(0,1fr);grid-template-rows:1fr auto;padding-right:var(--gut)}
 .maison__img--a{grid-column:1;grid-row:1/3}
-.maison__img--a div{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ivory)}.maison__img--a img{position:absolute;inset:0}
+.maison__img--a div{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ivory)}.maison__img--a .ph{position:absolute;inset:0;display:block}.maison__img--a img{position:absolute;inset:0}
 .maison__img img{width:100%;height:100%;object-fit:cover}
 .maison__img--b{position:absolute;left:38.9%;top:320px;width:270px;height:360px;z-index:2}
 .maison__img--b div{width:100%;height:100%;overflow:hidden;background:var(--ivory);border:10px solid var(--white);box-sizing:border-box;box-shadow:0 30px 60px -30px rgba(43,1,8,.35)}
@@ -196,7 +196,7 @@ body.menu-open{overflow:hidden}
 .scard{display:flex;flex-direction:column;gap:20px}
 .scard__img{aspect-ratio:630/500;overflow:hidden;background:var(--ivory)}
 .scard__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.scard:hover .scard__img img{transform:scale(1.03)}
+
 .scard__text{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .scard h3{font:400 28px/34px var(--title)}
 .scard p{font:400 14px/22px var(--text);color:var(--mute)}
@@ -336,3 +336,10 @@ body.menu-open{overflow:hidden}
 .hd{animation:hd-in .6s .1s both}
 @media (prefers-reduced-motion:reduce){.hd{animation:none}}
 @media (max-width:720px){.ft__col:last-child{grid-column:1/-1}}
+
+/* photo hover: a slow zoom inside the frame. Uses the separate `scale` property so it never fights the scroll-reveal transform */
+@media (hover:hover) and (pointer:fine){
+  .tile img,.ctile__img img,.scard__img img,.craft__img img,.maison__img img{transition:scale 1.2s var(--ease)}
+  .tile:hover img,.ctile:hover .ctile__img img,.scard:hover .scard__img img,.craft__item:hover .craft__img img,.maison__img:hover img{scale:1.07}
+}
+@media (prefers-reduced-motion:reduce){.tile img,.ctile__img img,.scard__img img,.craft__img img,.maison__img img{transition:none}.tile:hover img,.ctile:hover .ctile__img img,.scard:hover .scard__img img,.craft__item:hover .craft__img img,.maison__img:hover img{scale:1}}
