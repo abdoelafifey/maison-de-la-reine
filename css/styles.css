@@ -247,8 +247,8 @@ body.menu-open{overflow:hidden}
   .tile__label{left:10px;bottom:10px;gap:10px;padding:9px 10px 9px 12px;font-size:18px;line-height:22px}
   .tile__label .ico{width:16px;height:16px}
   .sig{gap:36px}
-  .card{width:min(320px,82vw);height:600px}
-  .card__img{height:360px}.card__dots{top:416px}.card__text{top:450px}.card .link{top:544px}
+  .card{width:min(320px,82vw);height:508px}
+  .card__img{top:20px;height:300px}.card__dots{top:340px}.card__text{top:372px}.card .link{top:458px}
   .camp{min-height:640px;padding-block:64px}
   .camp__shade{background:linear-gradient(180deg,rgba(255,249,243,.9) 0%,rgba(255,249,243,.6) 60%,rgba(255,249,243,.25) 100%)}
   .camp__cta .btn{flex:1}
