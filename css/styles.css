@@ -345,3 +345,8 @@ body.menu-open{overflow:hidden}
   .tile:hover img,.ctile:hover .ctile__img img,.scard:hover .scard__img img,.craft__item:hover .craft__img img,.maison__img:hover img{scale:1.07}
 }
 @media (prefers-reduced-motion:reduce){.tile img,.ctile__img img,.scard__img img,.craft__img img,.maison__img img{transition:none}.tile:hover img,.ctile:hover .ctile__img img,.scard:hover .scard__img img,.craft__item:hover .craft__img img,.maison__img:hover img{scale:1}}
+/* loupe over the signature photographs (pointer devices only) */
+.loupe{position:fixed;left:0;top:0;z-index:69;width:156px;height:156px;border-radius:50%;pointer-events:none;opacity:0;background-color:var(--ivory);background-repeat:no-repeat;background-blend-mode:multiply;box-shadow:0 0 0 1px rgba(29,16,18,.22),0 22px 44px -18px rgba(43,1,8,.5);transition:opacity .25s;display:none}
+.loupe.is-on{opacity:1}
+@media (hover:hover) and (pointer:fine){.js .loupe{display:block}.js .card:hover .card__img{transform:none}}
+@media (prefers-reduced-motion:reduce){.loupe{transition:none}}
