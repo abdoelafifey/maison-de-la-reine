@@ -68,7 +68,9 @@ body.menu-open{overflow:hidden}
 /* ---------- 1 hero ---------- */
 .hero{position:relative;min-height:max(100svh,680px);display:flex;align-items:flex-end;padding:140px var(--gut) clamp(56px,9.1vh,82px);color:var(--ivory);overflow:hidden;background:var(--wine-deep)}
 .hero__img,.hero__shade,.hero__shade2{position:absolute;inset:0;width:100%;height:100%}
-.hero__img{object-fit:cover}
+.hero__img{object-fit:cover;object-position:68% 35%}
+@media (min-width:1101px){.hero{background:#050102}.hero__img{left:13%;width:87%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%);object-position:100% 30%}}
+@media (max-width:1100px){.hero__img{object-position:56% 35%}}
 .hero__shade{background:linear-gradient(180deg,rgba(43,1,8,.75) 0%,rgba(80,2,15,.25) 35%,rgba(80,2,15,.35) 65%,rgba(43,1,8,.92) 100%);opacity:.55}
 .hero__shade2{background:linear-gradient(90deg,rgba(18,1,4,.85) 0%,rgba(23,1,4,.35) 50%,rgba(24,1,4,0) 100%)}
 .hero__copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:26px;max-width:680px}
