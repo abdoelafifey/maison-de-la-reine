@@ -185,12 +185,55 @@
     rail.addEventListener('dragstart', (e) => e.preventDefault());
     rail.addEventListener('selectstart', (e) => { if (down) e.preventDefault(); });
     if (fine && chip) {
-      rail.addEventListener('pointerenter', () => gsap.to(chip, { opacity: 1, scale: 1, duration: 0.3 }));
+      rail.addEventListener('pointerenter', () => gsap.to(chip, { opacity: document.querySelector('.loupe.is-on') ? 0 : 1, scale: 1, duration: 0.3 }));
       rail.addEventListener('pointerleave', () => { if (!down) gsap.to(chip, { opacity: 0, scale: 0.6, duration: 0.3 }); });
       rail.addEventListener('pointerdown', () => gsap.to(chip, { scale: 0.85, duration: 0.2 }));
       rail.addEventListener('pointerup', () => gsap.to(chip, { scale: 1, duration: 0.2 }));
     }
   });
+
+  /* ---------- loupe: a lens that follows the cursor over the signature photographs ---------- */
+  const sigRail = $('#sigRail');
+  if (fine && sigRail) {
+    const lens = document.createElement('div');
+    lens.className = 'loupe';
+    lens.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(lens);
+    const Z = 2.6, R = 78;
+    let img = null, down = false;
+    const show = (on, restoreChip = true) => {
+      lens.classList.toggle('is-on', on);
+      if (chip && (on || restoreChip)) gsap.to(chip, { opacity: on ? 0 : 1, duration: 0.2, overwrite: 'auto' });
+    };
+    const move = (e) => {
+      const r = img.getBoundingClientRect();
+      const nw = img.naturalWidth || r.width, nh = img.naturalHeight || r.height;
+      const sc = Math.min(r.width / nw, r.height / nh), iw = nw * sc, ih = nh * sc;
+      const ox = r.left + (r.width - iw) / 2, oy = r.top + (r.height - ih) / 2;
+      const px = (e.clientX - ox) / iw, py = (e.clientY - oy) / ih;
+      lens.style.backgroundSize = iw * Z + 'px ' + ih * Z + 'px';
+      lens.style.backgroundPosition = (R - px * iw * Z) + 'px ' + (R - py * ih * Z) + 'px';
+      lens.style.transform = 'translate(' + (e.clientX - R) + 'px,' + (e.clientY - R) + 'px)';
+    };
+    sigRail.addEventListener('pointerover', (e) => {
+      const t = e.target.closest && e.target.closest('.card__img');
+      if (!t || down || t === img) return;
+      img = t;
+      lens.style.backgroundImage = 'url("' + (t.currentSrc || t.src) + '")';
+      move(e);
+      show(true);
+    });
+    sigRail.addEventListener('pointermove', (e) => { if (img && !down) move(e); });
+    sigRail.addEventListener('pointerout', (e) => {
+      if (!img) return;
+      const to = e.relatedTarget;
+      if (to && to.closest && to.closest('.card__img') === img) return;
+      img = null;
+      show(false, !!(to && sigRail.contains(to)));
+    });
+    sigRail.addEventListener('pointerdown', () => { down = true; if (img) { img = null; show(false); } });
+    window.addEventListener('pointerup', () => { down = false; });
+  }
 
   /* ---------- magnetic pull on the primary buttons ---------- */
   if (fine) {
