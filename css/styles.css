@@ -350,3 +350,10 @@ body.menu-open{overflow:hidden}
 .loupe.is-on{opacity:1}
 @media (hover:hover) and (pointer:fine){.js .loupe{display:block}.js .card:hover .card__img{transform:none}}
 @media (prefers-reduced-motion:reduce){.loupe{transition:none}}
+
+/* trust: three items */
+.trust__list{grid-template-columns:repeat(3,1fr);gap:clamp(32px,6vw,96px)}
+.trust__item .ico{width:40px;height:40px;stroke-width:1}
+.trust__item p{max-width:340px;font-size:15px;line-height:24px}
+@media (max-width:1100px){.trust__list{grid-template-columns:repeat(3,1fr);gap:32px}.trust__item h3{font-size:24px;line-height:30px}}
+@media (max-width:720px){.trust__list{grid-template-columns:1fr;row-gap:40px}}
