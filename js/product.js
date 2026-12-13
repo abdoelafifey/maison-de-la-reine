@@ -65,18 +65,8 @@
   window.addEventListener('resize', ask);
   ask();
 
-  /* ---------- the words beside the pictures: when the open rows make them taller than the screen,
-     they hold by their foot instead of their head, so nothing is ever out of reach ---------- */
-  const info = $('.pd__info');
-  const fit = () => {
-    if (!info) return;
-    if (!wide.matches) { info.style.top = ''; return; }
-    const t = top(), h = info.offsetHeight, vh = window.innerHeight;
-    info.style.top = (h > vh - t ? vh - h : t) + 'px';
-  };
-  if (info && 'ResizeObserver' in window) new ResizeObserver(fit).observe(info);
-  window.addEventListener('resize', fit);
-  fit();
+  /* the words beside the pictures stay pinned by their head (css sticky) until the pictures end */
+  const fit = () => {};
 
   /* ---------- the folded rows open and close softly, one at a time ---------- */
   const folds = $$('.pd__fd');

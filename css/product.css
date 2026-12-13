@@ -28,7 +28,7 @@
 .pd__rb[aria-current="true"]{opacity:1;color:var(--wine)}
 .pd__rb[aria-current="true"] .pd__rl{width:28px}
 
-.pd__info{position:sticky;top:var(--pd-top);align-self:start;display:flex;align-items:center;min-height:calc(100svh - var(--pd-top))}
+.pd__info{position:sticky;top:var(--pd-top);align-self:start;display:flex;align-items:flex-start}
 .pd__in{display:flex;flex-direction:column;width:100%;max-width:540px;margin:0 auto;padding:48px clamp(32px,4.4vw,80px) 56px}
 
 .pd__crumb{display:flex;align-items:center;gap:14px;font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
@@ -165,7 +165,7 @@ body.lb-open{overflow:hidden}
   .pd__v--photo .pd__px img{height:100%;margin-top:0}
   .pd__count{position:absolute;right:var(--pad);bottom:16px;display:flex;align-items:center;gap:10px;font:400 11px/14px var(--text);letter-spacing:.2em;color:var(--ink)}
   .pd__sep{width:18px;height:1px;background:currentColor;opacity:.5}
-  .pd__info{position:static;min-height:0}
+  .pd__info{position:static}
   .pd__in{max-width:none;padding:32px var(--pad) 8px}
   .pd__t{margin-top:20px;font-size:clamp(34px,9vw,42px)}
   .pd__acts{margin-top:28px}
