@@ -308,6 +308,13 @@ MAKING = [
 ]
 
 
+_idx = (ROOT / 'index.html').read_text()
+_sv = _idx[_idx.index('<section class="sec serv" id="services"'):]
+SERV = (_sv[:_sv.index('</section>') + len('</section>')]
+        .replace('<div class="sec__head">', '<div class="sec__head" data-rv>')
+        .replace('<a class="scard" ', '<a class="scard" data-rv '))
+
+
 def product_page(p, head, foot):
     name, key, cat, typ, mat, slug, _ = p
     col = next(c for c in COLLECTIONS if c['slug'] == slug)
@@ -338,8 +345,6 @@ def product_page(p, head, foot):
         ed_img, ed_alt, ed_pos = col['story_img'], col['story_alt'], col['story_pos']
     else:
         ed_img, ed_alt, ed_pos = col['hero'], f'The {col["name"]} collection', col['pos']
-    k = [x['slug'] for x in COLLECTIONS].index(slug)
-    nxt = COLLECTIONS[(k + 1) % len(COLLECTIONS)]
     plus = '<span class="pd__pm" aria-hidden="true"></span>'
     appt = 'index.html#services'
 
@@ -393,11 +398,7 @@ def product_page(p, head, foot):
   <ul class="cg">{"".join(card(x) for x in related)}</ul>
 </section>
 
-<a class="cn" href="{page_of(nxt['slug'])}" aria-label="Next collection, {e(nxt['name'])}">
-  <img class="cn__img" src="{nxt['hero']}" alt="" loading="lazy" style="object-position:{nxt['pos']}">
-  <span class="cn__shade" aria-hidden="true"></span>
-  <span class="cn__copy"><span class="cn__k">Next collection</span><span class="cn__t">{e(nxt['name'])}</span><span class="cn__l">Discover</span></span>
-</a>
+{SERV}
 
 </main>
 
