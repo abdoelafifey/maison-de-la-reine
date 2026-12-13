@@ -251,11 +251,6 @@ html.mm-on .mm-scrim{opacity:1;pointer-events:auto}
 .dw__lede{margin:6px 0 22px;font:400 30px/1.15 var(--title);letter-spacing:-.005em;color:var(--ink)}
 .dw__sub--cat .dw__links a{padding:8px 0}
 .dw__grid--cat{margin-top:40px}
-.dwc--ph .dwc__img{background:var(--ivory)}
-.dwc--ph .dwc__img img{object-fit:cover;padding:0;mix-blend-mode:normal;filter:none}
-.dwc--ph .dwc__n{font:400 11px/18px var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.dwc--ph:hover .dwc__n{color:var(--wine)}
-.dwc--ph:hover .dwc__img img{transform:scale(1.05)}
 .dw__sub--cat .dw__eds{margin-top:40px}
 @media (max-width:1000px){
   .dw__lede{margin:0 0 16px;font-size:28px}

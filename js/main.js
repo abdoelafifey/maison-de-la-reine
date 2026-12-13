@@ -240,7 +240,7 @@
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => {
       if (!es.some((x) => x.isIntersecting)) return;
-      sig.querySelectorAll('.card__det, .card__ph').forEach((im) => { im.loading = 'eager'; });
+      sig.querySelectorAll('.card__sl img').forEach((im) => { im.loading = 'eager'; });
       io.disconnect();
     }, { rootMargin: '600px 0px' });
     io.observe(sig);
