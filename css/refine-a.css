@@ -1,5 +1,5 @@
 /* Version A: house refinement, after Van Cleef & Arpels' level of detail.
-   Quieter type, centred compositions, text links in place of boxes, hairlines, thin icons. */
+   Quieter type, left-aligned on the margin grid, text links in place of boxes, hairlines, thin icons. */
 
 /* ---------- type and links ---------- */
 .eyebrow,.camp__eyebrow{font:400 12px/16px var(--text);letter-spacing:.2em}
@@ -15,23 +15,13 @@
 .sec__head .btn--outline::before{display:none}
 .sec__head .btn--outline:hover{color:var(--wine);background-size:30% 1px}
 
-/* ---------- section heads: centred, title then link ---------- */
+/* ---------- section heads: title left, link or intro right ---------- */
 .sec{padding-block:112px}
-.sec__head{position:relative;flex-direction:column;justify-content:flex-start;align-items:center;gap:18px;text-align:center}
-.sec__head .intro{margin-inline:auto;color:var(--mute)}
-.craft .sec__head,.serv .sec__head{align-items:center}
+.sec__head .intro{color:var(--mute)}
 
 /* ---------- header ---------- */
 .hd nav,.hd__r,.hd nav .hd__menu{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .hd__book{height:40px;padding:0 20px;font:400 12px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
-
-/* ---------- categories: refined label, no box ---------- */
-.cats__grid{margin-top:52px;gap:10px}
-.tile::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(0deg,rgba(29,16,18,.5),rgba(29,16,18,0));pointer-events:none}
-.tile__label{left:0;right:0;bottom:26px;z-index:1;justify-content:center;gap:0;padding:0;background:none;font:400 13px/16px var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--white)}
-.tile__label .ico{display:none}
-.tile__label::after{content:"";position:absolute;left:50%;bottom:-9px;width:0;height:1px;background:currentColor;transform:translateX(-50%);transition:width .5s var(--ease)}
-.tile:hover .tile__label::after{width:36px}
 
 /* ---------- signature creations: product cards ---------- */
 .sig{gap:56px}
@@ -40,12 +30,12 @@
 .card__dots{gap:8px}
 .card__dots i,.card__dots i:first-child{width:5px;height:5px;border-radius:50%;background:#C9BFBA}
 .card__dots i:first-child{background:var(--ink)}
-.card__text{align-items:center;text-align:center;gap:8px}
+.card__text{gap:8px}
 .card__name{font:400 21px/26px var(--title);letter-spacing:0;text-transform:none;color:var(--ink)}
 .card__meta{font:400 13px/18px var(--text);letter-spacing:.02em;text-transform:none;color:var(--mute)}
 .card__col{order:-1;font:400 11px/14px var(--text);letter-spacing:.2em;color:var(--mute)}
-.card .link{left:50%;transform:translateX(-50%);white-space:nowrap}
-.pager{justify-content:center;gap:12px;margin-top:40px;height:6px}
+.card .link{white-space:nowrap}
+.pager{justify-content:flex-start;gap:12px;margin-top:40px;height:6px}
 .pager button,.pager button[aria-current="true"]{width:6px;height:6px;border-radius:50%}
 .pager button{background:#D3CAC5}
 .pager button[aria-current="true"]{background:var(--ink)}
@@ -63,13 +53,13 @@
 
 /* ---------- collections ---------- */
 .cols{gap:56px}
-.arrows{position:absolute;right:0;bottom:0;gap:4px}
+.arrows{gap:4px}
 .arrow{border:0;width:44px;height:44px}
 .arrow .ico{width:26px;height:26px;stroke-width:1}
 .arrow:hover:not(:disabled){background:none;color:var(--wine)}
 .arrow:active:not(:disabled){background:none;color:var(--wine)}
 .ctile{gap:20px}
-.ctile__cap{justify-content:center;font-size:24px;line-height:30px}
+.ctile__cap{justify-content:flex-start;font-size:24px;line-height:30px}
 .ctile__cap .ico{display:none}
 
 /* ---------- maison ---------- */
@@ -79,23 +69,21 @@
 
 /* ---------- craft ---------- */
 .craft__grid{margin-top:56px;gap:20px}
-.craft__item{text-align:center}
 .craft__item h3{font-size:24px;line-height:30px;margin-top:22px}
 .craft__item p{font-size:14px;line-height:22px;margin-top:8px}
 
-/* ---------- trust: centred strip between hairlines ---------- */
-.trust{gap:56px;text-align:center}
-.trust__head{align-items:center}
-.trust__item{align-items:center;padding:40px 8px 0}
+/* ---------- trust: strip between hairlines ---------- */
+.trust{gap:56px}
+.trust__item{padding:40px 24px 0 0}
 .trust__item .ico{width:30px;height:30px;stroke-width:.9}
 .trust__item h3{font-size:24px;line-height:30px}
 .trust__item p,.craft__item p,.scard p{text-wrap:balance}
-.trust__item p{margin-inline:auto;font-size:14px;line-height:23px}
+.trust__item p{font-size:14px;line-height:23px}
 
 /* ---------- services ---------- */
 .serv{gap:52px;min-height:0;padding-block:112px}
 .serv__cards{gap:24px}
-.scard__text{align-items:center;text-align:center;gap:8px}
+.scard__text{gap:8px}
 .scard h3{font-size:24px;line-height:30px}
 .scard .link{margin-top:10px}
 
@@ -110,24 +98,20 @@
 
 /* ---------- tablet and mobile ---------- */
 @media (max-width:1100px){
-  .craft .sec__head,.serv .sec__head{align-items:center}
   .trust__list{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:720px){
   .sec{padding-block:80px}
-  .sec__head{align-items:center;gap:14px}
+  .sec__head{gap:16px}
   .title{font-size:clamp(30px,8.4vw,38px)}
-  .cats__grid{margin-top:36px}
   .sig,.cols{gap:36px}
   .serv{padding-block:80px}
-  .tile__label{left:0;bottom:18px;padding:0;font-size:11px;letter-spacing:.2em}
   .card__name{font-size:19px;line-height:24px}
   .camp__cta .btn--wine{flex:none;padding:0 24px;letter-spacing:.14em}
   .camp__cta .btn--outline{flex:none;background-color:transparent}
-  .arrows{position:static;justify-content:center}
   .ctile__cap{font-size:21px}
   .trust__list{grid-template-columns:1fr}
-  .trust__item{padding-top:32px}
+  .trust__item{padding:32px 0 0}
 }
 
 /* balanced headings, no single-word last lines */
