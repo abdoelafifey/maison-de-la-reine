@@ -313,102 +313,81 @@ def product_page(p, head, foot):
     col = next(c for c in COLLECTIONS if c['slug'] == slug)
     vs = views_of(p)
     n = len(vs)
-    slides = ''.join(
-        f'<li class="ps__v ps__v--{kind}" id="pv{i}"><button class="pd__zoom" type="button" data-i="{i}" data-full="{full}" '
-        f'aria-label="Enlarge image {i + 1} of {n}"><img src="{src}" alt="{e(alt)}"{" loading=\"lazy\"" if i else " fetchpriority=\"high\""}></button></li>'
+    lis = ''.join(
+        f'<li class="pd__v pd__v--{kind}" id="pv{i}"><button class="pd__zoom" type="button" data-i="{i}" data-full="{full}" '
+        f'aria-label="Enlarge image {i + 1} of {n}"><span class="pd__px"><img src="{src}" alt="{e(alt)}"'
+        f'{" loading=\"lazy\"" if i else " fetchpriority=\"high\""}></span></button></li>'
         for i, (src, alt, kind, full) in enumerate(vs))
-    thumbs = ''
-    count = ''
+    rail = count = ''
     if n > 1:
-        thumbs = '<ol class="ps__th" aria-label="Choose an image">' + ''.join(
-            f'<li><button class="ps__tb ps__tb--{kind}" type="button" data-go="{i}" aria-label="Show image {i + 1} of {n}"'
-            f'{" aria-current=\"true\"" if i == 0 else ""}><img src="{src}" alt="" loading="lazy"></button></li>'
-            for i, (src, _, kind, _) in enumerate(vs)) + '</ol>'
-        count = f'<p class="ps__count" aria-hidden="true"><span data-cur>1</span><span class="ps__sep"></span>{n}</p>'
+        rail = ('<nav class="pd__rail" aria-label="Images of this creation"><ol class="pd__ri">' + ''.join(
+            f'<li><button class="pd__rb" type="button" data-go="{i}" aria-label="Go to image {i + 1} of {n}"'
+            f'{" aria-current=\"true\"" if i == 0 else ""}><span class="pd__rl" aria-hidden="true"></span>{i + 1:02d}</button></li>'
+            for i in range(n)) + '</ol></nav>')
+        count = f'<p class="pd__count" aria-hidden="true"><span data-cur>1</span><span class="pd__sep"></span>{n}</p>'
     rows = [('Reference', 'To be supplied')] + specs(p) + [('Collection', col['name']), ('Category', cat)]
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in rows)
     st_t, st_p = stone_of(mat)
+    craft = ''.join(f'<p><span>{e(h)}</span>{e(t)}</p>' for _, _, h, t in MAKING)
     same = [x for x in CREATIONS if x[5] == slug]
     i = same.index(p)
-    related = [same[(i + k) % len(same)] for k in range(1, 4)]
+    related = [same[(i + k) % len(same)] for k in range(1, 5)]
     worn = (ROOT / f'images/worn/{key}.webp').exists()
     if worn:
-        ed_img, ed_alt, ed_pos, ed_k = f'images/worn/{key}.webp', f'{name}, worn', '50% 40%', f'{name}, worn'
+        ed_img, ed_alt, ed_pos = f'images/worn/{key}.webp', f'{name}, worn', '50% 40%'
     else:
-        ed_img, ed_alt, ed_pos, ed_k = col['hero'], f'The {col["name"]} collection', col['pos'], col['name']
-    making = ''.join(
-        f'<li class="pm__i"><figure class="pm__f"><img src="{src}" alt="{e(alt)}" loading="lazy"></figure>'
-        f'<h3 class="pm__h">{e(h)}</h3><p class="pm__p">{e(t)}</p></li>' for src, alt, h, t in MAKING)
+        ed_img, ed_alt, ed_pos = col['hero'], f'The {col["name"]} collection', col['pos']
     plus = '<span class="pd__pm" aria-hidden="true"></span>'
-    appt = f'index.html#services'
+    appt = 'index.html#services'
+
+    def fold(title, body, cls=''):
+        return f'<details class="pd__fd{cls}"><summary><span>{e(title)}</span>{plus}</summary><div class="pd__body">{body}</div></details>'
+
+    folds = ''.join([
+        fold('Details', f'<dl class="pd__dl">{dl}</dl>'),
+        fold(st_t, f'<p>{e(st_p)}</p>'),
+        fold('Made by hand', f'<div class="pd__craft">{craft}</div>'),
+        fold('Price and availability', '<p>Prices are shared in person, at your private viewing or by an ambassador. As every stone is unique, weights and shades may vary slightly from one piece to another.</p>'),
+        fold('The private viewing', f'<p>An ambassador will welcome you in the salon, present the creation in your hands and answer every question, about a stone, a size or a piece made just for you.</p><a class="link link--quiet" href="{appt}">Request a private viewing</a>'),
+    ])
 
     main = f'''<main id="main" class="pp">
 
-<section class="ps" aria-labelledby="pdT">
-  <div class="ps__in">
-    <div class="ps__gal{' ps__gal--one' if n == 1 else ''}">
-      {thumbs}
-      <div class="ps__stage">
-        <ul class="ps__views" id="pdViews" aria-label="Images of {e(name)}">{slides}</ul>
-        {count}
+<section class="pd{' pd--one' if n == 1 else ''}" aria-labelledby="pdT">
+  <div class="pd__gal">
+    {rail}
+    <ul class="pd__views" id="pdViews" aria-label="Images of {e(name)}">{lis}</ul>
+    {count}
+  </div>
+  <div class="pd__info">
+    <div class="pd__in">
+      <nav class="pd__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="{page_of(slug)}">{e(col['name'])}</a></nav>
+      <h1 class="pd__t" id="pdT"><span class="pd__tm"><span>{e(name)}</span></span></h1>
+      <p class="pd__m">{e(typ)}<span aria-hidden="true"></span>{e(mat[0].upper() + mat[1:])}</p>
+      <p class="pd__d">{e(DESC[key])}</p>
+      <div class="pd__acts" id="pdActs">
+        <a class="btn btn--wine pd__cta" href="{appt}">Request a private viewing</a>
+        <a class="link link--quiet" href="index.html#ft">Ask an ambassador</a>
       </div>
-    </div>
-    <div class="ps__info">
-      <a class="ps__col" href="{page_of(slug)}">{e(col['name'])}</a>
-      <h1 class="ps__t" id="pdT">{e(name)}</h1>
-      <span class="ps__rule" aria-hidden="true"></span>
-      <p class="ps__m">{e(typ)}<span aria-hidden="true"></span>{e(mat[0].upper() + mat[1:])}</p>
-      <p class="ps__d">{e(DESC[key])}</p>
-      <p class="ps__ref">Reference <span>To be supplied</span></p>
-      <div class="ps__acts" id="pdActs">
-        <a class="btn btn--wine ps__cta" href="{appt}">Request a private viewing</a>
-        <a class="btn btn--outline ps__cta" href="index.html#ft">Ask an ambassador</a>
-      </div>
-      <details class="ps__note"><summary>Price and availability{plus}</summary><p>Prices are shared in person, at your private viewing or by an ambassador. As every stone is unique, weights and shades may vary slightly from one piece to another.</p></details>
+      <p class="pd__note">Every piece is best met in person, by appointment.</p>
+      <div class="pd__acc">{folds}</div>
     </div>
   </div>
 </section>
 
-<section class="pdx" aria-labelledby="pdxH">
-  <div class="pdx__a">
-    <p class="eyebrow">The details</p>
-    <h2 class="pdx__t" id="pdxH">{e(name)}</h2>
-    <dl class="pdx__dl">{dl}</dl>
-  </div>
-  <div class="pdx__b">
-    <p class="eyebrow">{e(st_t)}</p>
-    <p class="pdx__s">{e(st_p)}</p>
-  </div>
-</section>
-
-<section class="ped" aria-label="{e(ed_k)}">
-  <figure class="ped__f"><img src="{ed_img}" alt="{e(ed_alt)}" loading="lazy" style="object-position:{ed_pos}"></figure>
+<section class="ped" aria-label="{e(col['name'])}">
+  <figure class="ped__f" data-rv><img src="{ed_img}" alt="{e(ed_alt)}" loading="lazy" style="object-position:{ed_pos}"></figure>
   <div class="ped__c">
-    <p class="eyebrow">{e(col['name'])}</p>
-    <p class="ped__q">{e(col['story_t'])}</p>
-    <p class="ped__p">{e(col['story'])}</p>
-    <a class="link" href="{page_of(slug)}">Discover the collection</a>
+    <p class="eyebrow" data-rv>{e(col['name'])}</p>
+    <p class="ped__q" data-rv>{e(col['story_t'])}</p>
+    <p class="ped__p" data-rv>{e(col['story'])}</p>
+    <a class="link" href="{page_of(slug)}" data-rv>Discover the collection</a>
   </div>
-</section>
-
-<section class="pm" aria-labelledby="pmH">
-  <div class="pm__hd"><p class="eyebrow">Made by hand</p><h2 class="pm__t" id="pmH">From the stone to the salon</h2></div>
-  <ol class="pm__g">{making}</ol>
 </section>
 
 <section class="pr" aria-labelledby="prH">
-  <div class="pr__hd"><p class="eyebrow">{e(col['name'])}</p><h2 class="pr__t" id="prH">From the same collection</h2></div>
-  <ul class="pr__g">{"".join(card(x) for x in related)}</ul>
-</section>
-
-<section class="pv" aria-labelledby="pvH">
-  <figure class="pv__f"><img src="images/service-viewing.webp" alt="A necklace presented on a tray in the salon" loading="lazy"></figure>
-  <div class="pv__c">
-    <p class="eyebrow">By appointment</p>
-    <h2 class="pv__t" id="pvH">See {e(name)} in person</h2>
-    <p class="pv__p">An ambassador will welcome you in the salon, present the creation in your hands and answer every question, about a stone, a size or a piece made just for you.</p>
-    <div class="pv__acts"><a class="btn btn--wine" href="{appt}">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Ask an ambassador</a></div>
-  </div>
+  <div class="pr__hd"><p class="eyebrow" data-rv>{e(col['name'])}</p><h2 class="pr__t" id="prH" data-rv>From the same collection</h2></div>
+  <ul class="cg">{"".join(card(x) for x in related)}</ul>
 </section>
 
 <a class="cn" href="{page_of(slug)}" aria-label="The collection, {e(col['name'])}">
