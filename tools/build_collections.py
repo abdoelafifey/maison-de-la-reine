@@ -102,14 +102,17 @@ def collection_page(c, head, foot):
     main = f'''<main id="main" class="cvp">
 
 <section class="cvh" aria-labelledby="cvT">
+  <div class="cvh__top">
+    <nav class="cvh__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
+    <p class="cvh__no">Collection <span>{k + 1:02d}</span> / {len(COLLECTIONS):02d}</p>
+  </div>
   <div class="cvh__in">
+    <figure class="cvh__f"><img src="{c['hero']}" alt="The {e(c['name'])} collection" fetchpriority="high" style="object-position:{c['pos']}"></figure>
     <div class="cvh__c">
-      <nav class="cvh__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
       <h1 class="cvh__t" id="cvT">{e(c['name'])}</h1>
       <span class="cvh__rule" aria-hidden="true"></span>
       <p class="cvh__p">{e(c['intro'])}</p>
     </div>
-    <figure class="cvh__f"><img src="{c['hero']}" alt="The {e(c['name'])} collection" fetchpriority="high" style="object-position:{c['pos']}"></figure>
   </div>
 </section>
 
