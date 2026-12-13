@@ -131,9 +131,7 @@
   const par = (target, trigger, from, to) => gsap.fromTo(target, { yPercent: from }, { yPercent: to, ease: 'none', scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: true } });
   par('.camp__img', '.camp', -9, 9);
   gsap.set('.camp__img', { scale: 1.2 });
-  const m = $$('.maison__img div');
-  if (m[0]) gsap.fromTo(m[0].firstElementChild, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.maison__row', start: 'top bottom', end: 'bottom top', scrub: true } });
-  if (m[1]) gsap.fromTo(m[1], { y: -40 }, { y: 40, ease: 'none', scrollTrigger: { trigger: '.maison__row', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // the Maison image stays still: one reveal, no parallax
   $$('.craft__item').forEach((it, i) => gsap.fromTo(it, { y: 30 * (i % 2 ? -1 : 1) }, { y: 30 * (i % 2 ? 1 : -1), ease: 'none', scrollTrigger: { trigger: '.craft__grid', start: 'top bottom', end: 'bottom top', scrub: true } }));
 
   window.__lenis = lenis;
