@@ -56,13 +56,14 @@ def shell(src):
 
 
 def piece(p):
-    """One creation: the piece alone in a square on ivory, its name and what it is underneath.
-    A second view, where there is one, comes in on hover."""
+    """One creation: the piece alone on ivory, in the 4:5 frame its photograph was made for;
+    then what it is, its name and its materials. A second view, where there is one, comes in on hover."""
     name, key, cat, typ, mat, _, alt = p
     second = f'<img class="pc__img pc__img--2" src="images/{alt}" alt="" loading="lazy">' if alt else ''
     return (f'<li class="cl__i" data-cat="{e(cat)}"><article class="pc{" pc--2" if alt else ""}">'
             f'<div class="pc__f"><img class="pc__img" src="images/png/{key}.png" alt="{e(name)}, {e(typ.lower())}" loading="lazy">{second}</div>'
-            f'<h3 class="pc__n">{e(name)}</h3><p class="pc__m">{e(typ)}, {e(mat)}</p></article></li>')
+            f'<div class="pc__c"><p class="pc__k">{e(typ)}</p><h3 class="pc__n">{e(name)}</h3>'
+            f'<p class="pc__m">{e(mat[0].upper() + mat[1:])}</p></div></article></li>')
 
 
 AROUND = [
@@ -101,12 +102,14 @@ def collection_page(c, head, foot):
     main = f'''<main id="main" class="cvp">
 
 <section class="cvh" aria-labelledby="cvT">
-  <figure class="cvh__f"><img src="{c['hero']}" alt="The {e(c['name'])} collection" fetchpriority="high" style="object-position:{c['pos']}"></figure>
-  <div class="cvh__c">
-    <p class="eyebrow">The collection</p>
-    <h1 class="cvh__t" id="cvT">{e(c['name'])}</h1>
-    <span class="cvh__rule" aria-hidden="true"></span>
-    <p class="cvh__p">{e(c['intro'])}</p>
+  <div class="cvh__in">
+    <div class="cvh__c">
+      <nav class="cvh__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
+      <h1 class="cvh__t" id="cvT">{e(c['name'])}</h1>
+      <span class="cvh__rule" aria-hidden="true"></span>
+      <p class="cvh__p">{e(c['intro'])}</p>
+    </div>
+    <figure class="cvh__f"><img src="{c['hero']}" alt="The {e(c['name'])} collection" fetchpriority="high" style="object-position:{c['pos']}"></figure>
   </div>
 </section>
 
