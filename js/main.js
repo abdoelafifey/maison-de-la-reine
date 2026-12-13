@@ -121,6 +121,22 @@
     window.addEventListener('scroll', () => { if (cur && Math.abs(window.scrollY - y0) > 12) close(); }, { passive: true });
   }
 
+  // jewellery categories in the menu: the vitrine follows the form under the pointer
+  document.querySelectorAll('.dwk').forEach((k) => {
+    const imgs = k.querySelectorAll('.dwk__stage img'), cap = k.querySelector('.dwk__cap');
+    const links = k.querySelectorAll('.dwk__a');
+    let cur = links[0] && links[0].dataset.k, t;
+    const show = (a) => {
+      if (!a || a.dataset.k === cur) return;
+      cur = a.dataset.k;
+      links.forEach((l) => l.classList.toggle('is-on', l === a));
+      imgs.forEach((i) => i.classList.toggle('is-on', i.dataset.k === cur));
+      cap.classList.add('is-swap'); clearTimeout(t);
+      t = setTimeout(() => { cap.textContent = a.dataset.piece; cap.classList.remove('is-swap'); }, 220);
+    };
+    links.forEach((a) => { a.addEventListener('mouseenter', () => show(a)); a.addEventListener('focus', () => show(a)); });
+  });
+
   // slider helpers: native scroll-snap rail, step = one card
   const step = (rail) => {
     const first = rail.firstElementChild, gap = parseFloat(getComputedStyle(rail).columnGap) || 0;

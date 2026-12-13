@@ -96,6 +96,29 @@ body.menu-open .hd:not(.hd--b).is-solid{background:rgba(255,255,255,.96);color:v
 .dwe:hover .dwe__img img{transform:scale(1.05)}
 .dwe:hover::after{opacity:.85}
 
+/* jewellery categories: a lit vitrine and an index of forms */
+.dwk__stage{position:relative;aspect-ratio:5/4;overflow:hidden;background:radial-gradient(120% 90% at 50% 42%,#FFFFFF 0%,#FBF8F6 46%,var(--ivory) 100%)}
+.dwk__stage::after{content:"";position:absolute;left:18%;right:18%;bottom:15%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(29,16,18,.10),rgba(29,16,18,0));pointer-events:none}
+.dwk__stage img{position:absolute;inset:9% 14% 21%;width:72%;height:70%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.025) contrast(1.02);opacity:0;transform:translateY(10px) scale(.94);transition:opacity .7s var(--ease),transform 1.1s var(--ease)}
+.dwk__stage img.is-on{opacity:1;transform:none}
+.dwk__cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:400 15px/1.2 var(--title);color:var(--mute);transition:opacity .35s}
+.dwk__cap.is-swap{opacity:0}
+.dwk__list{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.dwk__list li{border-bottom:1px solid var(--line)}
+.dwk__a{position:relative;display:flex;align-items:baseline;gap:22px;padding:17px 2px 16px;color:var(--ink);transition:color .45s}
+.dwk__no{width:18px;font:400 10px/1 var(--text);letter-spacing:.14em;color:var(--dw-mute);transition:color .45s}
+.dwk__n{position:relative;font:400 23px/1.1 var(--title);letter-spacing:.005em;transition:transform .6s var(--ease)}
+.dwk__n::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.dwk__a .ico{align-self:center;width:13px;height:13px;margin-left:auto;stroke-width:1.1;color:var(--wine);opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .55s var(--ease)}
+.dwk__list:hover .dwk__a,.dwk__list:focus-within .dwk__a{color:#B3A7A8}
+.dwk__list:is(:hover,:focus-within) .dwk__a.is-on{color:var(--ink)}
+.dwk__list:is(:hover,:focus-within) .dwk__a.is-on .dwk__no{color:var(--wine)}
+.dwk__list:is(:hover,:focus-within) .dwk__a.is-on .dwk__n{transform:translateX(6px)}
+.dwk__list:is(:hover,:focus-within) .dwk__a.is-on .dwk__n::after{transform:scaleX(1)}
+.dwk__list:is(:hover,:focus-within) .dwk__a.is-on .ico{opacity:1;transform:none}
+.dw__sub--k .dw__all{margin-top:30px}
+@media (hover:none){.dwk__a .ico{opacity:.55;transform:none;color:var(--dw-mute)}}
+
 /* entrance */
 @keyframes dw-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .dw.is-open .dw__nav li,.dw.is-open .dw__util{animation:dw-up .7s var(--ease) both}
@@ -137,6 +160,10 @@ body.menu-open .hd:not(.hd--b).is-solid{background:rgba(255,255,255,.96);color:v
   .dwc__n{font-size:17px}
   .dw__eds{margin-top:40px}
   .dwe__t{font-size:20px}
+  .dwk__stage{aspect-ratio:4/3}
+  .dwk__list{margin-top:24px}
+  .dwk__a{padding:15px 2px 14px}
+  .dwk__n{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){
   .dw *,.dw{animation:none!important;transition:none!important}
