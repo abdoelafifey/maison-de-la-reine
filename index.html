@@ -12,6 +12,7 @@
 <link rel="preload" href="fonts/SweetSansPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!document.documentElement.classList.contains("motion"))document.documentElement.classList.remove("js")},5000)</script>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/menus.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,6 +25,8 @@
   <symbol id="l-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
   <symbol id="l-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
   <symbol id="l-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="l-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="l-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-arrow-ne" viewBox="0 0 20 20"><path d="M6 14L14 6M7 6h7v7"/></symbol>
   <symbol id="i-arrow-lg" viewBox="0 0 22 22"><path d="M4 11h14M12 5l6 6-6 6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
@@ -39,7 +42,7 @@
   <div class="annc" id="annc"><p>Private viewings, by appointment</p><button class="annc__x" id="anncX" type="button" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#l-x"/></svg></button></div>
   <div class="hd__row">
     <div class="hd__l">
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="dw" aria-label="Menu"><i></i><i></i></button>
       <a class="hd__search" href="#" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#l-search"/></svg><span>Search</span></a>
     </div>
     <a class="hd__logo" href="#top" aria-label="Maison de La Reine, back to top"><svg viewBox="0 0 604 303" aria-hidden="true"><use href="#lockup"/></svg></a>
@@ -51,12 +54,131 @@
     </div>
   </div>
   <nav class="hd__nav" aria-label="Main">
-    <a href="#collections">Collections</a><a href="#maison">The Maison</a><a href="#ft">Contact</a><a class="hd__hl" href="#services">Request an appointment</a>
+    <ul class="mm">
+      <li><button class="mm__t" type="button" data-mm="necklaces" aria-expanded="false" aria-controls="mm-necklaces">Necklaces</button></li>
+      <li><button class="mm__t" type="button" data-mm="earrings" aria-expanded="false" aria-controls="mm-earrings">Earrings</button></li>
+      <li><button class="mm__t" type="button" data-mm="rings" aria-expanded="false" aria-controls="mm-rings">Rings</button></li>
+      <li><button class="mm__t" type="button" data-mm="bracelets" aria-expanded="false" aria-controls="mm-bracelets">Bracelets</button></li>
+      <li><button class="mm__t" type="button" data-mm="tiaras" aria-expanded="false" aria-controls="mm-tiaras">Tiaras</button></li>
+      <li class="mm__sep" aria-hidden="true"></li>
+      <li><button class="mm__t" type="button" data-mm="collections" aria-expanded="false" aria-controls="mm-collections">Collections</button></li>
+      <li><button class="mm__t" type="button" data-mm="maison" aria-expanded="false" aria-controls="mm-maison">The Maison</button></li>
+      <li><a class="hd__hl" href="#services">Request an appointment</a></li>
+    </ul>
   </nav>
+  <div class="mm__panels" data-lenis-prevent>
+    <div class="mm__p mm__p--cat" id="mm-necklaces" data-panel="necklaces" role="region" aria-label="Necklaces" hidden>
+      <div class="mm__in"><div class="mm__col"><p class="mm__h">By style</p><a href="#creations">Pendants</a><a href="#creations">Rivières</a><a href="#creations">Chokers</a><a href="#creations">Long necklaces</a><a class="link mm__all" href="#categories">All necklaces<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="mm__col"><p class="mm__h">By stone</p><a href="#creations">Emerald</a><a href="#creations">Ruby</a><a href="#creations">Sapphire</a><a href="#creations">Diamond</a><a href="#creations">Pearl</a></div><a class="mmp" href="#creations"><span class="mmp__img"><img src="images/product-emerald-pendant.webp" alt="" loading="lazy"></span><span class="mmp__eb">Featured</span><span class="mmp__name">The Emerald Pendant</span><span class="mmp__meta">Yellow gold, emerald</span></a><a class="mme" href="#services"><span class="mme__img"><img src="images/cat-necklaces.webp" alt="" loading="lazy"></span><span class="mme__txt"><span class="mme__eb">By appointment</span><span class="mme__t">View necklaces in private</span></span></a></div>
+      <div class="mm__care"><span class="mm__care-h">Client care</span><a href="#services">Book a private viewing</a><a href="#services">Speak with an ambassador</a><a href="#services">Care for life</a><a href="#ft">Contact</a></div>
+    </div>
+    <div class="mm__p mm__p--cat" id="mm-earrings" data-panel="earrings" role="region" aria-label="Earrings" hidden>
+      <div class="mm__in"><div class="mm__col"><p class="mm__h">By style</p><a href="#creations">Drops</a><a href="#creations">Studs</a><a href="#creations">Chandeliers</a><a href="#creations">Hoops</a><a class="link mm__all" href="#categories">All earrings<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="mm__col"><p class="mm__h">By stone</p><a href="#creations">Emerald</a><a href="#creations">Ruby</a><a href="#creations">Sapphire</a><a href="#creations">Diamond</a><a href="#creations">Pearl</a></div><a class="mmp" href="#creations"><span class="mmp__img"><img src="images/product-ruby-drop.webp" alt="" loading="lazy"></span><span class="mmp__eb">Featured</span><span class="mmp__name">The Ruby Drop</span><span class="mmp__meta">Yellow gold, rubies</span></a><a class="mme" href="#services"><span class="mme__img"><img src="images/cat-earrings.webp" alt="" loading="lazy"></span><span class="mme__txt"><span class="mme__eb">By appointment</span><span class="mme__t">View earrings in private</span></span></a></div>
+      <div class="mm__care"><span class="mm__care-h">Client care</span><a href="#services">Book a private viewing</a><a href="#services">Speak with an ambassador</a><a href="#services">Care for life</a><a href="#ft">Contact</a></div>
+    </div>
+    <div class="mm__p mm__p--cat" id="mm-rings" data-panel="rings" role="region" aria-label="Rings" hidden>
+      <div class="mm__in"><div class="mm__col"><p class="mm__h">By style</p><a href="#creations">Cocktail rings</a><a href="#creations">Solitaires</a><a href="#creations">Bands</a><a href="#creations">Signet rings</a><a class="link mm__all" href="#categories">All rings<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="mm__col"><p class="mm__h">By stone</p><a href="#creations">Emerald</a><a href="#creations">Ruby</a><a href="#creations">Sapphire</a><a href="#creations">Diamond</a><a href="#creations">Pearl</a></div><a class="mmp" href="#creations"><span class="mmp__img"><img src="images/product-sovereign-ring.webp" alt="" loading="lazy"></span><span class="mmp__eb">Featured</span><span class="mmp__name">The Sovereign Ring</span><span class="mmp__meta">Yellow gold, sapphire</span></a><a class="mme" href="#services"><span class="mme__img"><img src="images/cat-rings.webp" alt="" loading="lazy"></span><span class="mme__txt"><span class="mme__eb">By appointment</span><span class="mme__t">View rings in private</span></span></a></div>
+      <div class="mm__care"><span class="mm__care-h">Client care</span><a href="#services">Book a private viewing</a><a href="#services">Speak with an ambassador</a><a href="#services">Care for life</a><a href="#ft">Contact</a></div>
+    </div>
+    <div class="mm__p mm__p--cat" id="mm-bracelets" data-panel="bracelets" role="region" aria-label="Bracelets" hidden>
+      <div class="mm__in"><div class="mm__col"><p class="mm__h">By style</p><a href="#creations">Cuffs</a><a href="#creations">Bangles</a><a href="#creations">Tennis bracelets</a><a href="#creations">Chain bracelets</a><a class="link mm__all" href="#categories">All bracelets<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="mm__col"><p class="mm__h">By stone</p><a href="#creations">Emerald</a><a href="#creations">Ruby</a><a href="#creations">Sapphire</a><a href="#creations">Diamond</a><a href="#creations">Pearl</a></div><a class="mmp" href="#creations"><span class="mmp__img"><img src="images/product-ruby-cuff.webp" alt="" loading="lazy"></span><span class="mmp__eb">Featured</span><span class="mmp__name">The Ruby Cuff</span><span class="mmp__meta">Yellow gold, rubies</span></a><a class="mme" href="#services"><span class="mme__img"><img src="images/cat-bracelets.webp" alt="" loading="lazy"></span><span class="mme__txt"><span class="mme__eb">By appointment</span><span class="mme__t">View bracelets in private</span></span></a></div>
+      <div class="mm__care"><span class="mm__care-h">Client care</span><a href="#services">Book a private viewing</a><a href="#services">Speak with an ambassador</a><a href="#services">Care for life</a><a href="#ft">Contact</a></div>
+    </div>
+    <div class="mm__p mm__p--cat" id="mm-tiaras" data-panel="tiaras" role="region" aria-label="Tiaras" hidden>
+      <div class="mm__in"><div class="mm__col"><p class="mm__h">By style</p><a href="#creations">Tiaras</a><a href="#creations">Hair jewels</a><a href="#creations">Bridal pieces</a><a class="link mm__all" href="#categories">All tiaras<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="mm__col"><p class="mm__h">By stone</p><a href="#creations">Emerald</a><a href="#creations">Ruby</a><a href="#creations">Sapphire</a><a href="#creations">Diamond</a><a href="#creations">Pearl</a></div><a class="mmp" href="#creations"><span class="mmp__img"><img src="images/product-regent-tiara.webp" alt="" loading="lazy"></span><span class="mmp__eb">Featured</span><span class="mmp__name">The Regent Tiara</span><span class="mmp__meta">Yellow gold, ruby, pearls</span></a><a class="mme" href="#services"><span class="mme__img"><img src="images/cat-tiaras.webp" alt="" loading="lazy"></span><span class="mme__txt"><span class="mme__eb">By appointment</span><span class="mme__t">View tiaras in private</span></span></a></div>
+      <div class="mm__care"><span class="mm__care-h">Client care</span><a href="#services">Book a private viewing</a><a href="#services">Speak with an ambassador</a><a href="#services">Care for life</a><a href="#ft">Contact</a></div>
+    </div>
+    <div class="mm__p mm__p--collections" id="mm-collections" data-panel="collections" role="region" aria-label="Collections" hidden>
+      <div class="mm__in"><a class="mmc" href="#collections"><span class="mmc__img"><img src="images/col-her-crown.webp" alt="" loading="lazy"></span><span class="mmc__n">Her Crown</span></a><a class="mmc" href="#collections"><span class="mmc__img"><img src="images/col-her-power-stones.webp" alt="" loading="lazy"></span><span class="mmc__n">Her Power Stones</span></a><a class="mmc" href="#collections"><span class="mmc__img"><img src="images/col-her-legacy.webp" alt="" loading="lazy"></span><span class="mmc__n">Her Legacy</span></a><a class="mmc" href="#collections"><span class="mmc__img"><img src="images/col-her-jewellery.webp" alt="" loading="lazy"></span><span class="mmc__n">Her Jewellery</span></a><a class="mmc" href="#collections"><span class="mmc__img"><img src="images/col-her-symbols.webp" alt="" loading="lazy"></span><span class="mmc__n">Her Symbols</span></a></div>
+      <div class="mm__care"><span class="mm__care-h">Client care</span><a href="#services">Book a private viewing</a><a href="#services">Speak with an ambassador</a><a href="#services">Care for life</a><a href="#ft">Contact</a></div>
+    </div>
+    <div class="mm__p mm__p--maison" id="mm-maison" data-panel="maison" role="region" aria-label="The Maison" hidden>
+      <div class="mm__in"><div class="mm__col"><p class="mm__h">The Maison</p><a href="#maison">About the Maison</a><a href="#craft">The craft</a><a href="#creations">Signature creations</a><a href="#services">Care for life</a></div><a class="mme" href="#maison"><span class="mme__img"><img src="images/maison-legacy.webp" alt="" loading="lazy"></span><span class="mme__txt"><span class="mme__eb">The Maison</span><span class="mme__t">A house built for women who lead</span></span></a><a class="mme" href="#craft"><span class="mme__img"><img src="images/craft-precision.webp" alt="" loading="lazy"></span><span class="mme__txt"><span class="mme__eb">The craft</span><span class="mme__t">Made by hand, stone by stone</span></span></a></div>
+      <div class="mm__care"><span class="mm__care-h">Client care</span><a href="#services">Book a private viewing</a><a href="#services">Speak with an ambassador</a><a href="#services">Care for life</a><a href="#ft">Contact</a></div>
+    </div>
+  </div>
 </header>
-<div class="menu" id="menu" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#collections">Collections</a><a href="#maison">The Maison</a><a href="#ft">Contact</a></nav>
-  <a class="btn" href="#services">Request an appointment</a>
+<div class="mm-scrim" id="mmScrim" aria-hidden="true"></div>
+<div class="dw" id="dw" aria-hidden="true" data-lenis-prevent>
+  <div class="dw__scrim" data-dw-close></div>
+  <div class="dw__wrap" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="dw__p dw__p1">
+      <div class="dw__top"><button class="dw__close" type="button" data-dw-close><svg class="ico" aria-hidden="true"><use href="#l-x"/></svg><span>Close</span></button><a class="dw__logo" href="#top" aria-label="Maison de La Reine, back to top"><svg viewBox="0 0 604 303" aria-hidden="true"><use href="#lockup"/></svg></a></div>
+      <nav class="dw__nav" aria-label="Menu">
+        <p class="dw__h">High jewellery</p>
+        <ul class="dw__l1">
+          <li><button class="dw__it" type="button" data-sub="necklaces" aria-expanded="false" aria-controls="dw-necklaces"><span>Necklaces</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+          <li><button class="dw__it" type="button" data-sub="earrings" aria-expanded="false" aria-controls="dw-earrings"><span>Earrings</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+          <li><button class="dw__it" type="button" data-sub="rings" aria-expanded="false" aria-controls="dw-rings"><span>Rings</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+          <li><button class="dw__it" type="button" data-sub="bracelets" aria-expanded="false" aria-controls="dw-bracelets"><span>Bracelets</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+          <li><button class="dw__it" type="button" data-sub="tiaras" aria-expanded="false" aria-controls="dw-tiaras"><span>Tiaras</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+        </ul>
+        <ul class="dw__l2">
+          <li><button class="dw__it2" type="button" data-sub="collections" aria-expanded="false" aria-controls="dw-collections"><span>Collections</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+          <li><button class="dw__it2" type="button" data-sub="maison" aria-expanded="false" aria-controls="dw-maison"><span>The Maison</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+          <li><button class="dw__it2" type="button" data-sub="care" aria-expanded="false" aria-controls="dw-care"><span>Client care</span><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></li>
+        </ul>
+      </nav>
+      <div class="dw__foot">
+        <a class="btn btn--wine dw__cta" href="#services">Request an appointment</a>
+        <ul class="dw__util"><li><a href="#ft"><svg class="ico" aria-hidden="true"><use href="#l-phone"/></svg>Contact</a></li><li><a href="#"><svg class="ico" aria-hidden="true"><use href="#l-user"/></svg>My account</a></li><li><a href="#"><svg class="ico" aria-hidden="true"><use href="#l-heart"/></svg>Wishlist</a></li></ul>
+      </div>
+    </div>
+    <div class="dw__p dw__p2">
+      <section class="dw__sub" id="dw-necklaces" data-panel="necklaces" aria-label="Necklaces" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>Necklaces</span></button>
+        <p class="dw__h dw__h--sub">Necklaces</p>
+        <ul class="dw__links"><li><a href="#creations">Pendants</a></li><li><a href="#creations">Rivières</a></li><li><a href="#creations">Chokers</a></li><li><a href="#creations">Long necklaces</a></li></ul>
+        <div class="dw__cards"><a class="dwp" href="#creations"><span class="dwp__img"><img src="images/product-emerald-pendant.webp" alt="" loading="lazy"></span><span class="dwp__eb">Featured</span><span class="dwp__name">The Emerald Pendant</span><span class="dwp__meta">Yellow gold, emerald</span></a><a class="dwe" href="#services"><span class="dwe__img"><img src="images/cat-necklaces.webp" alt="" loading="lazy"></span><span class="dwe__txt"><span class="dwe__eb">By appointment</span><span class="dwe__t">View necklaces in private</span></span></a></div>
+        <a class="link dw__all" href="#categories">All necklaces<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="dw__sub" id="dw-earrings" data-panel="earrings" aria-label="Earrings" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>Earrings</span></button>
+        <p class="dw__h dw__h--sub">Earrings</p>
+        <ul class="dw__links"><li><a href="#creations">Drops</a></li><li><a href="#creations">Studs</a></li><li><a href="#creations">Chandeliers</a></li><li><a href="#creations">Hoops</a></li></ul>
+        <div class="dw__cards"><a class="dwp" href="#creations"><span class="dwp__img"><img src="images/product-ruby-drop.webp" alt="" loading="lazy"></span><span class="dwp__eb">Featured</span><span class="dwp__name">The Ruby Drop</span><span class="dwp__meta">Yellow gold, rubies</span></a><a class="dwe" href="#services"><span class="dwe__img"><img src="images/cat-earrings.webp" alt="" loading="lazy"></span><span class="dwe__txt"><span class="dwe__eb">By appointment</span><span class="dwe__t">View earrings in private</span></span></a></div>
+        <a class="link dw__all" href="#categories">All earrings<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="dw__sub" id="dw-rings" data-panel="rings" aria-label="Rings" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>Rings</span></button>
+        <p class="dw__h dw__h--sub">Rings</p>
+        <ul class="dw__links"><li><a href="#creations">Cocktail rings</a></li><li><a href="#creations">Solitaires</a></li><li><a href="#creations">Bands</a></li><li><a href="#creations">Signet rings</a></li></ul>
+        <div class="dw__cards"><a class="dwp" href="#creations"><span class="dwp__img"><img src="images/product-sovereign-ring.webp" alt="" loading="lazy"></span><span class="dwp__eb">Featured</span><span class="dwp__name">The Sovereign Ring</span><span class="dwp__meta">Yellow gold, sapphire</span></a><a class="dwe" href="#services"><span class="dwe__img"><img src="images/cat-rings.webp" alt="" loading="lazy"></span><span class="dwe__txt"><span class="dwe__eb">By appointment</span><span class="dwe__t">View rings in private</span></span></a></div>
+        <a class="link dw__all" href="#categories">All rings<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="dw__sub" id="dw-bracelets" data-panel="bracelets" aria-label="Bracelets" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>Bracelets</span></button>
+        <p class="dw__h dw__h--sub">Bracelets</p>
+        <ul class="dw__links"><li><a href="#creations">Cuffs</a></li><li><a href="#creations">Bangles</a></li><li><a href="#creations">Tennis bracelets</a></li><li><a href="#creations">Chain bracelets</a></li></ul>
+        <div class="dw__cards"><a class="dwp" href="#creations"><span class="dwp__img"><img src="images/product-ruby-cuff.webp" alt="" loading="lazy"></span><span class="dwp__eb">Featured</span><span class="dwp__name">The Ruby Cuff</span><span class="dwp__meta">Yellow gold, rubies</span></a><a class="dwe" href="#services"><span class="dwe__img"><img src="images/cat-bracelets.webp" alt="" loading="lazy"></span><span class="dwe__txt"><span class="dwe__eb">By appointment</span><span class="dwe__t">View bracelets in private</span></span></a></div>
+        <a class="link dw__all" href="#categories">All bracelets<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="dw__sub" id="dw-tiaras" data-panel="tiaras" aria-label="Tiaras" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>Tiaras</span></button>
+        <p class="dw__h dw__h--sub">Tiaras</p>
+        <ul class="dw__links"><li><a href="#creations">Tiaras</a></li><li><a href="#creations">Hair jewels</a></li><li><a href="#creations">Bridal pieces</a></li></ul>
+        <div class="dw__cards"><a class="dwp" href="#creations"><span class="dwp__img"><img src="images/product-regent-tiara.webp" alt="" loading="lazy"></span><span class="dwp__eb">Featured</span><span class="dwp__name">The Regent Tiara</span><span class="dwp__meta">Yellow gold, ruby, pearls</span></a><a class="dwe" href="#services"><span class="dwe__img"><img src="images/cat-tiaras.webp" alt="" loading="lazy"></span><span class="dwe__txt"><span class="dwe__eb">By appointment</span><span class="dwe__t">View tiaras in private</span></span></a></div>
+        <a class="link dw__all" href="#categories">All tiaras<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="dw__sub" id="dw-collections" data-panel="collections" aria-label="Collections" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>Collections</span></button>
+        <p class="dw__h dw__h--sub">The five collections</p>
+        <ul class="dw__grid"><li><a class="dwc" href="#collections"><span class="dwc__n">Her Crown</span><span class="dwc__img"><img src="images/product-regent-tiara.webp" alt="" loading="lazy"></span></a></li><li><a class="dwc" href="#collections"><span class="dwc__n">Her Power Stones</span><span class="dwc__img"><img src="images/product-sovereign-ring.webp" alt="" loading="lazy"></span></a></li><li><a class="dwc" href="#collections"><span class="dwc__n">Her Legacy</span><span class="dwc__img"><img src="images/product-ruby-cuff.webp" alt="" loading="lazy"></span></a></li><li><a class="dwc" href="#collections"><span class="dwc__n">Her Jewellery</span><span class="dwc__img"><img src="images/product-emerald-pendant.webp" alt="" loading="lazy"></span></a></li><li><a class="dwc" href="#collections"><span class="dwc__n">Her Symbols</span><span class="dwc__img"><img src="images/product-fan-drops.webp" alt="" loading="lazy"></span></a></li></ul>
+        <a class="link dw__all" href="#collections">All collections<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="dw__sub" id="dw-maison" data-panel="maison" aria-label="The Maison" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>The Maison</span></button>
+        <p class="dw__h dw__h--sub">The Maison</p>
+        <ul class="dw__links"><li><a href="#maison">About the Maison</a></li><li><a href="#craft">The craft</a></li><li><a href="#creations">Signature creations</a></li><li><a href="#services">Care for life</a></li></ul>
+        <div class="dw__cards dw__cards--one"><a class="dwe" href="#maison"><span class="dwe__img"><img src="images/maison-legacy.webp" alt="" loading="lazy"></span><span class="dwe__txt"><span class="dwe__eb">The Maison</span><span class="dwe__t">A house built for women who lead</span></span></a></div>
+      </section>
+      <section class="dw__sub" id="dw-care" data-panel="care" aria-label="Client care" hidden>
+        <button class="dw__back" type="button" data-dw-back><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg><span>Client care</span></button>
+        <p class="dw__h dw__h--sub">Client care</p>
+        <ul class="dw__links"><li><a href="#services">Book a private viewing</a></li><li><a href="#services">Speak with an ambassador</a></li><li><a href="#services">Care for life</a></li><li><a href="#ft">FAQs</a></li><li><a href="#ft">Contact</a></li></ul>
+        <div class="dw__cards dw__cards--one"><a class="dwe" href="#services"><span class="dwe__img"><img src="images/service-viewing.webp" alt="" loading="lazy"></span><span class="dwe__txt"><span class="dwe__eb">By appointment</span><span class="dwe__t">A private viewing in the salon</span></span></a></div>
+      </section>
+    </div>
+  </div>
 </div>
 
 <main id="main">
