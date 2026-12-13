@@ -182,5 +182,69 @@
   });
   markArrows();
 
+  // signature creations: each card holds a few views of its piece (dots, arrows, swipe)
+  document.querySelectorAll('[data-gal]').forEach((gal) => {
+    const card = gal.closest('.card'), track = gal.querySelector('.card__track');
+    const n = track.children.length, dots = [...card.querySelectorAll('.card__dots button')];
+    const prevB = gal.querySelector('.card__nav--prev'), nextB = gal.querySelector('.card__nav--next');
+    let i = 0;
+    const go = (to) => {
+      i = Math.max(0, Math.min(n - 1, to));
+      track.style.transform = `translateX(${-i * 100}%)`;
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+      prevB.disabled = i === 0; nextB.disabled = i === n - 1;
+    };
+    // keep these taps away from the rail's mouse drag
+    [prevB, nextB, ...dots].forEach((b) => b.addEventListener('pointerdown', (e) => e.stopPropagation()));
+    prevB.addEventListener('click', () => go(i - 1));
+    nextB.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => {
+      d.addEventListener('click', () => go(k));
+      d.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault(); e.stopPropagation();
+        go(i + (e.key === 'ArrowRight' ? 1 : -1)); dots[i].focus();
+      });
+    });
+    if (n < 2) { card.querySelector('.card__dots').hidden = true; prevB.hidden = nextB.hidden = true; }
+    // touch: follow the finger; past the first or last view, move the rail instead
+    let x0 = 0, y0 = 0, dx = 0, on = false, axis = null;
+    gal.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || n < 2) return;
+      on = true; axis = null; dx = 0; x0 = e.clientX; y0 = e.clientY;
+    });
+    gal.addEventListener('pointermove', (e) => {
+      if (!on) return;
+      dx = e.clientX - x0;
+      if (!axis) { if (Math.abs(dx) < 6 && Math.abs(e.clientY - y0) < 6) return; axis = Math.abs(dx) > Math.abs(e.clientY - y0) ? 'x' : 'y'; }
+      if (axis !== 'x') { on = false; return; }
+      const edge = (i === 0 && dx > 0) || (i === n - 1 && dx < 0);
+      track.classList.add('is-drag');
+      track.style.transform = `translateX(calc(${-i * 100}% + ${edge ? dx * 0.3 : dx}px))`;
+    });
+    const end = () => {
+      if (!on) return; on = false;
+      track.classList.remove('is-drag');
+      if (axis === 'x' && Math.abs(dx) > 40) {
+        const dir = dx < 0 ? 1 : -1;
+        if ((dir > 0 && i < n - 1) || (dir < 0 && i > 0)) return go(i + dir);
+        sig.scrollBy({ left: dir * step(sig), behavior: 'smooth' });
+      }
+      go(i);
+    };
+    gal.addEventListener('pointerup', end);
+    gal.addEventListener('pointercancel', end);
+    go(0);
+  });
+  // load the extra views once the rail is close, so they are ready before the first tap
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((x) => x.isIntersecting)) return;
+      sig.querySelectorAll('.card__det, .card__ph').forEach((im) => { im.loading = 'eager'; });
+      io.disconnect();
+    }, { rootMargin: '600px 0px' });
+    io.observe(sig);
+  }
+
   window.addEventListener('resize', () => { buildPager(); markArrows(); });
 })();
