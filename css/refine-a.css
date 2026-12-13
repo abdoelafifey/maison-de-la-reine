@@ -124,3 +124,6 @@
 /* borderless arrows: icons sit on the margin, hit area kept */
 .sec__head .arrows{margin-right:-15px}
 @media (max-width:720px){.sec__head .arrows{margin-right:0;margin-left:-11px}}
+
+/* no "Drag" cursor chip: carousels use the normal cursor */
+@media (hover:hover) and (pointer:fine){.js .rail,.js .rail.is-drag{cursor:auto}.js .rail a,.js .rail .link,.js .rail button{cursor:pointer}}
