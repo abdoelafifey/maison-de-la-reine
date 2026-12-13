@@ -120,3 +120,7 @@
 /* craft intro: one sentence per line, flush to the right margin */
 .craft__intro{max-width:none;text-wrap:wrap}
 @media (max-width:720px){.craft__intro br{display:none}}
+
+/* borderless arrows: icons sit on the margin, hit area kept */
+.sec__head .arrows{margin-right:-15px}
+@media (max-width:720px){.sec__head .arrows{margin-right:0;margin-left:-11px}}
