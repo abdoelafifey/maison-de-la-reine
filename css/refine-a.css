@@ -34,7 +34,7 @@
 .tile:hover .tile__label::after{width:36px}
 
 /* ---------- signature creations: product cards ---------- */
-.sig .rail{margin-top:52px}
+.sig{gap:56px}
 .card{background:#F5F2EF}
 .card:hover{background:#F0EBE7}
 .card__dots{gap:8px}
@@ -54,12 +54,15 @@
 .camp h2{font-size:clamp(40px,4.4vw,64px)}
 .camp__text{font-size:16px;line-height:26px}
 .btn--wine{height:46px;padding:0 30px;letter-spacing:.18em}
-.camp .btn--outline{height:46px;padding:0 30px;letter-spacing:.18em}
+.camp .btn--outline{height:auto;align-self:center;padding:10px 0 6px;border:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+.camp .btn--outline::before{display:none}
+.camp .btn--outline:hover{color:var(--wine);background-size:30% 1px}
+.camp__cta{align-items:center;gap:32px}
 .camp__mats div{border-top-color:rgba(80,2,15,.45)}
 .camp__mats dt{font:400 11px/14px var(--text);letter-spacing:.2em}
 
 /* ---------- collections ---------- */
-.cols .rail{margin-top:52px}
+.cols{gap:56px}
 .arrows{position:absolute;right:0;bottom:0;gap:4px}
 .arrow{border:0;width:44px;height:44px}
 .arrow .ico{width:26px;height:26px;stroke-width:1}
@@ -86,10 +89,11 @@
 .trust__item{align-items:center;padding:40px 8px 0}
 .trust__item .ico{width:30px;height:30px;stroke-width:.9}
 .trust__item h3{font-size:24px;line-height:30px}
+.trust__item p,.craft__item p,.scard p{text-wrap:balance}
 .trust__item p{margin-inline:auto;font-size:14px;line-height:23px}
 
 /* ---------- services ---------- */
-.serv{gap:52px}
+.serv{gap:52px;min-height:0;padding-block:112px}
 .serv__cards{gap:24px}
 .scard__text{align-items:center;text-align:center;gap:8px}
 .scard h3{font-size:24px;line-height:30px}
@@ -113,10 +117,13 @@
   .sec{padding-block:80px}
   .sec__head{align-items:center;gap:14px}
   .title{font-size:clamp(30px,8.4vw,38px)}
-  .cats__grid,.sig .rail,.cols .rail{margin-top:36px}
+  .cats__grid{margin-top:36px}
+  .sig,.cols{gap:36px}
+  .serv{padding-block:80px}
   .tile__label{left:0;bottom:18px;padding:0;font-size:11px;letter-spacing:.2em}
   .card__name{font-size:19px;line-height:24px}
-  .camp__cta .btn{flex:1;padding:0 16px;letter-spacing:.14em}
+  .camp__cta .btn--wine{flex:none;padding:0 24px;letter-spacing:.14em}
+  .camp__cta .btn--outline{flex:none;background-color:transparent}
   .arrows{position:static;justify-content:center}
   .ctile__cap{font-size:21px}
   .trust__list{grid-template-columns:1fr}
