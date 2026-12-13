@@ -368,7 +368,7 @@ body.menu-open{overflow:hidden}
    Version B: header with announcement bar, search, centred logo, icons and a nav row
    ====================================================================== */
 :root{--annc-h:36px;--row-h:84px;--nav-h:48px;--hd-h:calc(var(--annc-h) + var(--row-h) + var(--nav-h))}
-.annc-off{--annc-h:0px}
+:root.annc-off{--annc-h:0px}
 .hd--b{height:auto;display:block;padding:0;background:var(--white);color:var(--ink)}
 .hd--b.is-solid{background:var(--white);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
 .annc{position:relative;height:var(--annc-h);display:flex;align-items:center;justify-content:center;padding:0 56px;background:var(--wine);color:var(--ivory);overflow:hidden;transition:height .45s var(--ease)}
