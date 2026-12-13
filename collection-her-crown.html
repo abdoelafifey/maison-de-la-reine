@@ -9,7 +9,6 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/MinervaModern-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SweetSansPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("cm");setTimeout(function(){if(!d.classList.contains("cm-on"))d.classList.remove("cm")},4000)})(document.documentElement)</script>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/menus.css">
 <link rel="stylesheet" href="css/search.css">
@@ -34,7 +33,7 @@
   <symbol id="i-shield" viewBox="0 0 32 32"><path d="M16 29s11-5.5 11-14V7l-11-4L5 7v8c0 8.500 11 14 11 14zM12 16l3 3 5-6"/></symbol>
 </svg>
 
-<header class="hd" id="hd">
+<header class="hd hd--solid is-solid" id="hd">
   <nav aria-label="Main">
     <button class="hd__menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="dw"><span class="hd__menu-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="hd__menu-t">Menu</span></button>
     <button class="hd__search" type="button" aria-label="Search" aria-expanded="false" aria-controls="sr"><svg class="ico" aria-hidden="true"><use href="#l-search"/></svg><span class="hd__search-t">Search</span></button>
@@ -130,39 +129,22 @@
 
 <main id="main" class="cp">
 
-<section class="ch" aria-labelledby="chT">
-  <img class="ch__img" src="images/col-her-crown.webp" alt="" fetchpriority="high" style="object-position:50% 50%">
-  <div class="ch__shade" aria-hidden="true"></div>
-  <div class="ch__copy">
-    <nav class="ch__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
-    <h1 class="ch__t" id="chT"><span class="ch__ln"><span>Her Crown</span></span></h1>
-    <p class="ch__sub">Presence, made visible. Creations that shape how she stands in the world.</p>
-  </div>
-  <a class="ch__cue" href="#creations"><span>3 creations</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+<header class="ch" aria-labelledby="chT">
+  <nav class="ch__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
+  <h1 class="ch__t" id="chT">Her Crown</h1>
+  <p class="ch__sub">Presence, made visible. Creations that shape how she stands in the world.</p>
+  <p class="ch__n">3 creations</p>
+</header>
+
+<section class="cc" id="creations" aria-label="The creations of Her Crown">
+  <ul class="cg"><li class="cg__i"><article class="card"><div class="card__media" data-gal><div class="card__track"><div class="card__sl"><img class="card__img" src="images/png/regent-tiara.png" alt="The Regent Tiara, tiara" loading="lazy"></div><div class="card__sl"><img class="card__img card__img--2" src="images/png/regent-tiara-2.png" alt="The Regent Tiara, another view" loading="lazy"></div><div class="card__sl card__sl--ph"><img class="card__ph" src="images/worn/regent-tiara.webp" alt="The Regent Tiara, worn" loading="lazy"></div></div><button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div><div class="card__dots" role="group" aria-label="Images of The Regent Tiara"><button type="button" aria-label="Image 1 of 3" aria-current="true"></button><button type="button" aria-label="Image 2 of 3"></button><button type="button" aria-label="Image 3 of 3"></button></div><div class="card__text"><h3 class="card__name">The Regent Tiara</h3><p class="card__meta">Tiara, yellow gold, ruby, diamonds and pearls</p></div></article></li><li class="cg__i"><article class="card"><div class="card__media" data-gal><div class="card__track"><div class="card__sl"><img class="card__img" src="images/png/tiara-emerald-diadem.png" alt="The Emerald Diadem, tiara" loading="lazy"></div></div><button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div><div class="card__dots" role="group" aria-label="Images of The Emerald Diadem"><button type="button" aria-label="Image 1 of 1" aria-current="true"></button></div><div class="card__text"><h3 class="card__name">The Emerald Diadem</h3><p class="card__meta">Tiara, yellow gold, emeralds and diamonds</p></div></article></li><li class="cg__i"><article class="card"><div class="card__media" data-gal><div class="card__track"><div class="card__sl"><img class="card__img" src="images/png/tiara-pearl-fringe.png" alt="The Pearl Fringe, tiara" loading="lazy"></div></div><button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div><div class="card__dots" role="group" aria-label="Images of The Pearl Fringe"><button type="button" aria-label="Image 1 of 1" aria-current="true"></button></div><div class="card__text"><h3 class="card__name">The Pearl Fringe</h3><p class="card__meta">Tiara, yellow gold, pearls and diamonds</p></div></article></li><li class="ce" style="--s4:1;--s3:3;--s2:1"><img class="ce__img" src="images/col-her-crown.webp" alt="" loading="lazy" style="object-position:50% 50%"><span class="ce__shade" aria-hidden="true"></span><span class="ce__copy"><span class="ce__k">Her Crown</span><span class="ce__t">Made to be noticed, never loud.</span></span></li></ul>
 </section>
 
-<section class="ci" aria-label="About Her Crown">
-  <p class="eyebrow" data-rv>The House of Her Crown</p>
-  <p class="ci__t" data-rv>From the collar to the earring, each creation is made to be noticed without being loud.</p>
-</section>
-
-<section class="cc" id="creations" aria-labelledby="ccH">
-  <div class="cc__head"><h2 class="title" id="ccH" data-rv>The creations</h2></div>
-  <ul class="cg" id="cg"><li class="pc pc--2" data-cat="Tiaras" data-rv><div class="pc__media"><img class="pc__img" src="images/png/regent-tiara.png" alt="The Regent Tiara, tiara" loading="lazy"><img class="pc__img pc__img--2" src="images/png/regent-tiara-2.png" alt="" loading="lazy" aria-hidden="true"></div><div class="pc__text"><h3 class="pc__n">The Regent Tiara</h3><p class="pc__m">Tiara, yellow gold, ruby, diamonds and pearls</p></div></li><li class="pc" data-cat="Tiaras" data-rv><div class="pc__media"><img class="pc__img" src="images/png/tiara-emerald-diadem.png" alt="The Emerald Diadem, tiara" loading="lazy"></div><div class="pc__text"><h3 class="pc__n">The Emerald Diadem</h3><p class="pc__m">Tiara, yellow gold, emeralds and diamonds</p></div></li><li class="pc" data-cat="Tiaras" data-rv><div class="pc__media"><img class="pc__img" src="images/png/tiara-pearl-fringe.png" alt="The Pearl Fringe, tiara" loading="lazy"></div><div class="pc__text"><h3 class="pc__n">The Pearl Fringe</h3><p class="pc__m">Tiara, yellow gold, pearls and diamonds</p></div></li></ul>
-</section>
-
-<section class="cs" aria-labelledby="csH">
-  <div class="cs__row">
-    <div class="cs__copy"><p class="eyebrow" data-rv>The story</p><h2 id="csH" data-rv>Made to be noticed, never loud.</h2><p data-rv>Tiaras and diadems in gold, pearls and precious stones, drawn to sit lightly and to hold their line from the first glance to the last.</p></div>
-    <div class="cs__img" data-ir><img src="images/worn/regent-tiara.webp" alt="The Regent Tiara, worn" loading="lazy" style="object-position:50% 30%"></div>
-  </div>
-</section>
-
-<section class="ca" aria-labelledby="caH">
-  <p class="eyebrow" data-rv>By appointment</p>
-  <h2 id="caH" data-rv>See Her Crown in the salon.</h2>
-  <p class="ca__t" data-rv>An ambassador prepares the creations you would like to see and stays beside you for the whole viewing.</p>
-  <div class="ca__links" data-rv><a class="link" href="index.html#services">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Write to an ambassador</a></div>
+<section class="cx" aria-labelledby="cxH">
+  <p class="eyebrow">The House of Her Crown</p>
+  <h2 class="cx__t" id="cxH">From the collar to the earring, each creation is made to be noticed without being loud.</h2>
+  <p class="cx__p">Tiaras and diadems in gold, pearls and precious stones, drawn to sit lightly and to hold their line from the first glance to the last.</p>
+  <div class="cx__links"><a class="link" href="index.html#services">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Write to an ambassador</a></div>
 </section>
 
 <a class="cn" href="collection-her-power-stones.html" aria-label="Next collection, Her Power Stones">
@@ -197,8 +179,6 @@
   <div class="ft__legal"><span>© Maison de La Reine</span><nav aria-label="Legal"><a href="index.html">Privacy Policy</a><a href="index.html">Website Terms</a></nav></div>
 </footer>
 
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/search.js"></script>

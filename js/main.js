@@ -3,7 +3,7 @@
   const hd = $('#hd');
 
   // header turns solid once the page leaves the hero
-  const onScroll = () => hd.classList.toggle('is-solid', window.scrollY > 40);
+  const onScroll = () => hd.classList.toggle('is-solid', window.scrollY > 40 || hd.classList.contains('hd--solid'));
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 

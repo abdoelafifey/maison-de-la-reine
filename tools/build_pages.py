@@ -94,8 +94,10 @@ def shell(src):
     """Header, menu and footer from the home page, with in-page links sent back to the home page."""
     head, rest = src.split('<main id="main">', 1)
     _, foot = rest.split('</main>', 1)
-    head = head.replace(head[head.index('<script>document.documentElement'):head.index('</script>', head.index('<script>document.documentElement')) + 9],
-                        '<script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("cm");setTimeout(function(){if(!d.classList.contains("cm-on"))d.classList.remove("cm")},4000)})(document.documentElement)</script>')
+    # no hidden start states on these pages: nothing waits for a script to be seen
+    i = head.index('<script>document.documentElement')
+    head = head[:i] + head[head.index('</script>', i) + 10:]
+    head = head.replace('<header class="hd" id="hd">', '<header class="hd hd--solid is-solid" id="hd">')
     head = head.replace('<link rel="stylesheet" href="css/refine-a.css">', '<link rel="stylesheet" href="css/refine-a.css">\n<link rel="stylesheet" href="css/collection.css">')
     head = re.sub(r'<meta name="claude:search"[^>]*>\n', '', head)
 
@@ -104,67 +106,63 @@ def shell(src):
         return re.sub(r'(<a\b[^>]*?\shref=")#(?!main")([A-Za-z][^"]*)"', r'\1index.html#\2"', chunk)
     head, foot = fix(head), fix(foot)
     foot = foot.replace('<script src="js/motion.js"></script>', '<script src="js/collection.js"></script>')
+    for v in ('gsap', 'ScrollTrigger'):
+        foot = foot.replace(f'<script src="js/vendor/{v}.min.js"></script>\n', '')
     return head, foot
 
 
 def card(p):
+    """The home page's product card: the piece on ivory, its other views behind dots and arrows."""
     name, key, cat, typ, mat, _, alt = p
-    second = f'<img class="pc__img pc__img--2" src="images/{alt}" alt="" loading="lazy" aria-hidden="true">' if alt else ''
-    return (f'<li class="pc{" pc--2" if alt else ""}" data-cat="{cat}" data-rv>'
-            f'<div class="pc__media"><img class="pc__img" src="images/png/{key}.png" alt="{e(name)}, {e(typ.lower())}" loading="lazy">{second}</div>'
-            f'<div class="pc__text"><h3 class="pc__n">{e(name)}</h3><p class="pc__m">{e(typ)}, {e(mat)}</p></div></li>')
+    views = [f'<div class="card__sl"><img class="card__img" src="images/png/{key}.png" alt="{e(name)}, {e(typ.lower())}" loading="lazy"></div>']
+    if alt:
+        views.append(f'<div class="card__sl"><img class="card__img card__img--2" src="images/{alt}" alt="{e(name)}, another view" loading="lazy"></div>')
+        views.append(f'<div class="card__sl card__sl--ph"><img class="card__ph" src="images/worn/{key}.webp" alt="{e(name)}, worn" loading="lazy"></div>')
+    n = len(views)
+    dots = ''.join(f'<button type="button" aria-label="Image {k + 1} of {n}"{" aria-current=\"true\"" if k == 0 else ""}></button>' for k in range(n))
+    return (f'<li class="cg__i"><article class="card">'
+            f'<div class="card__media" data-gal><div class="card__track">{"".join(views)}</div>'
+            f'<button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button>'
+            f'<button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div>'
+            f'<div class="card__dots" role="group" aria-label="Images of {e(name)}">{dots}</div>'
+            f'<div class="card__text"><h3 class="card__name">{e(name)}</h3><p class="card__meta">{e(typ)}, {e(mat)}</p></div>'
+            f'</article></li>')
+
+
+def fill(n, cols):
+    """How many cells the story picture takes so the last row of the grid is full."""
+    r = n % cols
+    return cols - r if r else cols
 
 
 def collection_page(c, head, foot):
     pieces = [p for p in CREATIONS if p[5] == c['slug']]
-    cats = [k for k in CAT_ORDER if any(p[2] == k for p in pieces)]
     nxt = COLLECTIONS[(COLLECTIONS.index(c) + 1) % len(COLLECTIONS)]
     n = len(pieces)
     count = f'{n} {"creation" if n == 1 else "creations"}'
-    filt = ''
-    if len(cats) > 1:
-        btn = lambda label, k, m, on: (f'<button class="cf__b" type="button" data-f="{k}" aria-pressed="{str(on).lower()}">'
-                                       f'<span>{label}</span><sup>{m}</sup></button>')
-        filt = ('<div class="cf" role="group" aria-label="Show creations by type">' + btn('All', 'all', n, True)
-                + ''.join(btn(k, k, sum(p[2] == k for p in pieces), False) for k in cats) + '</div>')
-    grid = (f'<ul class="cg" id="cg">{"".join(card(p) for p in pieces)}</ul>' if pieces else
-            f'<p class="cg__soon" data-rv>The creations of {e(c["name"])} will be shown here soon. An ambassador can tell you more in the meantime.</p>')
+    story = (f'<li class="ce" style="--s4:{fill(n, 4)};--s3:{fill(n, 3)};--s2:{fill(n, 2)}">'
+             f'<img class="ce__img" src="{c["hero"]}" alt="" loading="lazy" style="object-position:{c["pos"]}">'
+             f'<span class="ce__shade" aria-hidden="true"></span>'
+             f'<span class="ce__copy"><span class="ce__k">{e(c["name"])}</span><span class="ce__t">{e(c["story_t"])}</span></span></li>')
 
     main = f'''<main id="main" class="cp">
 
-<section class="ch" aria-labelledby="chT">
-  <img class="ch__img" src="{c['hero']}" alt="" fetchpriority="high" style="object-position:{c['pos']}">
-  <div class="ch__shade" aria-hidden="true"></div>
-  <div class="ch__copy">
-    <nav class="ch__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
-    <h1 class="ch__t" id="chT"><span class="ch__ln"><span>{e(c['name'])}</span></span></h1>
-    <p class="ch__sub">{e(c['intro'])}</p>
-  </div>
-  <a class="ch__cue" href="#creations"><span>{count}</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+<header class="ch" aria-labelledby="chT">
+  <nav class="ch__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
+  <h1 class="ch__t" id="chT">{e(c['name'])}</h1>
+  <p class="ch__sub">{e(c['intro'])}</p>
+  <p class="ch__n">{count}</p>
+</header>
+
+<section class="cc" id="creations" aria-label="The creations of {e(c['name'])}">
+  <ul class="cg">{"".join(card(p) for p in pieces)}{story}</ul>
 </section>
 
-<section class="ci" aria-label="About {e(c['name'])}">
-  <p class="eyebrow" data-rv>The House of {e(c['name'])}</p>
-  <p class="ci__t" data-rv>{e(c['text'])}</p>
-</section>
-
-<section class="cc" id="creations" aria-labelledby="ccH">
-  <div class="cc__head"><h2 class="title" id="ccH" data-rv>The creations</h2>{filt}</div>
-  {grid}
-</section>
-
-<section class="cs" aria-labelledby="csH">
-  <div class="cs__row">
-    <div class="cs__copy"><p class="eyebrow" data-rv>The story</p><h2 id="csH" data-rv>{e(c['story_t'])}</h2><p data-rv>{e(c['story'])}</p></div>
-    <div class="cs__img" data-ir><img src="{c['story_img']}" alt="{e(c['story_alt'])}" loading="lazy" style="object-position:{c['story_pos']}"></div>
-  </div>
-</section>
-
-<section class="ca" aria-labelledby="caH">
-  <p class="eyebrow" data-rv>By appointment</p>
-  <h2 id="caH" data-rv>See {e(c['name'])} in the salon.</h2>
-  <p class="ca__t" data-rv>An ambassador prepares the creations you would like to see and stays beside you for the whole viewing.</p>
-  <div class="ca__links" data-rv><a class="link" href="index.html#services">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Write to an ambassador</a></div>
+<section class="cx" aria-labelledby="cxH">
+  <p class="eyebrow">The House of {e(c['name'])}</p>
+  <h2 class="cx__t" id="cxH">{e(c['text'])}</h2>
+  <p class="cx__p">{e(c['story'])}</p>
+  <div class="cx__links"><a class="link" href="index.html#services">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Write to an ambassador</a></div>
 </section>
 
 <a class="cn" href="{page_of(nxt['slug'])}" aria-label="Next collection, {e(nxt['name'])}">

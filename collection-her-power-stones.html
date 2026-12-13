@@ -9,7 +9,6 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/MinervaModern-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SweetSansPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("cm");setTimeout(function(){if(!d.classList.contains("cm-on"))d.classList.remove("cm")},4000)})(document.documentElement)</script>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/menus.css">
 <link rel="stylesheet" href="css/search.css">
@@ -34,7 +33,7 @@
   <symbol id="i-shield" viewBox="0 0 32 32"><path d="M16 29s11-5.5 11-14V7l-11-4L5 7v8c0 8.500 11 14 11 14zM12 16l3 3 5-6"/></symbol>
 </svg>
 
-<header class="hd" id="hd">
+<header class="hd hd--solid is-solid" id="hd">
   <nav aria-label="Main">
     <button class="hd__menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="dw"><span class="hd__menu-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="hd__menu-t">Menu</span></button>
     <button class="hd__search" type="button" aria-label="Search" aria-expanded="false" aria-controls="sr"><svg class="ico" aria-hidden="true"><use href="#l-search"/></svg><span class="hd__search-t">Search</span></button>
@@ -130,39 +129,22 @@
 
 <main id="main" class="cp">
 
-<section class="ch" aria-labelledby="chT">
-  <img class="ch__img" src="images/col-her-power-stones.webp" alt="" fetchpriority="high" style="object-position:50% 56%">
-  <div class="ch__shade" aria-hidden="true"></div>
-  <div class="ch__copy">
-    <nav class="ch__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
-    <h1 class="ch__t" id="chT"><span class="ch__ln"><span>Her Power Stones</span></span></h1>
-    <p class="ch__sub">Stones selected for clarity, symbolism and permanence.</p>
-  </div>
-  <a class="ch__cue" href="#creations"><span>4 creations</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+<header class="ch" aria-labelledby="chT">
+  <nav class="ch__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="index.html#collections">Collections</a></nav>
+  <h1 class="ch__t" id="chT">Her Power Stones</h1>
+  <p class="ch__sub">Stones selected for clarity, symbolism and permanence.</p>
+  <p class="ch__n">4 creations</p>
+</header>
+
+<section class="cc" id="creations" aria-label="The creations of Her Power Stones">
+  <ul class="cg"><li class="cg__i"><article class="card"><div class="card__media" data-gal><div class="card__track"><div class="card__sl"><img class="card__img" src="images/png/sovereign-ring.png" alt="The Sovereign Ring, ring" loading="lazy"></div><div class="card__sl"><img class="card__img card__img--2" src="images/png/sovereign-ring-2.png" alt="The Sovereign Ring, another view" loading="lazy"></div><div class="card__sl card__sl--ph"><img class="card__ph" src="images/worn/sovereign-ring.webp" alt="The Sovereign Ring, worn" loading="lazy"></div></div><button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div><div class="card__dots" role="group" aria-label="Images of The Sovereign Ring"><button type="button" aria-label="Image 1 of 3" aria-current="true"></button><button type="button" aria-label="Image 2 of 3"></button><button type="button" aria-label="Image 3 of 3"></button></div><div class="card__text"><h3 class="card__name">The Sovereign Ring</h3><p class="card__meta">Ring, yellow gold, sapphire and diamonds</p></div></article></li><li class="cg__i"><article class="card"><div class="card__media" data-gal><div class="card__track"><div class="card__sl"><img class="card__img" src="images/png/emerald-ring.png" alt="The Emerald Ring, ring" loading="lazy"></div><div class="card__sl"><img class="card__img card__img--2" src="images/png/emerald-ring-2.png" alt="The Emerald Ring, another view" loading="lazy"></div><div class="card__sl card__sl--ph"><img class="card__ph" src="images/worn/emerald-ring.webp" alt="The Emerald Ring, worn" loading="lazy"></div></div><button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div><div class="card__dots" role="group" aria-label="Images of The Emerald Ring"><button type="button" aria-label="Image 1 of 3" aria-current="true"></button><button type="button" aria-label="Image 2 of 3"></button><button type="button" aria-label="Image 3 of 3"></button></div><div class="card__text"><h3 class="card__name">The Emerald Ring</h3><p class="card__meta">Ring, yellow gold, emerald and diamonds</p></div></article></li><li class="cg__i"><article class="card"><div class="card__media" data-gal><div class="card__track"><div class="card__sl"><img class="card__img" src="images/png/ring-ruby-bombe.png" alt="The Ruby Bombé, ring" loading="lazy"></div></div><button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div><div class="card__dots" role="group" aria-label="Images of The Ruby Bombé"><button type="button" aria-label="Image 1 of 1" aria-current="true"></button></div><div class="card__text"><h3 class="card__name">The Ruby Bombé</h3><p class="card__meta">Ring, yellow gold, rubies and diamonds</p></div></article></li><li class="cg__i"><article class="card"><div class="card__media" data-gal><div class="card__track"><div class="card__sl"><img class="card__img" src="images/png/earrings-sapphire-clusters.png" alt="The Sapphire Clusters, earrings" loading="lazy"></div></div><button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div><div class="card__dots" role="group" aria-label="Images of The Sapphire Clusters"><button type="button" aria-label="Image 1 of 1" aria-current="true"></button></div><div class="card__text"><h3 class="card__name">The Sapphire Clusters</h3><p class="card__meta">Earrings, yellow gold, sapphires and diamonds</p></div></article></li><li class="ce" style="--s4:4;--s3:2;--s2:2"><img class="ce__img" src="images/col-her-power-stones.webp" alt="" loading="lazy" style="object-position:50% 56%"><span class="ce__shade" aria-hidden="true"></span><span class="ce__copy"><span class="ce__k">Her Power Stones</span><span class="ce__t">The stone is the first thing you see.</span></span></li></ul>
 </section>
 
-<section class="ci" aria-label="About Her Power Stones">
-  <p class="eyebrow" data-rv>The House of Her Power Stones</p>
-  <p class="ci__t" data-rv>Each stone is chosen one by one and set so that it is the first thing you see.</p>
-</section>
-
-<section class="cc" id="creations" aria-labelledby="ccH">
-  <div class="cc__head"><h2 class="title" id="ccH" data-rv>The creations</h2><div class="cf" role="group" aria-label="Show creations by type"><button class="cf__b" type="button" data-f="all" aria-pressed="true"><span>All</span><sup>4</sup></button><button class="cf__b" type="button" data-f="Earrings" aria-pressed="false"><span>Earrings</span><sup>1</sup></button><button class="cf__b" type="button" data-f="Rings" aria-pressed="false"><span>Rings</span><sup>3</sup></button></div></div>
-  <ul class="cg" id="cg"><li class="pc pc--2" data-cat="Rings" data-rv><div class="pc__media"><img class="pc__img" src="images/png/sovereign-ring.png" alt="The Sovereign Ring, ring" loading="lazy"><img class="pc__img pc__img--2" src="images/png/sovereign-ring-2.png" alt="" loading="lazy" aria-hidden="true"></div><div class="pc__text"><h3 class="pc__n">The Sovereign Ring</h3><p class="pc__m">Ring, yellow gold, sapphire and diamonds</p></div></li><li class="pc pc--2" data-cat="Rings" data-rv><div class="pc__media"><img class="pc__img" src="images/png/emerald-ring.png" alt="The Emerald Ring, ring" loading="lazy"><img class="pc__img pc__img--2" src="images/png/emerald-ring-2.png" alt="" loading="lazy" aria-hidden="true"></div><div class="pc__text"><h3 class="pc__n">The Emerald Ring</h3><p class="pc__m">Ring, yellow gold, emerald and diamonds</p></div></li><li class="pc" data-cat="Rings" data-rv><div class="pc__media"><img class="pc__img" src="images/png/ring-ruby-bombe.png" alt="The Ruby Bombé, ring" loading="lazy"></div><div class="pc__text"><h3 class="pc__n">The Ruby Bombé</h3><p class="pc__m">Ring, yellow gold, rubies and diamonds</p></div></li><li class="pc" data-cat="Earrings" data-rv><div class="pc__media"><img class="pc__img" src="images/png/earrings-sapphire-clusters.png" alt="The Sapphire Clusters, earrings" loading="lazy"></div><div class="pc__text"><h3 class="pc__n">The Sapphire Clusters</h3><p class="pc__m">Earrings, yellow gold, sapphires and diamonds</p></div></li></ul>
-</section>
-
-<section class="cs" aria-labelledby="csH">
-  <div class="cs__row">
-    <div class="cs__copy"><p class="eyebrow" data-rv>The story</p><h2 id="csH" data-rv>The stone is the first thing you see.</h2><p data-rv>Sapphires, emeralds and rubies, chosen one by one for their colour and clarity, then set so that nothing stands between the eye and the stone.</p></div>
-    <div class="cs__img" data-ir><img src="images/worn/sovereign-ring.webp" alt="The Sovereign Ring, worn" loading="lazy" style="object-position:50% 50%"></div>
-  </div>
-</section>
-
-<section class="ca" aria-labelledby="caH">
-  <p class="eyebrow" data-rv>By appointment</p>
-  <h2 id="caH" data-rv>See Her Power Stones in the salon.</h2>
-  <p class="ca__t" data-rv>An ambassador prepares the creations you would like to see and stays beside you for the whole viewing.</p>
-  <div class="ca__links" data-rv><a class="link" href="index.html#services">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Write to an ambassador</a></div>
+<section class="cx" aria-labelledby="cxH">
+  <p class="eyebrow">The House of Her Power Stones</p>
+  <h2 class="cx__t" id="cxH">Each stone is chosen one by one and set so that it is the first thing you see.</h2>
+  <p class="cx__p">Sapphires, emeralds and rubies, chosen one by one for their colour and clarity, then set so that nothing stands between the eye and the stone.</p>
+  <div class="cx__links"><a class="link" href="index.html#services">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Write to an ambassador</a></div>
 </section>
 
 <a class="cn" href="collection-her-legacy.html" aria-label="Next collection, Her Legacy">
@@ -197,8 +179,6 @@
   <div class="ft__legal"><span>© Maison de La Reine</span><nav aria-label="Legal"><a href="index.html">Privacy Policy</a><a href="index.html">Website Terms</a></nav></div>
 </footer>
 
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/search.js"></script>
