@@ -127,3 +127,37 @@
 
 /* no "Drag" cursor chip: carousels use the normal cursor */
 @media (hover:hover) and (pointer:fine){.js .rail,.js .rail.is-drag{cursor:auto}.js .rail a,.js .rail .link,.js .rail button{cursor:pointer}}
+
+/* ---------- header, after Van Cleef: Menu + Search | logo | thin icons ---------- */
+.hd nav{gap:40px}
+.hd nav .hd__menu{margin-right:0}
+.hd__menu-ic{height:7px}
+.hd__menu-ic i:nth-child(2){top:6px;width:20px}
+.hd__menu-ic i:nth-child(3){display:none}
+.hd__menu:hover .hd__menu-ic i:nth-child(1){width:12px}
+.hd__menu:hover .hd__menu-ic i:nth-child(2){width:20px}
+.hd__search{display:inline-flex;align-items:center;gap:10px}
+.hd__search .ico{width:16px;height:16px;stroke-width:1}
+.hd nav .hd__search::after{left:26px}
+.hd__icons{gap:30px}
+.hd__ic{position:relative;display:grid;place-items:center;width:22px;height:32px}
+.hd__ic .ico{width:19px;height:19px;stroke-width:1}
+.hd__ic::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.hd__ic:hover::after,.hd__ic:focus-visible::after{transform:scaleX(1)}
+.hd .burger{display:none}
+
+@media (max-width:1100px){
+  .hd{grid-template-columns:1fr auto 1fr}
+  .hd nav,.hd .hd__r{display:flex}
+  .hd nav{gap:4px;margin-left:-11px}
+  .hd nav .hd__menu,.hd__search{width:44px;height:44px;justify-content:center;padding:0}
+  .hd__menu-t,.hd__search span{display:none}
+  .hd nav .hd__search::after{display:none}
+  .hd__logo{grid-column:2;justify-self:center}
+  .hd__icons{gap:0;margin-right:-11px}
+  .hd__ic{width:44px;height:44px}
+  .hd__ic::after{display:none}
+}
+@media (max-width:560px){
+  .hd__ic--opt{display:none}
+}
