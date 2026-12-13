@@ -116,3 +116,7 @@
 
 /* balanced headings, no single-word last lines */
 .title, .title *, .maison__copy h2, .maison__copy h2 *, .camp h2 *, .sec__head p, .serv p { text-wrap: balance; }
+
+/* craft intro: one sentence per line, flush to the right margin */
+.craft__intro{max-width:none;text-wrap:wrap}
+@media (max-width:720px){.craft__intro br{display:none}}
