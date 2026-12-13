@@ -7,6 +7,13 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // announcement bar: close it for this visit
+  const anncX = $('#anncX');
+  if (anncX) anncX.addEventListener('click', () => {
+    document.documentElement.classList.add('annc-off');
+    setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 500);
+  });
+
   // mobile menu
   const burger = $('#burger'), menu = $('#menu');
   const setMenu = (open) => {
