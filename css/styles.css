@@ -429,3 +429,37 @@ body.menu-open .hd--b{background:var(--white);color:var(--ink);box-shadow:0 1px 
   .hd--b .hd__search--m{display:inline-flex;width:44px;height:44px;justify-content:center;padding:0}
   .hd--b .hd__search--m .ico{width:19px;height:19px}
 }
+
+/* Version B: the smaller type sizes from Version A (sizes only) */
+.eyebrow,.camp__eyebrow,.maison__copy .eyebrow{font-size:12px;line-height:16px}
+.title{font-size:clamp(32px,3.1vw,46px);line-height:1.15}
+.intro{font-size:15px;line-height:25px}
+.link,.btn{font-size:13px;line-height:15px}
+.hd--b .hd__nav{font-size:12px;letter-spacing:.16em}
+.camp h2{font-size:clamp(40px,4.4vw,64px)}
+.camp__text{font-size:16px;line-height:26px}
+.camp__mats dt{font-size:11px;line-height:14px}
+.ctile__cap{font-size:24px;line-height:30px}
+.maison__copy h2{font-size:clamp(36px,3.4vw,50px);line-height:1.12}
+.maison__copy p{font-size:15px;line-height:26px}
+.maison__vals dt{font-size:20px;line-height:26px}
+.craft__item h3,.trust__item h3,.scard h3{font-size:24px;line-height:30px}
+.craft__item p,.trust__item p{font-size:14px;line-height:22px}
+.ft__col h2{font-size:11px;line-height:14px;letter-spacing:.22em}
+.ft__col a,.ft__col p{font-size:13px;line-height:22px}
+.ft__legal{font-size:12px;letter-spacing:.04em}
+@media (max-width:720px){
+  .title{font-size:clamp(30px,8.4vw,38px)}
+  .ctile__cap{font-size:21px}
+}
+
+/* Version B: category names sit under their pictures, no arrow */
+.cats__grid--row .tile{aspect-ratio:auto;overflow:visible;background:none}
+.cats__grid--row .tile__img{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;background:var(--ivory)}
+.cats__grid--row .tile__label{position:static;display:block;margin-top:16px;padding:0;background:none;font-size:21px;line-height:26px}
+@media (max-width:1100px){
+  .cats__grid--row .tile,.cats__grid--row .tile:last-child{aspect-ratio:auto}
+}
+@media (max-width:720px){
+  .cats__grid--row .tile__label{margin-top:12px;padding:0;font-size:18px;line-height:22px}
+}
