@@ -1,0 +1,124 @@
+/* Version A: house refinement, after Van Cleef & Arpels' level of detail.
+   Quieter type, centred compositions, text links in place of boxes, hairlines, thin icons. */
+
+/* ---------- type and links ---------- */
+.eyebrow,.camp__eyebrow{font:400 12px/16px var(--text);letter-spacing:.2em}
+.title{font-size:clamp(32px,3.1vw,46px);line-height:1.15;letter-spacing:0}
+.intro{font-size:15px;line-height:25px}
+.link{gap:0;padding:10px 0 6px;font:400 12px/14px var(--text);letter-spacing:.18em;text-transform:uppercase;border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+.link .ico{display:none}
+.link:hover{gap:0;background-size:30% 1px}
+
+/* boxed buttons become slim, tracked caps */
+.btn{font:400 12px/14px var(--text);letter-spacing:.18em;text-transform:uppercase}
+.sec__head .btn--outline{height:auto;padding:10px 0 6px;border:0;color:var(--wine);background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+.sec__head .btn--outline::before{display:none}
+.sec__head .btn--outline:hover{color:var(--wine);background-size:30% 1px}
+
+/* ---------- section heads: centred, title then link ---------- */
+.sec{padding-block:112px}
+.sec__head{position:relative;flex-direction:column;justify-content:flex-start;align-items:center;gap:18px;text-align:center}
+.sec__head .intro{margin-inline:auto;color:var(--mute)}
+.craft .sec__head,.serv .sec__head{align-items:center}
+
+/* ---------- header ---------- */
+.hd nav,.hd__r,.hd nav .hd__menu{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.hd__book{height:40px;padding:0 20px;font:400 12px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- categories: refined label, no box ---------- */
+.cats__grid{margin-top:52px;gap:10px}
+.tile::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(0deg,rgba(29,16,18,.5),rgba(29,16,18,0));pointer-events:none}
+.tile__label{left:0;right:0;bottom:26px;z-index:1;justify-content:center;gap:0;padding:0;background:none;font:400 13px/16px var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--white)}
+.tile__label .ico{display:none}
+.tile__label::after{content:"";position:absolute;left:50%;bottom:-9px;width:0;height:1px;background:currentColor;transform:translateX(-50%);transition:width .5s var(--ease)}
+.tile:hover .tile__label::after{width:36px}
+
+/* ---------- signature creations: product cards ---------- */
+.sig .rail{margin-top:52px}
+.card{background:#F5F2EF}
+.card:hover{background:#F0EBE7}
+.card__dots{gap:8px}
+.card__dots i,.card__dots i:first-child{width:5px;height:5px;border-radius:50%;background:#C9BFBA}
+.card__dots i:first-child{background:var(--ink)}
+.card__text{align-items:center;text-align:center;gap:8px}
+.card__name{font:400 21px/26px var(--title);letter-spacing:0;text-transform:none;color:var(--ink)}
+.card__meta{font:400 13px/18px var(--text);letter-spacing:.02em;text-transform:none;color:var(--mute)}
+.card__col{order:-1;font:400 11px/14px var(--text);letter-spacing:.2em;color:var(--mute)}
+.card .link{left:50%;transform:translateX(-50%);white-space:nowrap}
+.pager{justify-content:center;gap:12px;margin-top:40px;height:6px}
+.pager button,.pager button[aria-current="true"]{width:6px;height:6px;border-radius:50%}
+.pager button{background:#D3CAC5}
+.pager button[aria-current="true"]{background:var(--ink)}
+
+/* ---------- campaign ---------- */
+.camp h2{font-size:clamp(40px,4.4vw,64px)}
+.camp__text{font-size:16px;line-height:26px}
+.btn--wine{height:46px;padding:0 30px;letter-spacing:.18em}
+.camp .btn--outline{height:46px;padding:0 30px;letter-spacing:.18em}
+.camp__mats div{border-top-color:rgba(80,2,15,.45)}
+.camp__mats dt{font:400 11px/14px var(--text);letter-spacing:.2em}
+
+/* ---------- collections ---------- */
+.cols .rail{margin-top:52px}
+.arrows{position:absolute;right:0;bottom:0;gap:4px}
+.arrow{border:0;width:44px;height:44px}
+.arrow .ico{width:26px;height:26px;stroke-width:1}
+.arrow:hover:not(:disabled){background:none;color:var(--wine)}
+.arrow:active:not(:disabled){background:none;color:var(--wine)}
+.ctile{gap:20px}
+.ctile__cap{justify-content:center;font-size:24px;line-height:30px}
+.ctile__cap .ico{display:none}
+
+/* ---------- maison ---------- */
+.maison__copy h2{font-size:clamp(36px,3.4vw,50px);line-height:1.12}
+.maison__copy p{font-size:15px;line-height:26px}
+.maison__vals dt{font-size:20px;line-height:26px}
+
+/* ---------- craft ---------- */
+.craft__grid{margin-top:56px;gap:20px}
+.craft__item{text-align:center}
+.craft__item h3{font-size:24px;line-height:30px;margin-top:22px}
+.craft__item p{font-size:14px;line-height:22px;margin-top:8px}
+
+/* ---------- trust: centred strip between hairlines ---------- */
+.trust{gap:56px;text-align:center}
+.trust__head{align-items:center}
+.trust__item{align-items:center;padding:40px 8px 0}
+.trust__item .ico{width:30px;height:30px;stroke-width:.9}
+.trust__item h3{font-size:24px;line-height:30px}
+.trust__item p{margin-inline:auto;font-size:14px;line-height:23px}
+
+/* ---------- services ---------- */
+.serv{gap:52px}
+.serv__cards{gap:24px}
+.scard__text{align-items:center;text-align:center;gap:8px}
+.scard h3{font-size:24px;line-height:30px}
+.scard .link{margin-top:10px}
+
+/* ---------- footer ---------- */
+.ft__col h2{font:400 11px/14px var(--text);letter-spacing:.22em;margin-bottom:10px;color:rgba(246,242,239,.66)}
+.ft__col a,.ft__col p{font-size:13px;line-height:22px}
+.ft__social{gap:20px}
+.ft__col .ft__social a{width:auto;height:auto;border:0;border-radius:0;opacity:.85}
+.ft__social .ico{width:17px;height:17px}
+.ft__col .ft__social a:hover{background:none;color:var(--ivory);opacity:1;transform:none}
+.ft__legal{font-size:12px;letter-spacing:.04em;color:rgba(246,242,239,.72);border-top-color:rgba(246,242,239,.18)}
+
+/* ---------- tablet and mobile ---------- */
+@media (max-width:1100px){
+  .craft .sec__head,.serv .sec__head{align-items:center}
+  .trust__list{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:720px){
+  .sec{padding-block:80px}
+  .sec__head{align-items:center;gap:14px}
+  .title{font-size:clamp(30px,8.4vw,38px)}
+  .cats__grid,.sig .rail,.cols .rail{margin-top:36px}
+  .tile__label{left:0;bottom:18px;padding:0;font-size:11px;letter-spacing:.2em}
+  .card__name{font-size:19px;line-height:24px}
+  .camp__cta .btn{flex:1;padding:0 16px;letter-spacing:.14em}
+  .arrows{position:static;justify-content:center}
+  .ctile__cap{font-size:21px}
+  .trust__list{grid-template-columns:1fr}
+  .trust__item{padding-top:32px}
+}
