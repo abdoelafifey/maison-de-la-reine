@@ -81,6 +81,7 @@
       cur = k;
       mmBtns.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.mm === k)));
       panels.forEach((p) => { p.hidden = p.dataset.panel !== k; });
+      if (!wrap.classList.contains('is-open')) y0 = window.scrollY;
       wrap.classList.add('is-open');
       document.documentElement.classList.add('mm-on');
     };
@@ -116,6 +117,8 @@
       const b = mmBtns.find((x) => x.dataset.mm === cur); close(); if (b) b.focus();
     });
     window.addEventListener('resize', () => { if (window.matchMedia('(max-width:1100px)').matches) close(); });
+    let y0 = 0;
+    window.addEventListener('scroll', () => { if (cur && Math.abs(window.scrollY - y0) > 12) close(); }, { passive: true });
   }
 
   // slider helpers: native scroll-snap rail, step = one card
