@@ -157,7 +157,9 @@ body.menu-open .hd:not(.hd--b).is-solid{background:rgba(255,255,255,.96);color:v
 .mm__panels{position:absolute;left:0;right:0;top:100%;background:var(--white);color:var(--ink);box-shadow:inset 0 1px 0 var(--line),0 30px 40px -28px rgba(29,16,18,.22);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .45s var(--ease),visibility 0s .45s}
 .mm__panels.is-open{clip-path:inset(0 0 -60px 0);visibility:visible;transition:clip-path .55s var(--ease)}
 .mm__in{display:grid;column-gap:56px;padding:44px var(--gut) 46px;max-height:calc(100vh - var(--hd-h) - 56px);overflow-y:auto}
-.mm__p--cat .mm__in{grid-template-columns:190px 170px 1fr 1fr}
+.mm__p--cat .mm__in{grid-template-columns:280px 1fr 1fr}
+.mm__col--k .mm__h{margin-bottom:14px}
+.mm__lede{max-width:240px;margin-bottom:26px;font:400 22px/1.3 var(--title);color:var(--ink)}
 .mm__p--collections .mm__in{grid-template-columns:repeat(5,1fr);column-gap:20px}
 .mm__p--maison .mm__in{grid-template-columns:240px 1fr 1fr;column-gap:24px}
 .mm__p--maison .mm__col{margin-right:32px}
@@ -213,5 +215,5 @@ body.menu-open .hd:not(.hd--b).is-solid{background:rgba(255,255,255,.96);color:v
 .mm-scrim{position:fixed;inset:0;z-index:49;background:rgba(29,16,18,.3);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
 html.mm-on .mm-scrim{opacity:1;pointer-events:auto}
 @media (max-width:1100px){.mm__panels,.mm-scrim{display:none}}
-@media (max-width:1240px){.mm__p--cat .mm__in{grid-template-columns:170px 150px 1fr 1fr;column-gap:36px}}
+@media (max-width:1240px){.mm__p--cat .mm__in{grid-template-columns:230px 1fr 1fr;column-gap:36px}}
 @media (prefers-reduced-motion:reduce){.mm__panels,.mm__panels *{animation:none!important;transition:none!important}}
