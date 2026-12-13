@@ -1,25 +1,35 @@
-/* Version A, product page: the enlarged view of each picture, and the count under the pictures
-   on phones. Everything on the page can be seen and used without it. */
+/* Version A, product page: choosing a view on the stage, the count on phones, the enlarged view
+   of each picture, and the appointment bar on phones. Everything on the page can be seen and used without it. */
 (() => {
   const views = [...document.querySelectorAll('.pd__zoom')];
   const lb = document.getElementById('lb');
   if (!views.length || !lb) return;
+  const n = views.length;
 
-  /* ---------- phones: which picture is showing ---------- */
+  /* ---------- the stage: small views choose, the row reports which one shows ---------- */
   const row = document.getElementById('pdViews');
-  const cur = document.querySelector('.pd__count [data-cur]');
-  if (row && cur) {
+  const cur = document.querySelector('.ps__count [data-cur]');
+  const thumbs = [...document.querySelectorAll('.ps__tb')];
+  const mark = (k) => {
+    if (cur) cur.textContent = String(k + 1);
+    thumbs.forEach((t, j) => t.setAttribute('aria-current', String(j === k)));
+  };
+  if (row && n > 1) {
+    let tick = 0;
     row.addEventListener('scroll', () => {
-      const i = Math.round(row.scrollLeft / Math.max(1, row.clientWidth));
-      cur.textContent = String(Math.min(views.length, i + 1));
+      cancelAnimationFrame(tick);
+      tick = requestAnimationFrame(() => mark(Math.min(n - 1, Math.round(row.scrollLeft / Math.max(1, row.clientWidth)))));
     }, { passive: true });
+    thumbs.forEach((t, k) => t.addEventListener('click', () => {
+      row.scrollTo({ left: k * row.clientWidth });
+      mark(k);
+    }));
   }
 
   /* ---------- the enlarged view ---------- */
   const img = lb.querySelector('.lb__img');
   const prev = lb.querySelector('.lb__nav--prev'), next = lb.querySelector('.lb__nav--next');
   const num = lb.querySelector('.lb__n'), close = lb.querySelector('.lb__x');
-  const n = views.length;
   let i = 0, opener = null;
 
   const show = (to) => {
@@ -27,9 +37,8 @@
     const v = views[i], small = v.querySelector('img');
     img.src = v.dataset.full || small.src;
     img.alt = small.alt;
-    img.classList.toggle('is-photo', v.closest('.pd__v--photo') !== null);
     if (prev) { prev.disabled = i === 0; next.disabled = i === n - 1; }
-    if (num) num.textContent = `${i + 1} / ${n}`;
+    if (num) num.textContent = (i + 1) + ' / ' + n;
   };
   const open = (k, from) => {
     opener = from; show(k);
@@ -40,7 +49,8 @@
   const shut = () => {
     lb.classList.remove('is-on'); document.body.classList.remove('lb-open');
     setTimeout(() => { lb.hidden = true; img.removeAttribute('src'); }, 450);
-    if (opener) opener.focus();
+    if (row && n > 1) { row.scrollTo({ left: i * row.clientWidth }); mark(i); }
+    if (opener) opener.focus({ preventScroll: true });
   };
 
   views.forEach((v, k) => v.addEventListener('click', () => open(k, v)));
@@ -68,4 +78,18 @@
     const dx = e.clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
   });
+
+  /* ---------- phones: the appointment bar, once the page's own buttons have scrolled away ---------- */
+  const bar = document.getElementById('psb'), acts = document.getElementById('pdActs'), ft = document.getElementById('ft');
+  if (bar && acts && 'IntersectionObserver' in window) {
+    let past = false, nearEnd = false;
+    const set = () => {
+      const on = past && !nearEnd;
+      bar.classList.toggle('is-on', on);
+      bar.setAttribute('aria-hidden', String(!on));
+      bar.querySelectorAll('a').forEach((a) => (on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+    };
+    new IntersectionObserver(([en]) => { past = !en.isIntersecting && en.boundingClientRect.top < 0; set(); }).observe(acts);
+    if (ft) new IntersectionObserver(([en]) => { nearEnd = en.isIntersecting; set(); }).observe(ft);
+  }
 })();

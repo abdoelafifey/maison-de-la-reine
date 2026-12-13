@@ -272,52 +272,143 @@ def views_of(p):
     return out
 
 
+# a few words on the stone that leads each creation (draft wording, for the client to confirm)
+STONES = [
+    ('pink sapphire', 'The pink sapphire',
+     'A sapphire takes its pink from a trace of chromium. The Maison looks for a tone that stays soft and clear in daylight and by candlelight alike.'),
+    ('sapphire', 'The sapphire',
+     'After the diamond, the sapphire is the hardest of the precious stones, which makes it a stone to be worn. Each one is chosen for a blue that stays deep in every light.'),
+    ('rub', 'The ruby',
+     'The red of a ruby comes from a trace of chromium in the stone. Each one is chosen for the depth of its colour and the light it holds, then set so that nothing stands between the eye and the stone.'),
+    ('emerald', 'The emerald',
+     'An emerald is rarely without its small inclusions, which gem experts call its garden. Each one is chosen for a green that stays deep and alive, from morning light to evening.'),
+    ('pearl', 'The pearl',
+     'Every pearl is matched by hand for its lustre, its roundness and the soft colour that lies beneath its surface.'),
+    ('diamond', 'The diamond',
+     'A diamond is chosen first for its cut, which decides how much light it gives back, then for its clarity and colour, so that it shines from every angle.'),
+    ('gold', 'The gold',
+     'The gold is shaped and polished by hand until every surface holds the light evenly, with no line out of place.'),
+]
+
+
+def stone_of(mat):
+    for k, t, txt in STONES:
+        if k in mat:
+            return t, txt
+    return STONES[-1][1], STONES[-1][2]
+
+
+MAKING = [
+    ('images/craft-stones.webp', 'A ruby examined under a loupe on green velvet', 'The stone',
+     'Every stone is chosen one by one, under the loupe, for its colour, its clarity and its cut.'),
+    ('images/craft-precision.webp', 'A setter placing a stone with fine tweezers', 'The setting',
+     'Each stone is set by hand, so the metal holds it closely and almost disappears.'),
+    ('images/craft-balance.webp', 'A finished ring polished with a soft cloth', 'The finish',
+     'The piece is polished and checked from every angle before it reaches the salon.'),
+]
+
+
 def product_page(p, head, foot):
     name, key, cat, typ, mat, slug, _ = p
     col = next(c for c in COLLECTIONS if c['slug'] == slug)
     vs = views_of(p)
     n = len(vs)
-    lis = ''.join(
-        f'<li class="pd__v pd__v--{kind}"><button class="pd__zoom" type="button" data-i="{i}" data-full="{full}" '
+    slides = ''.join(
+        f'<li class="ps__v ps__v--{kind}" id="pv{i}"><button class="pd__zoom" type="button" data-i="{i}" data-full="{full}" '
         f'aria-label="Enlarge image {i + 1} of {n}"><img src="{src}" alt="{e(alt)}"{" loading=\"lazy\"" if i else " fetchpriority=\"high\""}></button></li>'
         for i, (src, alt, kind, full) in enumerate(vs))
-    count = f'<p class="pd__count" aria-hidden="true"><span data-cur>1</span><span class="pd__sep"></span>{n}</p>' if n > 1 else ''
+    thumbs = ''
+    count = ''
+    if n > 1:
+        thumbs = '<ol class="ps__th" aria-label="Choose an image">' + ''.join(
+            f'<li><button class="ps__tb ps__tb--{kind}" type="button" data-go="{i}" aria-label="Show image {i + 1} of {n}"'
+            f'{" aria-current=\"true\"" if i == 0 else ""}><img src="{src}" alt="" loading="lazy"></button></li>'
+            for i, (src, _, kind, _) in enumerate(vs)) + '</ol>'
+        count = f'<p class="ps__count" aria-hidden="true"><span data-cur>1</span><span class="ps__sep"></span>{n}</p>'
     rows = [('Reference', 'To be supplied')] + specs(p) + [('Collection', col['name']), ('Category', cat)]
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in rows)
+    st_t, st_p = stone_of(mat)
     same = [x for x in CREATIONS if x[5] == slug]
     i = same.index(p)
-    related = [same[(i + k) % len(same)] for k in range(1, 5)]
+    related = [same[(i + k) % len(same)] for k in range(1, 4)]
+    worn = (ROOT / f'images/worn/{key}.webp').exists()
+    if worn:
+        ed_img, ed_alt, ed_pos, ed_k = f'images/worn/{key}.webp', f'{name}, worn', '50% 40%', f'{name}, worn'
+    else:
+        ed_img, ed_alt, ed_pos, ed_k = col['hero'], f'The {col["name"]} collection', col['pos'], col['name']
+    making = ''.join(
+        f'<li class="pm__i"><figure class="pm__f"><img src="{src}" alt="{e(alt)}" loading="lazy"></figure>'
+        f'<h3 class="pm__h">{e(h)}</h3><p class="pm__p">{e(t)}</p></li>' for src, alt, h, t in MAKING)
     plus = '<span class="pd__pm" aria-hidden="true"></span>'
+    appt = f'index.html#services'
 
     main = f'''<main id="main" class="pp">
 
-<section class="pd" aria-labelledby="pdT">
-  <div class="pd__gal{' pd__gal--one' if n == 1 else ''}">
-    <ul class="pd__views" id="pdViews" aria-label="Images of {e(name)}">{lis}</ul>
-    {count}
-  </div>
-  <div class="pd__info">
-    <div class="pd__in">
-      <nav class="pd__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="{page_of(slug)}">{e(col['name'])}</a></nav>
-      <h1 class="pd__t" id="pdT">{e(name)}</h1>
-      <p class="pd__m">{e(typ)}<span aria-hidden="true"></span>{e(mat[0].upper() + mat[1:])}</p>
-      <p class="pd__d">{e(DESC[key])}</p>
-      <div class="pd__acts">
-        <a class="btn btn--wine pd__cta" href="index.html#services">Request a private viewing</a>
-        <a class="link link--quiet" href="index.html#ft">Write to an ambassador</a>
+<section class="ps" aria-labelledby="pdT">
+  <div class="ps__in">
+    <div class="ps__gal{' ps__gal--one' if n == 1 else ''}">
+      {thumbs}
+      <div class="ps__stage">
+        <ul class="ps__views" id="pdViews" aria-label="Images of {e(name)}">{slides}</ul>
+        {count}
       </div>
-      <p class="pd__note">Every piece is best met in person, by appointment.</p>
-      <div class="pd__acc">
-        <details><summary>Details{plus}</summary><dl class="pd__dl">{dl}</dl></details>
-        <details><summary>The private viewing{plus}</summary><p>See this creation in the salon, with an ambassador beside you. Ask about a stone, a size or a piece made just for you.</p></details>
+    </div>
+    <div class="ps__info">
+      <a class="ps__col" href="{page_of(slug)}">{e(col['name'])}</a>
+      <h1 class="ps__t" id="pdT">{e(name)}</h1>
+      <span class="ps__rule" aria-hidden="true"></span>
+      <p class="ps__m">{e(typ)}<span aria-hidden="true"></span>{e(mat[0].upper() + mat[1:])}</p>
+      <p class="ps__d">{e(DESC[key])}</p>
+      <p class="ps__ref">Reference <span>To be supplied</span></p>
+      <div class="ps__acts" id="pdActs">
+        <a class="btn btn--wine ps__cta" href="{appt}">Request a private viewing</a>
+        <a class="btn btn--outline ps__cta" href="index.html#ft">Ask an ambassador</a>
       </div>
+      <details class="ps__note"><summary>Price and availability{plus}</summary><p>Prices are shared in person, at your private viewing or by an ambassador. As every stone is unique, weights and shades may vary slightly from one piece to another.</p></details>
     </div>
   </div>
 </section>
 
+<section class="pdx" aria-labelledby="pdxH">
+  <div class="pdx__a">
+    <p class="eyebrow">The details</p>
+    <h2 class="pdx__t" id="pdxH">{e(name)}</h2>
+    <dl class="pdx__dl">{dl}</dl>
+  </div>
+  <div class="pdx__b">
+    <p class="eyebrow">{e(st_t)}</p>
+    <p class="pdx__s">{e(st_p)}</p>
+  </div>
+</section>
+
+<section class="ped" aria-label="{e(ed_k)}">
+  <figure class="ped__f"><img src="{ed_img}" alt="{e(ed_alt)}" loading="lazy" style="object-position:{ed_pos}"></figure>
+  <div class="ped__c">
+    <p class="eyebrow">{e(col['name'])}</p>
+    <p class="ped__q">{e(col['story_t'])}</p>
+    <p class="ped__p">{e(col['story'])}</p>
+    <a class="link" href="{page_of(slug)}">Discover the collection</a>
+  </div>
+</section>
+
+<section class="pm" aria-labelledby="pmH">
+  <div class="pm__hd"><p class="eyebrow">Made by hand</p><h2 class="pm__t" id="pmH">From the stone to the salon</h2></div>
+  <ol class="pm__g">{making}</ol>
+</section>
+
 <section class="pr" aria-labelledby="prH">
   <div class="pr__hd"><p class="eyebrow">{e(col['name'])}</p><h2 class="pr__t" id="prH">From the same collection</h2></div>
-  <ul class="cg">{"".join(card(x) for x in related)}</ul>
+  <ul class="pr__g">{"".join(card(x) for x in related)}</ul>
+</section>
+
+<section class="pv" aria-labelledby="pvH">
+  <figure class="pv__f"><img src="images/service-viewing.webp" alt="A necklace presented on a tray in the salon" loading="lazy"></figure>
+  <div class="pv__c">
+    <p class="eyebrow">By appointment</p>
+    <h2 class="pv__t" id="pvH">See {e(name)} in person</h2>
+    <p class="pv__p">An ambassador will welcome you in the salon, present the creation in your hands and answer every question, about a stone, a size or a piece made just for you.</p>
+    <div class="pv__acts"><a class="btn btn--wine" href="{appt}">Request a private viewing</a><a class="link link--quiet" href="index.html#ft">Ask an ambassador</a></div>
+  </div>
 </section>
 
 <a class="cn" href="{page_of(slug)}" aria-label="The collection, {e(col['name'])}">
@@ -327,6 +418,11 @@ def product_page(p, head, foot):
 </a>
 
 </main>
+
+<div class="psb" id="psb" aria-hidden="true">
+  <p class="psb__n">{e(name)}</p>
+  <a class="btn btn--wine psb__b" href="{appt}" tabindex="-1">Request a private viewing</a>
+</div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{e(name)}, enlarged" hidden>
   <button class="lb__x" type="button" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#l-x"/></svg></button>
