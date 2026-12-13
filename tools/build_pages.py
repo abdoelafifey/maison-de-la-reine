@@ -332,11 +332,14 @@ def product_page(p, head, foot):
     same = [x for x in CREATIONS if x[5] == slug]
     i = same.index(p)
     related = [same[(i + k) % len(same)] for k in range(1, 5)]
-    worn = (ROOT / f'images/worn/{key}.webp').exists()
-    if worn:
-        ed_img, ed_alt, ed_pos = f'images/worn/{key}.webp', f'{name}, worn', '50% 40%'
+    # the story's photograph: never one already shown in the pictures above
+    shown = {v[0] for v in vs} | {m for x in related for m in re.findall(r'src="([^"]+)"', card(x))}
+    if col['story_img'] not in shown:
+        ed_img, ed_alt, ed_pos = col['story_img'], col['story_alt'], col['story_pos']
     else:
         ed_img, ed_alt, ed_pos = col['hero'], f'The {col["name"]} collection', col['pos']
+    k = [x['slug'] for x in COLLECTIONS].index(slug)
+    nxt = COLLECTIONS[(k + 1) % len(COLLECTIONS)]
     plus = '<span class="pd__pm" aria-hidden="true"></span>'
     appt = 'index.html#services'
 
@@ -375,10 +378,10 @@ def product_page(p, head, foot):
   </div>
 </section>
 
-<section class="ped" aria-label="{e(col['name'])}">
+<section class="ped" aria-label="The story">
   <figure class="ped__f" data-rv><img src="{ed_img}" alt="{e(ed_alt)}" loading="lazy" style="object-position:{ed_pos}"></figure>
   <div class="ped__c">
-    <p class="eyebrow" data-rv>{e(col['name'])}</p>
+    <p class="eyebrow" data-rv>The story</p>
     <p class="ped__q" data-rv>{e(col['story_t'])}</p>
     <p class="ped__p" data-rv>{e(col['story'])}</p>
     <a class="link" href="{page_of(slug)}" data-rv>Discover the collection</a>
@@ -386,14 +389,14 @@ def product_page(p, head, foot):
 </section>
 
 <section class="pr" aria-labelledby="prH">
-  <div class="pr__hd"><p class="eyebrow" data-rv>{e(col['name'])}</p><h2 class="pr__t" id="prH" data-rv>From the same collection</h2></div>
+  <div class="pr__hd"><h2 class="pr__t" id="prH" data-rv>From the same collection</h2></div>
   <ul class="cg">{"".join(card(x) for x in related)}</ul>
 </section>
 
-<a class="cn" href="{page_of(slug)}" aria-label="The collection, {e(col['name'])}">
-  <img class="cn__img" src="{col['hero']}" alt="" loading="lazy" style="object-position:{col['pos']}">
+<a class="cn" href="{page_of(nxt['slug'])}" aria-label="Next collection, {e(nxt['name'])}">
+  <img class="cn__img" src="{nxt['hero']}" alt="" loading="lazy" style="object-position:{nxt['pos']}">
   <span class="cn__shade" aria-hidden="true"></span>
-  <span class="cn__copy"><span class="cn__k">The collection</span><span class="cn__t">{e(col['name'])}</span><span class="cn__l">Discover</span></span>
+  <span class="cn__copy"><span class="cn__k">Next collection</span><span class="cn__t">{e(nxt['name'])}</span><span class="cn__l">Discover</span></span>
 </a>
 
 </main>
