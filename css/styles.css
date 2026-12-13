@@ -463,3 +463,6 @@ body.menu-open .hd--b{background:var(--white);color:var(--ink);box-shadow:0 1px 
 @media (max-width:720px){
   .cats__grid--row .tile__label{margin-top:12px;padding:0;font-size:18px;line-height:22px}
 }
+
+/* Version B: no "Drag" cursor chip, carousels use the normal cursor */
+@media (hover:hover) and (pointer:fine){.js .rail,.js .rail.is-drag{cursor:auto}.js .rail a,.js .rail .link,.js .rail button{cursor:pointer}}
