@@ -498,23 +498,35 @@ body.menu-open .hd--b{background:var(--white);color:var(--ink);box-shadow:0 1px 
 }
 
 /* ---------- Version C: the Maison as one quiet statement on dark wine ---------- */
-.maison--quote{background:#160204;color:var(--ivory)}
-.maison--quote .maison__row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto;align-items:center;column-gap:clamp(48px,6vw,120px);min-height:0;padding:152px var(--gut)}
-.maison--quote .maison__copy{grid-column:1;grid-row:1;margin:0;max-width:640px;gap:28px}
-.maison--quote .eyebrow{color:rgba(246,242,239,.6)}
-.maison--quote .maison__copy h2{font:400 clamp(44px,4.6vw,72px)/1.06 var(--title);letter-spacing:-.01em;color:var(--ivory)}
-.maison--quote .maison__copy p{font-size:15px;line-height:26px;color:rgba(246,242,239,.66);max-width:420px}
-.maison--quote .link{color:var(--ivory);border-color:rgba(246,242,239,.7)}
-.maison--quote .maison__img--a{grid-column:2;grid-row:1;margin:0}
-.maison--quote .maison__img--a div{position:relative;height:auto;aspect-ratio:4/5;background:#160204;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 58%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 58%,#000 52%,transparent 100%)}
+.maison--quote{background:#140203 radial-gradient(ellipse 42% 70% at 76% 56%,#2A0508 0%,rgba(42,5,8,0) 100%);color:var(--ivory)}
+.maison--quote .maison__row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;column-gap:24px;align-items:center;min-height:0;padding:var(--sec-y) var(--gut)}
+.maison--quote .maison__copy{grid-column:1/7;grid-row:1;align-self:center;margin:0;max-width:540px;gap:24px}
+.maison--quote .eyebrow{display:flex;align-items:center;gap:16px;color:rgba(246,242,239,.62)}
+.maison--quote .eyebrow::before{content:"";width:40px;height:1px;background:rgba(246,242,239,.4)}
+.maison--quote .maison__copy h2{font:400 clamp(36px,3.5vw,52px)/1.12 var(--title);letter-spacing:-.005em;color:var(--ivory)}
+.maison--quote .maison__copy p{font-size:15px;line-height:26px;color:rgba(246,242,239,.66);max-width:400px}
+.maison--quote .link{color:var(--ivory);border-color:rgba(246,242,239,.6)}
+.maison--quote .maison__img--a{grid-column:9/13;grid-row:1;margin:0;justify-self:end;width:100%;max-width:380px}
+.maison--quote .maison__img--a div{position:relative;height:auto;aspect-ratio:4/5;background:transparent;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 56%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 56%,#000 55%,transparent 100%)}
 .maison--quote .maison__img--a img{object-position:50% 60%}
 @media (hover:hover) and (pointer:fine){.maison--quote .maison__img:hover img{scale:1}}
 @media (max-width:1100px){
-  .maison--quote .maison__row{grid-template-columns:1fr;padding:96px var(--gut);row-gap:24px}
-  .maison--quote .maison__img--a{grid-row:1;margin:0;max-width:420px;width:100%;justify-self:center}
-  .maison--quote .maison__img--a div{aspect-ratio:4/5}
-  .maison--quote .maison__copy{grid-row:2;max-width:620px}
+  .maison--quote .maison__copy{grid-column:1/8}
+  .maison--quote .maison__img--a{grid-column:8/13;max-width:320px}
 }
 @media (max-width:720px){
-  .maison--quote .maison__copy h2{font-size:38px;line-height:1.1}
+  .maison--quote{background:#140203 radial-gradient(ellipse 80% 40% at 50% 26%,#2A0508 0%,rgba(42,5,8,0) 100%)}
+  .maison--quote .maison__row{grid-template-columns:1fr;row-gap:8px}
+  .maison--quote .maison__img--a{grid-column:1;grid-row:1;justify-self:center;max-width:280px}
+  .maison--quote .maison__copy{grid-column:1;grid-row:2;max-width:none}
+  .maison--quote .maison__copy h2{font-size:34px;line-height:1.14}
 }
+
+/* ---------- section rhythm: one spacing scale for every section ---------- */
+:root{--sec-y:112px;--head-gap:56px}
+@media (max-width:1100px){:root{--sec-y:88px;--head-gap:44px}}
+@media (max-width:720px){:root{--sec-y:64px;--head-gap:32px}}
+.sec,.serv,.craft,.trust{padding-block:var(--sec-y)}
+.serv{min-height:0;gap:var(--head-gap)}
+.sig,.cols,.trust{gap:var(--head-gap)}
+.cats__grid,.craft__grid{margin-top:var(--head-gap)}
