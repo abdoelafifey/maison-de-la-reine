@@ -129,3 +129,6 @@
   .trust__list{grid-template-columns:1fr}
   .trust__item{padding-top:32px}
 }
+
+/* balanced headings, no single-word last lines */
+.title, .title *, .maison__copy h2, .maison__copy h2 *, .camp h2 *, .sec__head p, .serv p { text-wrap: balance; }
