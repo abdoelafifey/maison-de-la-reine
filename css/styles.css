@@ -466,3 +466,33 @@ body.menu-open .hd--b{background:var(--white);color:var(--ink);box-shadow:0 1px 
 
 /* Version B: no "Drag" cursor chip, carousels use the normal cursor */
 @media (hover:hover) and (pointer:fine){.js .rail,.js .rail.is-drag{cursor:auto}.js .rail a,.js .rail .link,.js .rail button{cursor:pointer}}
+
+/* ---------- Version C: luxury pass (more air, quiet cards, calmer motion) ---------- */
+:root,:root.annc-off{--annc-h:0px}
+@media (max-width:1023px){:root{--annc-h:0px}}
+.hero{background:#0d0506}
+.sec{padding-block:152px}
+.serv{padding-block:152px}
+.rail{gap:28px}
+.eyebrow,.camp__eyebrow,.camp__mats dt,.ft__col h2{font-weight:400;letter-spacing:.2em}
+/* product cards in Version A's quiet style: one cut-out, serif name, no button */
+.card{height:540px;background:#F5F2EF}
+.card:hover{background:#F0EBE7}
+.card__img{top:28px;height:352px;padding:8px 24px;object-fit:contain;mix-blend-mode:normal;filter:none}
+.card:hover .card__img{transform:none}
+.card__text{top:404px;gap:8px}
+.card__name{font:400 21px/26px var(--title);letter-spacing:0;text-transform:none;color:var(--ink)}
+.card__meta{font:400 13px/18px var(--text);letter-spacing:.02em;text-transform:none;color:var(--mute)}
+.card__col{order:-1;font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.js .sec__head .eyebrow,.js .card{transform:translateY(14px)}
+@media (hover:hover) and (pointer:fine){
+  .tile:hover img,.ctile:hover .ctile__img img,.scard:hover .scard__img img,.craft__item:hover .craft__img img,.maison__img:hover img{scale:1.03}
+}
+@media (max-width:720px){
+  .sec,.serv{padding-block:96px}
+  .rail{gap:16px}
+  .card{height:476px}
+  .card__img{top:20px;height:300px}
+  .card__text{top:352px}
+  .card__name{font-size:19px;line-height:24px}
+}
