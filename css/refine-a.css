@@ -191,3 +191,19 @@
   .hd__search{width:44px;height:44px;justify-content:center;padding:0}
   .hd__search .ico{width:19px;height:19px}
 }
+
+/* ---------- luxury pass: more air, calmer motion, quieter cards ---------- */
+.hero{background:#0d0506}
+.sec{padding-block:152px}
+.serv{padding-block:152px}
+.rail{gap:28px}
+.card{height:540px}
+.js .sec__head .eyebrow,.js .maison__copy .eyebrow,.js .trust__head .eyebrow,.js .sec__head>.btn,.js .sec__head>.intro,.js .arrows,.js .maison__copy p,.js .maison__vals div,.js .maison__copy .link,.js .camp__eyebrow,.js .camp__text,.js .camp__cta .btn,.js .camp__mats div,.js .trust__item,.js .craft__item h3,.js .craft__item p,.js .scard__text,.js .ft__col,.js .ctile__cap,.js .card{transform:translateY(14px)}
+@media (hover:hover) and (pointer:fine){
+  .tile:hover img,.ctile:hover .ctile__img img,.scard:hover .scard__img img,.craft__item:hover .craft__img img,.maison__img:hover img{scale:1.03}
+}
+@media (max-width:720px){
+  .sec,.serv{padding-block:96px}
+  .rail{gap:16px}
+  .card{height:476px}
+}

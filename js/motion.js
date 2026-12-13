@@ -56,7 +56,7 @@
 
   gsap.to('.hero__img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero__copy', { yPercent: -10, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__cue svg, .hero__cue', { y: 8, repeat: -1, yoyo: true, duration: 1.1, ease: 'sine.inOut' });
+  // the scroll cue stays still: no bouncing
 
   /* ---------- header: hides on the way down, returns on the way up; progress line ---------- */
   const hd = $('#hd');
@@ -77,7 +77,7 @@
     gsap.to(lines, { yPercent: 0, duration: 1.2, stagger: 0.1, ease: 'power4.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
   });
   const reveal = (sel, opts = {}) => $$(sel).forEach((el) => {
-    gsap.to(el, { opacity: 1, y: 0, duration: 1, delay: opts.delay || 0, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    gsap.to(el, { opacity: 1, y: 0, duration: 1.5, ease: 'power2.out', delay: opts.delay || 0, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
   reveal('.sec__head .eyebrow, .maison__copy .eyebrow, .trust__head .eyebrow');
   reveal('.sec__head > .btn, .sec__head > .intro, .arrows', { delay: 0.2 });
@@ -90,7 +90,7 @@
   const stagger = (sel, trigger, opts = {}) => {
     const items = $$(sel);
     if (!items.length) return;
-    gsap.to(items, { opacity: 1, y: 0, duration: 1, stagger: opts.stagger ?? 0.1, scrollTrigger: { trigger: trigger || items[0], start: opts.start || 'top 88%', once: true } });
+    gsap.to(items, { opacity: 1, y: 0, duration: 1.5, ease: 'power2.out', stagger: opts.stagger ?? 0.06, scrollTrigger: { trigger: trigger || items[0], start: opts.start || 'top 88%', once: true } });
   };
   stagger('.camp__cta .btn', '.camp__cta');
   stagger('.camp__mats div', '.camp__mats', { stagger: 0.12 });
@@ -110,8 +110,8 @@
     groups.forEach((items, key) => {
       const imgs = items.map((w) => $('img', w));
       const tl = gsap.timeline({ scrollTrigger: { trigger: key, start: opts.start || 'top 85%', once: true } });
-      tl.to(items, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power4.inOut', stagger: opts.stagger ?? 0.12 }, 0)
-        .fromTo(imgs, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'power3.out', stagger: opts.stagger ?? 0.12, clearProps: 'transform,scale,translate,rotate' }, 0);
+      tl.to(items, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'power3.inOut', stagger: opts.stagger ?? 0.12 }, 0)
+        .fromTo(imgs, { scale: 1.08 }, { scale: 1, duration: 2.2, ease: 'power2.out', stagger: opts.stagger ?? 0.12, clearProps: 'transform,scale,translate,rotate' }, 0);
     });
   };
   imgReveal('.tile', { group: '.cats__grid', stagger: 0.14, start: 'top 80%' });
