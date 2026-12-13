@@ -466,3 +466,12 @@ body.menu-open .hd--b{background:var(--white);color:var(--ink);box-shadow:0 1px 
 
 /* Version B: no "Drag" cursor chip, carousels use the normal cursor */
 @media (hover:hover) and (pointer:fine){.js .rail,.js .rail.is-drag{cursor:auto}.js .rail a,.js .rail .link,.js .rail button{cursor:pointer}}
+
+/* ---------- section rhythm: one spacing scale for every section ---------- */
+:root{--sec-y:112px;--head-gap:56px}
+@media (max-width:1100px){:root{--sec-y:88px;--head-gap:44px}}
+@media (max-width:720px){:root{--sec-y:64px;--head-gap:32px}}
+.sec,.serv,.craft,.trust{padding-block:var(--sec-y)}
+.serv{min-height:0;gap:var(--head-gap)}
+.sig,.cols,.trust{gap:var(--head-gap)}
+.cats__grid,.craft__grid{margin-top:var(--head-gap)}
