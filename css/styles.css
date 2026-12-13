@@ -420,3 +420,12 @@ body.menu-open .hd--b{background:var(--white);color:var(--ink);box-shadow:0 1px 
   .cats__grid--row .tile,.cats__grid--row .tile:last-child{width:62vw}
   .cats__grid--row .tile__label{left:10px;bottom:10px;gap:10px;padding:9px 10px 9px 12px;font-size:18px;line-height:22px}
 }
+
+/* Version B: search sits with Contact on desktop, beside the menu on small screens */
+.hd--b .hd__search--m{display:none}
+.hd--b .hd__search--d .ico{margin-top:-2px}
+@media (max-width:1100px){
+  .hd--b .hd__search--d{display:none}
+  .hd--b .hd__search--m{display:inline-flex;width:44px;height:44px;justify-content:center;padding:0}
+  .hd--b .hd__search--m .ico{width:19px;height:19px}
+}
