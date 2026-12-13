@@ -51,7 +51,7 @@
     .to('.hero .eyebrow', { opacity: 1, y: 0, duration: 1 }, 0.25)
     .to(heroLines, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.35)
     .to('.hero__sub', { opacity: 1, y: 0, duration: 1 }, 0.9)
-    .to('.hero__cta .btn', { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 1.0)
+    .to('.hero__link', { opacity: 1, y: 0, duration: 1 }, 1.0)
     .to('.hero__cue', { opacity: 1, duration: 1 }, 1.5);
 
   gsap.to('.hero__img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
