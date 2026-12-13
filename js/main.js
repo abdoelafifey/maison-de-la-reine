@@ -137,6 +137,9 @@
     links.forEach((a) => { a.addEventListener('mouseenter', () => show(a)); a.addEventListener('focus', () => show(a)); });
   });
 
+  // everything below belongs to the home page only
+  if (!document.getElementById('sigRail')) return;
+
   // slider helpers: native scroll-snap rail, step = one card
   const step = (rail) => {
     const first = rail.firstElementChild, gap = parseFloat(getComputedStyle(rail).columnGap) || 0;

@@ -22,12 +22,15 @@
   ].map(([name, cat, words, col, img]) => ({ name, cat, words, col, img }));
   const CATS = ['Necklaces', 'Earrings', 'Rings', 'Bracelets', 'Tiaras'];
   const COLS = ['Her Jewellery', 'Her Symbols', 'Her Power Stones', 'Her Legacy', 'Her Crown'];
+  // on the home page links stay in the page; elsewhere they lead back to it, and collections to their own pages
+  const H = document.getElementById('creations') && document.getElementById('sigRail') ? '' : 'index.html';
+  const colPage = (c) => `collection-${c.toLowerCase().replace(/ /g, '-')}.html`;
   const STONE = { rubies: 'Rubies', ruby: 'Ruby', emerald: 'Emerald', emeralds: 'Emeralds', sapphire: 'Sapphire', sapphires: 'Sapphires', 'pink': 'Pink sapphires', pearls: 'Pearls', diamonds: 'Diamonds' };
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const single = (c) => c.replace(/s$/, '');
   const stoneOf = (p) => { const w = p.words.split(' ')[0]; return STONE[w] || ''; };
-  const tile = (p) => `<li><a class="srp" href="#creations" data-sr-go><span class="srp__img"><img src="images/png/${p.img}.png" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
+  const tile = (p) => `<li><a class="srp" href="${H}#creations" data-sr-go><span class="srp__img"><img src="images/png/${p.img}.png" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
   const pick = ['ruby-drop', 'sovereign-ring', 'regent-tiara', 'necklace-ruby-riviere'].map((k) => P.find((p) => p.img === k));
 
@@ -41,8 +44,8 @@
     </div>
     <div class="sr__body">
       <div class="sr__sug">
-        <div class="sr__col"><p class="sr__h">Categories</p><div class="sr__links">${CATS.map((c) => `<a href="#creations" data-sr-q="${c}">${c}</a>`).join('')}</div></div>
-        <div class="sr__col"><p class="sr__h">Collections</p><div class="sr__links">${COLS.map((c) => `<a href="#collections" data-sr-q="${c}">${c}</a>`).join('')}</div></div>
+        <div class="sr__col"><p class="sr__h">Categories</p><div class="sr__links">${CATS.map((c) => `<a href="${H}#creations" data-sr-q="${c}">${c}</a>`).join('')}</div></div>
+        <div class="sr__col"><p class="sr__h">Collections</p><div class="sr__links">${COLS.map((c) => `<a href="${colPage(c)}" data-sr-q="${c}">${c}</a>`).join('')}</div></div>
         <div class="sr__col sr__col--pcs"><p class="sr__h">Signature creations</p><ul class="sr__pcs">${pick.map(tile).join('')}</ul></div>
       </div>
       <div class="sr__res" hidden>
@@ -68,7 +71,7 @@
     const terms = norm(raw).split(/\s+/).filter(Boolean);
     const hay = (p) => norm(`${p.name} ${p.cat} ${single(p.cat)} ${p.words} ${p.col} gold yellow gold`);
     const hits = P.filter((p) => terms.every((t) => hay(p).includes(t)));
-    const links = [...CATS.map((c) => [c, '#creations']), ...COLS.map((c) => [c, '#collections'])]
+    const links = [...CATS.map((c) => [c, `${H}#creations`]), ...COLS.map((c) => [c, colPage(c)])]
       .filter(([c]) => terms.every((t) => norm(c).includes(t)));
     sug.hidden = true; res.hidden = false;
     const shown = hits.slice(0, 6);
@@ -76,7 +79,7 @@
     count.textContent = hits.length ? (hits.length > shown.length ? `${shown.length} of ${hits.length} pieces` : `${hits.length} ${hits.length === 1 ? 'piece' : 'pieces'}`) : '';
     also.innerHTML = links.map(([c, h]) => `<a href="${h}" data-sr-go>${c}</a>`).join('');
     none.hidden = !!hits.length || !!links.length;
-    none.innerHTML = `Nothing in the Maison’s pieces matches “${esc(raw)}”. Our advisors can find it for you, <a href="#services" data-sr-go>request an appointment</a>.`;
+    none.innerHTML = `Nothing in the Maison’s pieces matches “${esc(raw)}”. Our advisors can find it for you, <a href="${H}#services" data-sr-go>request an appointment</a>.`;
   };
   q.addEventListener('input', run);
   sr.querySelector('.sr__form').addEventListener('submit', (e) => { e.preventDefault(); const a = grid.querySelector('a') || also.querySelector('a'); if (a) a.click(); });

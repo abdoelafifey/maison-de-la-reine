@@ -211,18 +211,19 @@
 /* ---------- the Maison: one photograph, a short text, one link ---------- */
 .maison--ed{background:var(--white)}
 .maison--ed .maison__row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;column-gap:24px;align-items:center;min-height:0;padding:var(--sec-y) var(--gut)}
-.maison--ed .maison__img--a{grid-column:1/5;grid-row:1;margin:0}
-.maison--ed .maison__img--a div{position:relative;height:auto;aspect-ratio:4/5;background:#EFE9E4;overflow:hidden}
-.maison--ed .maison__img--a img{object-position:50% 45%}
-.maison--ed .maison__copy{grid-column:6/12;grid-row:1;align-self:center;margin:0;max-width:440px;gap:24px}
+.maison--ed .maison__img--a{grid-column:1/7;grid-row:1;margin:0}
+.maison--ed .maison__img--a div{position:relative;height:auto;aspect-ratio:1/1;background:#EFE9E4;overflow:hidden}
+.maison--ed .maison__img--a img{object-position:50% 28%}
+.maison--ed .maison__copy{grid-column:8/13;grid-row:1;align-self:center;margin:0;max-width:440px;gap:24px}
 @media (hover:hover) and (pointer:fine){.maison--ed .maison__img:hover img{scale:1}}
 @media (max-width:1100px){
-  .maison--ed .maison__img--a{grid-column:1/6}
-  .maison--ed .maison__copy{grid-column:7/13}
+  .maison--ed .maison__img--a{grid-column:1/7}
+  .maison--ed .maison__copy{grid-column:8/13}
 }
 @media (max-width:720px){
   .maison--ed .maison__row{grid-template-columns:1fr;row-gap:32px}
-  .maison--ed .maison__img--a{grid-column:1;grid-row:1;width:100%;max-width:400px}
+  .maison--ed .maison__img--a{grid-column:1;grid-row:1;width:100%;max-width:none}
+  .maison--ed .maison__img--a div{aspect-ratio:4/5}
   .maison--ed .maison__copy{grid-column:1;grid-row:2;max-width:none}
 }
 
