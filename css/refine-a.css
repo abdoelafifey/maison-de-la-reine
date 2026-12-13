@@ -235,3 +235,11 @@
 .serv{min-height:0;gap:var(--head-gap)}
 .sig,.cols,.trust{gap:var(--head-gap)}
 .cats__grid,.craft__grid{margin-top:var(--head-gap)}
+
+/* one view only: no dots, no arrows (the hidden attribute must win over display) */
+.card__dots[hidden],.card__nav[hidden]{display:none!important}
+
+/* a product card opens its piece's page */
+.card[data-href]{cursor:pointer}
+.card__name a{color:inherit}
+.card__name a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}

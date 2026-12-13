@@ -30,7 +30,7 @@
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const single = (c) => c.replace(/s$/, '');
   const stoneOf = (p) => { const w = p.words.split(' ')[0]; return STONE[w] || ''; };
-  const tile = (p) => `<li><a class="srp" href="${H}#creations" data-sr-go><span class="srp__img"><img src="images/png/${p.img}.png" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
+  const tile = (p) => `<li><a class="srp" href="product-${p.img}.html" data-sr-go><span class="srp__img"><img src="images/png/${p.img}.png" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
   const pick = ['ruby-drop', 'sovereign-ring', 'regent-tiara', 'necklace-ruby-riviere'].map((k) => P.find((p) => p.img === k));
 

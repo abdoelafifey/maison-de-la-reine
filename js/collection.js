@@ -5,11 +5,22 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- the whole card opens its piece's page (its dots and arrows keep their own job) ---------- */
+  document.querySelectorAll('.card[data-href]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button, a')) return;
+      if (Date.now() - (+card.dataset.sw || 0) < 500) return; // a swipe between views is not a tap
+      window.location.href = card.dataset.href;
+    });
+  });
+
   /* ---------- each card holds a few views of its piece ---------- */
   $$('[data-gal]').forEach((gal) => {
     const card = gal.closest('.card'), track = $('.card__track', gal);
     const n = track.children.length, dots = $$('.card__dots button', card);
     const prevB = $('.card__nav--prev', gal), nextB = $('.card__nav--next', gal);
+    // one view only: no dots, no arrows
+    if (n < 2) { const d = $('.card__dots', card); if (d) d.hidden = true; if (prevB) prevB.hidden = true; if (nextB) nextB.hidden = true; return; }
     let i = 0;
     const go = (to) => {
       i = Math.max(0, Math.min(n - 1, to));
@@ -17,7 +28,6 @@
       dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
       prevB.disabled = i === 0; nextB.disabled = i === n - 1;
     };
-    if (n < 2) { $('.card__dots', card).hidden = true; prevB.hidden = nextB.hidden = true; return; }
     prevB.addEventListener('click', () => go(i - 1));
     nextB.addEventListener('click', () => go(i + 1));
     dots.forEach((d, k) => {
@@ -49,6 +59,7 @@
     const end = () => {
       if (!on) return; on = false;
       track.classList.remove('is-drag');
+      if (axis === 'x') card.dataset.sw = Date.now();
       if (axis === 'x' && Math.abs(dx) > 40) return go(i + (dx < 0 ? 1 : -1));
       go(i);
     };
@@ -71,7 +82,7 @@
   const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
   const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
-  new MutationObserver(() => (document.body.classList.contains('menu-open') ? lenis.stop() : lenis.start()))
+  new MutationObserver(() => ((document.body.classList.contains('menu-open') || document.body.classList.contains('lb-open')) ? lenis.stop() : lenis.start()))
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
   window.__lenis = lenis;
 })();

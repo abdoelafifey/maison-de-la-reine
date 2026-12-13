@@ -185,11 +185,22 @@
   });
   markArrows();
 
+  /* ---------- the whole card opens its piece's page (its dots and arrows keep their own job) ---------- */
+  document.querySelectorAll('.card[data-href]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button, a')) return;
+      if (Date.now() - (+card.dataset.sw || 0) < 500) return; // a swipe between views is not a tap
+      window.location.href = card.dataset.href;
+    });
+  });
+
   // signature creations: each card holds a few views of its piece (dots, arrows, swipe)
   document.querySelectorAll('[data-gal]').forEach((gal) => {
     const card = gal.closest('.card'), track = gal.querySelector('.card__track');
     const n = track.children.length, dots = [...card.querySelectorAll('.card__dots button')];
     const prevB = gal.querySelector('.card__nav--prev'), nextB = gal.querySelector('.card__nav--next');
+    // one view only: no dots, no arrows
+    if (n < 2) { const d = card.querySelector('.card__dots'); if (d) d.hidden = true; if (prevB) prevB.hidden = true; if (nextB) nextB.hidden = true; return; }
     let i = 0;
     const go = (to) => {
       i = Math.max(0, Math.min(n - 1, to));
@@ -209,7 +220,6 @@
         go(i + (e.key === 'ArrowRight' ? 1 : -1)); dots[i].focus();
       });
     });
-    if (n < 2) { card.querySelector('.card__dots').hidden = true; prevB.hidden = nextB.hidden = true; }
     // touch: follow the finger; past the first or last view, move the rail instead
     let x0 = 0, y0 = 0, dx = 0, on = false, axis = null;
     gal.addEventListener('pointerdown', (e) => {
@@ -228,6 +238,7 @@
     const end = () => {
       if (!on) return; on = false;
       track.classList.remove('is-drag');
+      if (axis === 'x') card.dataset.sw = Date.now();
       if (axis === 'x' && Math.abs(dx) > 40) {
         const dir = dx < 0 ? 1 : -1;
         if ((dir > 0 && i < n - 1) || (dir < 0 && i > 0)) return go(i + dir);

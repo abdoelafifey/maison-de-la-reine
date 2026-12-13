@@ -5,7 +5,11 @@ It also points the home page's collection links at the collection pages.
 """
 import html
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pieces_text import DESC  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -68,7 +72,7 @@ CREATIONS = [
     ('The Ruby Halo Studs', 'earrings-ruby-halo', 'Earrings', 'Earrings', 'yellow gold, rubies and diamonds', 'her-jewellery', None),
     ('The Ruby Lariat', 'necklace-ruby-lariat', 'Necklaces', 'Necklace', 'yellow gold, rubies and diamonds', 'her-jewellery', None),
     ('The Ruby Signet', 'ring-ruby-signet', 'Rings', 'Ring', 'yellow gold and ruby', 'her-jewellery', None),
-    ('The Gold Link', 'bracelet-gold-link', 'Bracelets', 'Bracelet', 'yellow gold and diamonds', 'her-jewellery', None),
+    ('The Gold Link', 'bracelet-gold-link', 'Bracelets', 'Bracelet', 'yellow gold', 'her-jewellery', None),
     ('The Emerald Hoops', 'earrings-emerald-hoops', 'Earrings', 'Earrings', 'yellow gold and emeralds', 'her-jewellery', None),
     ('The Pearl Pendant', 'pendant-pearl-drop', 'Necklaces', 'Pendant', 'yellow gold, pearl and diamonds', 'her-jewellery', None),
     ('The Eternity Band', 'ring-diamond-eternity', 'Rings', 'Ring', 'yellow gold and diamonds', 'her-jewellery', None),
@@ -104,6 +108,8 @@ CAT_ORDER = ['Necklaces', 'Earrings', 'Rings', 'Bracelets', 'Tiaras', 'Brooches'
 
 e = html.escape
 page_of = lambda slug: f'collection-{slug}.html'
+prod_of = lambda key: f'product-{key}.html'
+by_key = {p[1]: p for p in CREATIONS}
 by_name = {c['name']: c for c in COLLECTIONS}
 
 
@@ -146,20 +152,23 @@ def shell(src):
 
 
 def card(p):
-    """The home page's product card: the piece on ivory, its other views behind dots and arrows."""
+    """The home page's product card: the piece on ivory, its other views behind dots and arrows.
+    The whole card opens the piece's page; a card with one view shows no dots and no arrows."""
     name, key, cat, typ, mat, _, alt = p
     views = [f'<div class="card__sl"><img class="card__img" src="images/png/{key}.png" alt="{e(name)}, {e(typ.lower())}" loading="lazy"></div>']
     if alt:
         views.append(f'<div class="card__sl"><img class="card__img card__img--2" src="images/{alt}" alt="{e(name)}, another view" loading="lazy"></div>')
         views.append(f'<div class="card__sl card__sl--ph"><img class="card__ph" src="images/worn/{key}.webp" alt="{e(name)}, worn" loading="lazy"></div>')
     n = len(views)
-    dots = ''.join(f'<button type="button" aria-label="Image {k + 1} of {n}"{" aria-current=\"true\"" if k == 0 else ""}></button>' for k in range(n))
-    return (f'<li class="cg__i"><article class="card">'
-            f'<div class="card__media" data-gal><div class="card__track">{"".join(views)}</div>'
-            f'<button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button>'
-            f'<button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button></div>'
-            f'<div class="card__dots" role="group" aria-label="Images of {e(name)}">{dots}</div>'
-            f'<div class="card__text"><h3 class="card__name">{e(name)}</h3><p class="card__meta">{e(typ)}, {e(mat)}</p></div>'
+    ctrl = ''
+    if n > 1:
+        dots = ''.join(f'<button type="button" aria-label="Image {k + 1} of {n}"{" aria-current=\"true\"" if k == 0 else ""}></button>' for k in range(n))
+        ctrl = (f'<button class="card__nav card__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button>'
+                f'<button class="card__nav card__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button>')
+    media = f'<div class="card__media" data-gal><div class="card__track">{"".join(views)}</div>{ctrl}</div>'
+    dots_html = f'<div class="card__dots" role="group" aria-label="Images of {e(name)}">{dots}</div>' if n > 1 else ''
+    return (f'<li class="cg__i"><article class="card" data-href="{prod_of(key)}">{media}{dots_html}'
+            f'<div class="card__text"><h3 class="card__name"><a href="{prod_of(key)}">{e(name)}</a></h3><p class="card__meta">{e(typ)}, {e(mat)}</p></div>'
             f'</article></li>')
 
 
@@ -212,14 +221,137 @@ def collection_page(c, head, foot):
     return out + main + foot
 
 
+def link_products(src):
+    """Point the home page's product cards, and the menu's product pictures, at the product pages."""
+    # menu pictures: <a class="dwc" href="#creations">...images/png/KEY.png
+    src = re.sub(r'<a class="dwc" href="[^"]*">((?:(?!</a>).)*?images/png/([a-z0-9-]+)\.png)',
+                 lambda m: f'<a class="dwc" href="{prod_of(m.group(2))}">{m.group(1)}' if m.group(2) in by_key else m.group(0), src)
+
+    def home_card(m):
+        art = m.group(0)
+        k = re.search(r'images/png/([a-z0-9-]+)\.png', art)
+        if not k or k.group(1) not in by_key:
+            return art
+        href = prod_of(k.group(1))
+        art = re.sub(r'^<article class="card"(?: data-href="[^"]*")?>', f'<article class="card" data-href="{href}">', art)
+        art = re.sub(r'<h3 class="card__name">(?:<a href="[^"]*">)?(.*?)(?:</a>)?</h3>',
+                     lambda h: f'<h3 class="card__name"><a href="{href}">{h.group(1)}</a></h3>', art)
+        return art
+    return re.sub(r'<article class="card"[^>]*>.*?</article>', home_card, src, flags=re.S)
+
+
+def specs(p):
+    """Metal and stones, from the card's materials line."""
+    mat = p[4]
+    if ', ' in mat:
+        metal, rest = mat.split(', ', 1)
+    elif ' and ' in mat:
+        metal, rest = mat.split(' and ', 1)
+    else:
+        metal, rest = mat, ''
+    rows = [('Metal', metal[0].upper() + metal[1:])]
+    finish = ''
+    if 'engraved' in rest:
+        rest, finish = [x.strip() for x in rest.split(',', 1)]
+    if rest:
+        rows.append(('Stones', rest[0].upper() + rest[1:]))
+    if finish:
+        rows.append(('Finish', finish[0].upper() + finish[1:]))
+    return rows
+
+
+def views_of(p):
+    """Every picture of a piece: (src, alt, kind, enlarged src)."""
+    name, key, _, typ, _, _, alt = p
+    big = f'images/product-{key}.webp'
+    out = [(f'images/png/{key}.png', f'{name}, {typ.lower()}', 'cut', big if (ROOT / big).exists() else f'images/png/{key}.png')]
+    if alt:
+        out.append((f'images/{alt}', f'{name}, another view', 'cut', f'images/{alt}'))
+    if (ROOT / f'images/worn/{key}.webp').exists():
+        out.append((f'images/worn/{key}.webp', f'{name}, worn', 'photo', f'images/worn/{key}.webp'))
+    return out
+
+
+def product_page(p, head, foot):
+    name, key, cat, typ, mat, slug, _ = p
+    col = next(c for c in COLLECTIONS if c['slug'] == slug)
+    vs = views_of(p)
+    n = len(vs)
+    lis = ''.join(
+        f'<li class="pd__v pd__v--{kind}"><button class="pd__zoom" type="button" data-i="{i}" data-full="{full}" '
+        f'aria-label="Enlarge image {i + 1} of {n}"><img src="{src}" alt="{e(alt)}"{" loading=\"lazy\"" if i else " fetchpriority=\"high\""}></button></li>'
+        for i, (src, alt, kind, full) in enumerate(vs))
+    count = f'<p class="pd__count" aria-hidden="true"><span data-cur>1</span><span class="pd__sep"></span>{n}</p>' if n > 1 else ''
+    rows = [('Reference', 'To be supplied')] + specs(p) + [('Collection', col['name']), ('Category', cat)]
+    dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in rows)
+    same = [x for x in CREATIONS if x[5] == slug]
+    i = same.index(p)
+    related = [same[(i + k) % len(same)] for k in range(1, 5)]
+    plus = '<span class="pd__pm" aria-hidden="true"></span>'
+
+    main = f'''<main id="main" class="pp">
+
+<section class="pd" aria-labelledby="pdT">
+  <div class="pd__gal{' pd__gal--one' if n == 1 else ''}">
+    <ul class="pd__views" id="pdViews" aria-label="Images of {e(name)}">{lis}</ul>
+    {count}
+  </div>
+  <div class="pd__info">
+    <div class="pd__in">
+      <nav class="pd__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="{page_of(slug)}">{e(col['name'])}</a></nav>
+      <h1 class="pd__t" id="pdT">{e(name)}</h1>
+      <p class="pd__m">{e(typ)}<span aria-hidden="true"></span>{e(mat[0].upper() + mat[1:])}</p>
+      <p class="pd__d">{e(DESC[key])}</p>
+      <div class="pd__acts">
+        <a class="btn btn--wine pd__cta" href="index.html#services">Request a private viewing</a>
+        <a class="link link--quiet" href="index.html#ft">Write to an ambassador</a>
+      </div>
+      <p class="pd__note">Every piece is best met in person, by appointment.</p>
+      <div class="pd__acc">
+        <details><summary>Details{plus}</summary><dl class="pd__dl">{dl}</dl></details>
+        <details><summary>The private viewing{plus}</summary><p>See this creation in the salon, with an ambassador beside you. Ask about a stone, a size or a piece made just for you.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pr" aria-labelledby="prH">
+  <div class="pr__hd"><p class="eyebrow">{e(col['name'])}</p><h2 class="pr__t" id="prH">From the same collection</h2></div>
+  <ul class="cg">{"".join(card(x) for x in related)}</ul>
+</section>
+
+<a class="cn" href="{page_of(slug)}" aria-label="The collection, {e(col['name'])}">
+  <img class="cn__img" src="{col['hero']}" alt="" loading="lazy" style="object-position:{col['pos']}">
+  <span class="cn__shade" aria-hidden="true"></span>
+  <span class="cn__copy"><span class="cn__k">The collection</span><span class="cn__t">{e(col['name'])}</span><span class="cn__l">Discover</span></span>
+</a>
+
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{e(name)}, enlarged" hidden>
+  <button class="lb__x" type="button" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#l-x"/></svg></button>
+  <figure class="lb__f"><img class="lb__img" alt=""></figure>
+  {'<button class="lb__nav lb__nav--prev" type="button" aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#l-chev-l"/></svg></button><button class="lb__nav lb__nav--next" type="button" aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#l-chev-r"/></svg></button><p class="lb__n" aria-live="polite"></p>' if n > 1 else ''}
+</div>'''
+    out = head.replace('<link rel="stylesheet" href="css/collection.css">', '<link rel="stylesheet" href="css/collection.css">\n<link rel="stylesheet" href="css/product.css">')
+    out = out.replace('<title>Maison de La Reine | High jewellery</title>', f'<title>{e(name)} | Maison de La Reine</title>')
+    out = re.sub(r'<meta name="description" content="[^"]*">',
+                 f'<meta name="description" content="{e(name)}, {e(typ.lower())} in {e(mat)}, from {e(col["name"])} by Maison de La Reine. Seen by appointment.">', out)
+    f = foot.replace('<script src="js/collection.js"></script>', '<script src="js/collection.js"></script>\n<script src="js/product.js"></script>')
+    return out + main + f
+
+
 def main():
     idx = ROOT / 'index.html'
-    src = link_collections(idx.read_text())
+    src = link_products(link_collections(idx.read_text()))
     idx.write_text(src)
     head, foot = shell(src)
     for c in COLLECTIONS:
         (ROOT / page_of(c['slug'])).write_text(collection_page(c, head, foot))
         print('wrote', page_of(c['slug']))
+    for p in CREATIONS:
+        (ROOT / prod_of(p[1])).write_text(product_page(p, head, foot))
+    print('wrote', len(CREATIONS), 'product pages')
 
 
 if __name__ == '__main__':

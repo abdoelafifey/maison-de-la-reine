@@ -146,14 +146,14 @@
   }
   const step = (rail) => rail.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
   $$('.rail').forEach((rail) => {
-    let down = false, moved = 0, x0 = 0, s0 = 0, lastX = 0, lastT = 0, vel = 0, pid = null;
+    let down = false, moved = 0, x0 = 0, s0 = 0, lastX = 0, lastT = 0, vel = 0, pid = null, held = false;
     const max = () => rail.scrollWidth - rail.clientWidth;
     rail.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       gsap.killTweensOf(rail);
       down = true; moved = 0; x0 = lastX = e.clientX; s0 = rail.scrollLeft; vel = 0; lastT = performance.now(); pid = e.pointerId;
-      rail.style.scrollSnapType = 'none'; rail.classList.add('is-drag');
-      try { rail.setPointerCapture(pid); } catch (_) {}
+      held = false; rail.style.scrollSnapType = 'none'; rail.classList.add('is-drag');
+      // no pointer capture yet: a plain click must still reach the link under it (a collection tile, a card)
       if (lenis) lenis.stop();
     });
     rail.addEventListener('pointermove', (e) => {
@@ -162,6 +162,7 @@
       const now = performance.now(), dt = Math.max(1, now - lastT);
       vel = vel * 0.6 + ((lastX - e.clientX) / dt) * 0.4; lastX = e.clientX; lastT = now;
       const dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx));
+      if (!held && moved > 6) { held = true; try { rail.setPointerCapture(pid); } catch (_) {} }
       let t = s0 - dx;
       if (t < 0) t *= 0.35; else if (t > max()) t = max() + (t - max()) * 0.35;
       rail.scrollLeft = t;
@@ -169,7 +170,8 @@
     if (fine && chip) window.addEventListener('pointermove', (e) => { if (!down) { qx(e.clientX); qy(e.clientY); } });
     const end = () => {
       if (!down) return; down = false; rail.classList.remove('is-drag');
-      try { rail.releasePointerCapture(pid); } catch (_) {}
+      setTimeout(() => { moved = 0; }, 0); // after this release's click, a keyboard Enter must still open the link
+      if (held) { try { rail.releasePointerCapture(pid); } catch (_) {} }
       if (lenis && !document.body.classList.contains('menu-open')) lenis.start();
       const st = step(rail);
       const glide = Math.max(-2.2 * st, Math.min(2.2 * st, vel * 420));
@@ -178,6 +180,7 @@
     };
     rail.addEventListener('pointerup', end);
     rail.addEventListener('pointercancel', end);
+    window.addEventListener('pointerup', end); // released outside the rail before a drag began
     rail.addEventListener('lostpointercapture', end);
     rail.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     rail.addEventListener('dragstart', (e) => e.preventDefault());
