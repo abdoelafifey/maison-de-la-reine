@@ -1,0 +1,196 @@
+/* Version A: the product page. The pictures large on the left, one after another as you scroll,
+   each opening as it arrives and drifting gently against the page; the words held still beside them,
+   with everything long folded into quiet rows. No price, no bag: the next step is a private viewing. */
+
+.pp{--pd-top:96px;--pd-bg:#F5F2EF}
+.pp .eyebrow{margin:0;font-weight:400;font-size:11px;line-height:14px;letter-spacing:.2em}
+
+/* ---------- the piece: pictures left, words right ---------- */
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:var(--pd-top);background:var(--white)}
+
+.pd__gal{position:relative;min-width:0}
+.pd__views{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.pd__v{position:relative;height:max(560px,calc(100svh - var(--pd-top)));background:var(--pd-bg);overflow:hidden}
+.pd__zoom{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;clip-path:inset(0);transition:clip-path 1.5s var(--ease)}
+.pd__px{display:block;width:100%;height:100%;transition:transform 1.8s var(--ease)}
+.pd__px img{display:block;width:100%;height:100%;object-fit:contain;padding:clamp(48px,7vw,112px);transition:scale 1.4s var(--ease);will-change:translate}
+.pd__v--photo .pd__px img{height:112%;margin-top:-6%;object-fit:cover;padding:0}
+@media (hover:hover) and (pointer:fine){.pd__zoom:hover img{scale:1.035}}
+.pd__zoom:focus-visible{outline:1px solid var(--ink);outline-offset:-8px}
+.pd__count{display:none}
+
+/* the quiet index beside the pictures: which one you are on, and a way to jump */
+.pd__rail{position:absolute;top:0;bottom:0;left:var(--pad);z-index:3;pointer-events:none}
+.pd__ri{position:sticky;top:calc(50svh + var(--pd-top) / 2 - 40px);display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.pd__rb{display:flex;align-items:center;gap:10px;padding:4px 0;font:400 11px/14px var(--text);letter-spacing:.18em;color:var(--mute);opacity:.6;pointer-events:auto;transition:opacity .4s,color .4s}
+.pd__rl{width:0;height:1px;background:currentColor;transition:width .7s var(--ease)}
+.pd__rb:hover{opacity:1}
+.pd__rb[aria-current="true"]{opacity:1;color:var(--wine)}
+.pd__rb[aria-current="true"] .pd__rl{width:28px}
+
+.pd__info{position:sticky;top:var(--pd-top);align-self:start;display:flex;align-items:flex-start}
+.pd__in{display:flex;flex-direction:column;width:100%;max-width:540px;margin:0 auto;padding:48px clamp(32px,4.4vw,80px) 56px}
+
+.pd__crumb{display:flex;align-items:center;gap:14px;font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.pd__crumb a{transition:color .3s}
+.pd__crumb a:hover{color:var(--wine)}
+.pd__crumb span{width:18px;height:1px;background:currentColor;opacity:.6}
+
+.pd__t{margin-top:26px;font:400 clamp(36px,3.3vw,50px)/1.08 var(--title);letter-spacing:-.005em;color:var(--ink)}
+.pd__tm{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.pd__tm>span{display:block;text-wrap:balance}
+.pd__m{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:16px;font:400 12px/18px var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.pd__m .pd__mt{color:var(--mute)}
+.pd__d{margin-top:22px;font:400 16px/27px var(--text);color:var(--mute);text-wrap:pretty}
+
+.pd__acts{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:32px}
+.pd__cta{width:100%;height:52px}
+.pd__acts .link{align-self:center}
+.pd__note{margin-top:16px;font:400 13px/20px var(--text);color:var(--mute);text-align:center}
+
+/* everything long, folded into quiet rows that open softly */
+.pd__acc{margin-top:32px;border-top:1px solid var(--line)}
+.pd__fd{border-bottom:1px solid var(--line)}
+.pd__fd summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font:400 12px/16px var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;list-style:none;transition:color .35s}
+.pd__fd summary::-webkit-details-marker{display:none}
+.pd__fd summary:hover{color:var(--wine)}
+.pd__fd summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.pd__pm{position:relative;flex:none;width:11px;height:11px}
+.pd__pm::before,.pd__pm::after{content:"";position:absolute;left:0;top:5px;width:11px;height:1px;background:currentColor;transition:transform .5s var(--ease)}
+.pd__pm::after{transform:rotate(90deg)}
+.pd__fd[open] .pd__pm::after{transform:rotate(0)}
+.pd__fd[open] summary{color:var(--wine)}
+.pd__body{overflow:hidden}
+.pd__body::after{content:"";display:block;height:22px}
+.pd__body>p,.pd__craft p{font:400 15px/25px var(--text);color:var(--mute);text-wrap:pretty}
+.pd__body .link{margin-top:14px}
+.pd__craft{display:flex;flex-direction:column;gap:14px}
+.pd__craft span{display:block;margin-bottom:2px;font:400 11px/18px var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.pd__dl{display:flex;flex-direction:column;gap:12px;margin:0}
+.pd__dl div{display:grid;grid-template-columns:112px 1fr;gap:16px}
+.pd__dl dt{font:400 11px/22px var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pd__dl dd{margin:0;font:400 15px/22px var(--text);color:var(--ink)}
+
+/* ---------- the collection's story ---------- */
+.ped{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,128px);align-items:center;padding:var(--sec-y) var(--gut) 0}
+.ped__f{margin:0;aspect-ratio:1;max-height:640px;overflow:hidden;background:var(--pd-bg);clip-path:inset(0);transition:clip-path 1.6s var(--ease)}
+.ped__f img{display:block;width:100%;height:116%;margin-top:-8%;object-fit:cover;transition:scale 1.6s var(--ease)}
+@media (hover:hover) and (pointer:fine){.ped__f:hover img{scale:1.03}}
+.ped__c{display:flex;flex-direction:column;align-items:flex-start;max-width:470px}
+.ped__q{margin-top:22px;font:400 clamp(28px,2.6vw,40px)/1.22 var(--title);color:var(--ink);text-wrap:balance}
+.ped__p{margin-top:22px;font:400 16px/27px var(--text);color:var(--mute);text-wrap:pretty}
+.ped__c .link{margin-top:32px}
+
+/* ---------- from the same collection ---------- */
+.pr{padding-top:var(--sec-y)}
+.pr__hd{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 var(--gut) clamp(40px,4vw,56px);text-align:center}
+.pr__t{font:400 clamp(30px,2.8vw,42px)/1.15 var(--title);color:var(--ink)}
+.pr .cg>li{animation:none}
+.pp .cn{margin-top:var(--sec-y)}
+.pp .cn__img{top:-10%;height:120%}
+
+/* ---------- arriving: words rise in turn, the name lifts out of its line, the first picture opens ---------- */
+.pd__crumb,.pd__m,.pd__d,.pd__acts,.pd__note,.pd__acc{animation:pd-in 1.1s var(--ease) both}
+.pd__crumb{animation-delay:.1s}.pd__m{animation-delay:.42s}.pd__d{animation-delay:.5s}
+.pd__acts{animation-delay:.58s}.pd__note{animation-delay:.64s}.pd__acc{animation-delay:.7s}
+.pd__tm>span{animation:pd-lift 1.3s var(--ease) .18s both}
+.pd__v:first-child .pd__zoom{animation:pd-open 1.6s var(--ease) both}
+.pd__v:first-child .pd__px{animation:pd-settle 2.2s var(--ease) both}
+.pd__rail{animation:pd-fade 1.2s var(--ease) .8s both}
+@keyframes pd-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pd-lift{from{transform:translateY(105%)}to{transform:none}}
+@keyframes pd-open{from{clip-path:inset(7% 6% 7% 6%)}to{clip-path:inset(0)}}
+@keyframes pd-settle{from{transform:scale(1.1)}to{transform:none}}
+@keyframes pd-fade{from{opacity:0}to{opacity:1}}
+
+/* scrolling: each picture opens as it comes in, the rest of the page rises into place
+   (start states only when the script runs, so nothing waits for it) */
+@media (min-width:901px){
+  .pm-on .pd__v:not(:first-child):not(.is-in) .pd__zoom{clip-path:inset(12% 9% 12% 9%)}
+  .pm-on .pd__v:not(:first-child):not(.is-in) .pd__px{transform:scale(1.12)}
+}
+[data-rv]{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),clip-path 1.6s var(--ease)}
+.pm-on [data-rv]:not(.is-in){opacity:0;transform:translateY(26px)}
+.pm-on .ped__f[data-rv]:not(.is-in){opacity:1;transform:none;clip-path:inset(14% 0 14% 0)}
+.ped__c>[data-rv]:nth-child(2){transition-delay:.08s}
+.ped__c>[data-rv]:nth-child(3){transition-delay:.16s}
+.ped__c>[data-rv]:nth-child(4){transition-delay:.24s}
+.pr__hd>[data-rv]:nth-child(2){transition-delay:.08s}
+.pr .cg>li{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.pm-on .pr .cg>li:not(.is-in){opacity:0;transform:translateY(32px)}
+.pr .cg>li:nth-child(2){transition-delay:.08s}
+.pr .cg>li:nth-child(3){transition-delay:.16s}
+.pr .cg>li:nth-child(4){transition-delay:.24s}
+
+/* ---------- phones: the appointment stays one tap away ---------- */
+.psb{display:none}
+
+/* ---------- the enlarged view ---------- */
+.lb{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:var(--white);opacity:0;transition:opacity .45s var(--ease)}
+.lb[hidden]{display:none}
+.lb.is-on{opacity:1}
+.lb__f{margin:0;width:100%;height:100%;padding:clamp(56px,7vw,96px) clamp(64px,9vw,140px)}
+.lb__img{width:100%;height:100%;object-fit:contain;transform:scale(.985);transition:transform .6s var(--ease),opacity .3s}
+.lb.is-on .lb__img{transform:none}
+.lb__x,.lb__nav{position:absolute;display:grid;place-items:center;width:48px;height:48px;color:var(--ink);opacity:.7;transition:opacity .3s}
+.lb__x:hover,.lb__nav:hover{opacity:1}
+.lb__x{top:24px;right:24px}
+.lb__x .ico{width:22px;height:22px;stroke-width:1}
+.lb__nav{top:50%;margin-top:-24px}
+.lb__nav .ico{width:24px;height:24px;stroke-width:1}
+.lb__nav--prev{left:clamp(12px,2vw,32px)}
+.lb__nav--next{right:clamp(12px,2vw,32px)}
+.lb__nav[disabled]{opacity:.18;pointer-events:none}
+.lb__n{position:absolute;left:0;right:0;bottom:28px;font:400 11px/14px var(--text);letter-spacing:.2em;text-align:center;color:var(--mute)}
+body.lb-open{overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  .pd__crumb,.pd__m,.pd__d,.pd__acts,.pd__note,.pd__acc,.pd__tm>span,.pd__v:first-child .pd__zoom,.pd__v:first-child .pd__px,.pd__rail{animation:none}
+  .lb,.lb__img,.psb,[data-rv],.pr .cg>li,.pd__zoom,.pd__px{transition:none}
+}
+
+/* ---------- sizes ---------- */
+@media (max-width:1100px){
+  .pr .cg>li:nth-child(4){display:none}
+}
+@media (max-width:900px){
+  .pp{--pd-top:64px}
+  .pd{grid-template-columns:minmax(0,1fr)}
+  /* the pictures become a row to swipe, with a quiet count */
+  .pd__rail{display:none}
+  .pd__views{flex-direction:row;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .pd__views::-webkit-scrollbar{display:none}
+  .pd__v{flex:0 0 100%;height:auto;aspect-ratio:4/5;max-height:calc(100svh - var(--pd-top) - 72px);scroll-snap-align:start}
+  .pd__px img{padding:9%}
+  .pd__v--photo .pd__px img{height:100%;margin-top:0}
+  .pd__count{position:absolute;right:var(--pad);bottom:16px;display:flex;align-items:center;gap:10px;font:400 11px/14px var(--text);letter-spacing:.2em;color:var(--ink)}
+  .pd__sep{width:18px;height:1px;background:currentColor;opacity:.5}
+  .pd__info{position:static}
+  .pd__in{max-width:none;padding:32px var(--pad) 8px}
+  .pd__t{margin-top:20px;font-size:clamp(34px,9vw,42px)}
+  .pd__acts{margin-top:28px}
+  .ped{grid-template-columns:minmax(0,1fr);gap:36px}
+  .ped__c{max-width:none}
+  .pr .cg>li:nth-child(4){display:list-item}
+  .psb{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:16px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);transform:translateY(101%);transition:transform .5s var(--ease)}
+  .psb.is-on{transform:none}
+  .psb__n{flex:1;min-width:0;overflow:hidden;font:400 16px/1.2 var(--title);color:var(--ink);white-space:nowrap;text-overflow:ellipsis}
+  .psb__b{height:46px;padding:0 20px;font-size:13px}
+}
+@media (max-width:720px){
+  .pr__t{font-size:28px}
+  .lb__f{padding:72px 16px}
+  .lb__x{top:12px;right:12px}
+  .lb__nav{top:auto;bottom:12px;margin-top:0}
+  .lb__nav--prev{left:12px}.lb__nav--next{right:12px}
+  .lb__n{bottom:28px}
+}
+@media (max-width:420px){
+  .psb__n{display:none}
+  .psb__b{flex:1}
+}
+
+/* enlarged view: words instead of chevrons */
+.lb__nav{width:auto;min-width:48px;padding:0 12px;font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase}
+.lb__nav span{position:relative;padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.lb__nav:hover span{background-size:100% 1px}
