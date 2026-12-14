@@ -371,7 +371,7 @@ def product_page(p, head, foot):
     <div class="pd__in">
       <nav class="pd__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"></span><a href="{page_of(slug)}">{e(col['name'])}</a></nav>
       <h1 class="pd__t" id="pdT"><span class="pd__tm"><span>{e(name)}</span></span></h1>
-      <p class="pd__m">{e(typ)}<span aria-hidden="true"></span>{e(mat[0].upper() + mat[1:])}</p>
+      <p class="pd__m"><span class="pd__ty">{e(typ)}</span><span class="pd__mt">{e(mat[0].upper() + mat[1:])}</span></p>
       <p class="pd__d">{e(DESC[key])}</p>
       <div class="pd__acts" id="pdActs">
         <a class="btn btn--wine pd__cta" href="{appt}">Request a private viewing</a>
