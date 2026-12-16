@@ -256,7 +256,3 @@ html.mm-on .mm-scrim{opacity:1;pointer-events:auto}
   .dw__lede{margin:0 0 16px;font-size:28px}
   .dw__l1--3{margin-top:28px}
 }
-
-/* mobile menu: the word Back instead of a chevron */
-.dw__bk{color:var(--mute);padding-right:14px;margin-right:2px;border-right:1px solid currentColor;line-height:12px}
-.dw__back:hover .dw__bk{color:var(--wine)}
