@@ -204,3 +204,7 @@
 .show__head .arrow:hover:not(:disabled)::after{transform:scaleX(1);transform-origin:left}
 .show__head .arrow:hover:not(:disabled),.show__head .arrow:active:not(:disabled){color:var(--wine);background:none}
 @media (max-width:720px){.show__head .arrows{gap:22px}}
+
+/* cut-out carousel */
+.show__pic{background:#F5F2EF}
+.show__pic img{object-fit:contain;padding:9%;box-sizing:border-box;scale:1}

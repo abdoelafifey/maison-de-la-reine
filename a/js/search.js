@@ -3,36 +3,45 @@
   const btns = [...document.querySelectorAll('[aria-controls="sr"]')];
   if (!btns.length) return;
   const P = [
-    ['The Ruby Drop', 'Earrings', 'rubies diamonds', 'Her Jewellery', 'ruby-drop'],
-    ['The Fan Drops', 'Earrings', 'pink sapphires diamonds pearls', 'Her Symbols', 'fan-drops'],
-    ['The Sapphire Clusters', 'Earrings', 'sapphires diamonds', 'Her Power Stones', 'earrings-sapphire-clusters'],
-    ['The Emerald Pendant', 'Necklaces', 'emerald diamond pendant', 'Her Jewellery', 'emerald-pendant'],
-    ['The Ruby Rivière', 'Necklaces', 'rubies diamonds riviere', 'Her Legacy', 'necklace-ruby-riviere'],
-    ['The Laurel Collar', 'Necklaces', 'diamonds laurel', 'Her Symbols', 'necklace-laurel-collar'],
-    ['The Sovereign Ring', 'Rings', 'sapphire diamonds', 'Her Power Stones', 'sovereign-ring'],
-    ['The Emerald Ring', 'Rings', 'emerald diamonds', 'Her Power Stones', 'emerald-ring'],
-    ['The Ruby Bombé', 'Rings', 'rubies diamonds cocktail bombe', 'Her Power Stones', 'ring-ruby-bombe'],
-    ['The Ruby Cuff', 'Bracelets', 'rubies diamonds cuff', 'Her Legacy', 'ruby-cuff'],
-    ['The Emerald Line', 'Bracelets', 'emeralds diamonds', 'Her Legacy', 'bracelet-emerald-line'],
-    ['The Laurel Bangle', 'Bracelets', 'diamonds laurel bangle', 'Her Symbols', 'bracelet-laurel-bangle'],
-    ['The Regent Tiara', 'Tiaras', 'ruby diamonds pearls crown', 'Her Crown', 'regent-tiara'],
-    ['The Emerald Diadem', 'Tiaras', 'emeralds diamonds crown diadem', 'Her Crown', 'tiara-emerald-diadem'],
-    ['The Pearl Fringe', 'Tiaras', 'pearls diamonds crown', 'Her Crown', 'tiara-pearl-fringe'],
-    ['The Laurel Brooch', 'Brooches', 'diamonds laurel crown', 'Her Symbols', 'laurel-brooch'],
-  ].map(([name, cat, words, col, img]) => ({ name, cat, words, col, img }));
-  const CATS = ['Necklaces', 'Earrings', 'Rings', 'Bracelets', 'Tiaras'];
+    ["Regent Collar", "Necklaces", "silver-toned metal, clear stones", "Her Crown", "product-necklace-regent-collar.html", "images/regent-collar-1.webp"],
+    ["Laurel Collar", "Necklaces", "silver-toned metal", "Her Crown", "product-necklace-laurel-collar.html", "images/laurel-collar-1.webp"],
+    ["Ruby Cuff", "Bracelets", "gold-toned metal, red and clear stones", "Her Crown", "product-ruby-cuff.html", "images/ruby-cuff-1.webp"],
+    ["Laurel Brooch", "Brooches", "gold-toned metal, clear stones", "Her Crown", "product-laurel-brooch.html", "images/laurel-brooch-1.webp"],
+    ["Winged Brooch", "Brooches", "gold-toned metal, red stones", "Her Crown", "product-winged-brooch.html", "images/winged-brooch-1.webp"],
+    ["Emerald Necklace", "Necklaces", "green and clear stones", "Her Power Stones", "product-emerald-necklace.html", "images/emerald-necklace-1.webp"],
+    ["Sovereign Ring", "Rings", "silver-toned metal, red and clear stones", "Her Power Stones", "product-sovereign-ring.html", "images/sovereign-ring-1.webp"],
+    ["Emerald Ring", "Rings", "silver-toned metal, green and clear stones", "Her Power Stones", "product-emerald-ring.html", "images/emerald-ring-1.webp"],
+    ["Bloom Ring", "Rings", "silver-toned metal, clear stones", "Her Power Stones", "product-bloom-ring.html", "images/bloom-ring-1.webp"],
+    ["Emerald Drops", "Earrings", "silver-toned metal, green and clear stones", "Her Power Stones", "product-earrings-emerald-drops.html", "images/emerald-drops-1.webp"],
+    ["Garden Ring", "Rings", "silver-toned metal, blue, yellow and clear stones", "Her Jewellery", "product-garden-ring.html", "images/garden-ring-1.webp"],
+    ["Sapphire Bracelet", "Bracelets", "silver-toned metal, blue and clear stones", "Her Jewellery", "product-sapphire-bracelet.html", "images/sapphire-bracelet-1.webp"],
+    ["Colour Hoops", "Earrings", "blue, yellow and clear stones", "Her Jewellery", "product-colour-hoops.html", "images/colour-hoops-1.webp"],
+    ["Contour Ring", "Rings", "gold-toned metal", "Her Jewellery", "product-contour-ring.html", "images/contour-ring-1.webp"],
+    ["Stacked Ring", "Rings", "silver-toned metal, clear stones", "Her Jewellery", "product-stacked-ring.html", "images/stacked-ring-worn.webp"],
+    ["Riviere Bracelet", "Bracelets", "silver-toned metal, clear stones", "Her Jewellery", "product-riviere-bracelet.html", "images/riviere-bracelet-1.webp"],
+    ["Gold Lariat", "Necklaces", "gold-toned metal", "Her Legacy", "product-gold-lariat.html", "images/gold-lariat-1.webp"],
+    ["White Gold Lariat", "Necklaces", "silver-toned metal", "Her Legacy", "product-white-gold-lariat.html", "images/white-gold-lariat-1.webp"],
+    ["Diamond Lariat", "Necklaces", "silver-toned metal", "Her Legacy", "product-diamond-lariat.html", "images/diamond-lariat-1.webp"],
+    ["Pearl Collar", "Necklaces", "pale beads, gold-toned metal", "Her Legacy", "product-pearl-collar.html", "images/pearl-collar-1.webp"],
+    ["Sapphire Cascade", "Necklaces", "blue, yellow and clear stones", "Her Legacy", "product-sapphire-cascade.html", "images/sapphire-cascade-1.webp"],
+    ["Leaf Pendant Gold", "Necklaces", "gold-toned metal", "Her Symbols", "product-leaf-pendant-gold.html", "images/leaf-pendant-gold-1.webp"],
+    ["Leaf Pendant Two-tone", "Necklaces", "gold- and silver-toned metal", "Her Symbols", "product-leaf-pendant-two-tone.html", "images/leaf-pendant-two-tone-1.webp"],
+    ["Leaf Pendant White Gold", "Necklaces", "silver-toned metal", "Her Symbols", "product-leaf-pendant-white-gold.html", "images/leaf-pendant-white-gold-1.webp"],
+    ["Leaf Earrings", "Earrings", "silver-toned metal, clear stones", "Her Symbols", "product-leaf-earrings.html", "images/leaf-earrings-1.webp"],
+    ["Regent Tiara", "Tiaras", "", "Her Crown", "product-regent-tiara.html", "images/png/regent-tiara.png"],
+    ["Emerald Diadem", "Tiaras", "", "Her Crown", "product-tiara-emerald-diadem.html", "images/png/tiara-emerald-diadem.png"]
+  ].map(([name, cat, words, col, url, image]) => ({ name, cat, words, col, url, image }));
+  const CATS = ['Necklaces', 'Earrings', 'Rings', 'Bracelets', 'Tiaras', 'Brooches'];
   const COLS = ['Her Jewellery', 'Her Symbols', 'Her Power Stones', 'Her Legacy', 'Her Crown'];
   // on the home page links stay in the page; elsewhere they lead back to it, and collections to their own pages
   const H = document.getElementById('creations') && document.getElementById('sigRail') ? '' : 'index.html';
   const colPage = (c) => `collection-${c.toLowerCase().replace(/ /g, '-')}.html`;
-  const STONE = { rubies: 'Rubies', ruby: 'Ruby', emerald: 'Emerald', emeralds: 'Emeralds', sapphire: 'Sapphire', sapphires: 'Sapphires', 'pink': 'Pink sapphires', pearls: 'Pearls', diamonds: 'Diamonds' };
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const single = (c) => c.replace(/s$/, '');
-  const stoneOf = (p) => { const w = p.words.split(' ')[0]; return STONE[w] || ''; };
-  const tile = (p) => `<li><a class="srp" href="product-${p.img}.html" data-sr-go><span class="srp__img"><img src="images/png/${p.img}.png" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
+  const single = (c) => ({ Earrings: 'Earrings', Brooches: 'Brooch' }[c] || c.replace(/s$/, ''));
+  const tile = (p) => `<li><a class="srp" href="${p.url}" data-sr-go><span class="srp__img"><img src="${p.image}" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}</span></a></li>`;
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
-  const pick = ['ruby-drop', 'sovereign-ring', 'regent-tiara', 'necklace-ruby-riviere'].map((k) => P.find((p) => p.img === k));
+  const pick = ["product-earrings-emerald-drops.html", "product-emerald-necklace.html", "product-bloom-ring.html", "product-leaf-earrings.html"].map((url) => P.find((p) => p.url === url));
 
   const sr = document.createElement('div');
   sr.className = 'sr'; sr.id = 'sr'; sr.setAttribute('aria-hidden', 'true'); sr.setAttribute('data-lenis-prevent', '');
@@ -69,12 +78,12 @@
     const raw = q.value.trim(); clear.hidden = !raw;
     if (!raw) { res.hidden = true; sug.hidden = false; return; }
     const terms = norm(raw).split(/\s+/).filter(Boolean);
-    const hay = (p) => norm(`${p.name} ${p.cat} ${single(p.cat)} ${p.words} ${p.col} gold yellow gold`);
+    const hay = (p) => norm(`${p.name} ${p.cat} ${single(p.cat)} ${p.words} ${p.col}`);
     const hits = P.filter((p) => terms.every((t) => hay(p).includes(t)));
     const links = [...CATS.map((c) => [c, `${H}#creations`]), ...COLS.map((c) => [c, colPage(c)])]
       .filter(([c]) => terms.every((t) => norm(c).includes(t)));
     sug.hidden = true; res.hidden = false;
-    const shown = hits.slice(0, 6);
+    const shown = hits;
     grid.innerHTML = shown.map(tile).join('');
     count.textContent = hits.length ? (hits.length > shown.length ? `${shown.length} of ${hits.length} pieces` : `${hits.length} ${hits.length === 1 ? 'piece' : 'pieces'}`) : '';
     also.innerHTML = links.map(([c, h]) => `<a href="${h}" data-sr-go>${c}</a>`).join('');

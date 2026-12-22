@@ -83,3 +83,4 @@
   .cx__t{font-size:26px}
   .cn{min-height:400px}
 }
+.ch__cover{display:block;width:min(100%,420px);height:clamp(150px,24vw,285px);object-fit:contain}

@@ -3,23 +3,34 @@
   const btns = [...document.querySelectorAll('[aria-controls="sr"]')];
   if (!btns.length) return;
   const P = [
-    ['The Ruby Drop', 'Earrings', 'rubies diamonds', 'Les Pierres de la Reine', 'ruby-drop'],
-    ['The Fan Drops', 'Earrings', 'pink sapphires diamonds pearls', 'Le Couronnement 2027', 'fan-drops'],
-    ['The Sapphire Clusters', 'Earrings', 'sapphires diamonds', 'Les Pierres de la Reine', 'earrings-sapphire-clusters'],
-    ['The Emerald Pendant', 'Necklaces', 'emerald diamond pendant', 'Les Pierres de la Reine', 'emerald-pendant'],
-    ['The Ruby Rivière', 'Necklaces', 'rubies diamonds riviere', 'L’Héritage', 'necklace-ruby-riviere'],
-    ['The Laurel Collar', 'Necklaces', 'diamonds laurel', 'Le Couronnement 2027', 'necklace-laurel-collar'],
-    ['The Sovereign Ring', 'Rings', 'sapphire diamonds', 'Les Pierres de la Reine', 'sovereign-ring'],
-    ['The Emerald Ring', 'Rings', 'emerald diamonds', 'Les Pierres de la Reine', 'emerald-ring'],
-    ['The Ruby Bombé', 'Rings', 'rubies diamonds cocktail bombe', 'Les Pierres de la Reine', 'ring-ruby-bombe'],
-    ['The Ruby Cuff', 'Bracelets', 'rubies diamonds cuff', 'L’Héritage', 'ruby-cuff'],
-    ['The Emerald Line', 'Bracelets', 'emeralds diamonds', 'L’Héritage', 'bracelet-emerald-line'],
-    ['The Laurel Bangle', 'Bracelets', 'diamonds laurel bangle', 'L’Héritage', 'bracelet-laurel-bangle'],
-    ['The Regent Tiara', 'Tiaras', 'ruby diamonds pearls crown', 'Le Couronnement 2027', 'regent-tiara'],
-    ['The Emerald Diadem', 'Tiaras', 'emeralds diamonds crown diadem', 'Le Couronnement 2027', 'tiara-emerald-diadem'],
-    ['The Pearl Fringe', 'Tiaras', 'pearls diamonds crown', 'Le Couronnement 2027', 'tiara-pearl-fringe'],
-    ['The Laurel Brooch', 'Brooches', 'diamonds laurel crown', 'L’Héritage', 'laurel-brooch'],
-  ].map(([name, cat, words, col, img]) => ({ name, cat, words, col, img }));
+    ['The Regent Tiara', 'Tiaras', 'ruby diamonds pearls crown', 'Le Couronnement 2027', 'regent-tiara', 'images/png/regent-tiara.png'],
+    ['The Emerald Diadem', 'Tiaras', 'emeralds diamonds crown diadem', 'Le Couronnement 2027', 'tiara-emerald-diadem', 'images/png/tiara-emerald-diadem.png'],
+    ['The Regent Collar', 'Necklaces', 'diamonds collar', 'Le Couronnement 2027', 'necklace-regent-collar', 'images/regent-collar-1.webp'],
+    ['The Laurel Collar', 'Necklaces', 'collar laurel', 'Le Couronnement 2027', 'necklace-laurel-collar', 'images/laurel-collar-1.webp'],
+    ['The Pearl Collar', 'Necklaces', 'pearls collar', 'Le Couronnement 2027', 'pearl-collar', 'images/pearl-collar-1.webp'],
+    ['The Sapphire Cascade', 'Necklaces', 'sapphires diamonds cascade', 'Le Couronnement 2027', 'sapphire-cascade', 'images/sapphire-cascade-1.webp'],
+    ['The Ruby Cuff', 'Bracelets', 'ruby diamonds cuff', 'Le Couronnement 2027', 'ruby-cuff', 'images/ruby-cuff-1.webp'],
+    ['The Laurel Brooch', 'Brooches', 'diamonds laurel brooch', 'Le Couronnement 2027', 'laurel-brooch', 'images/laurel-brooch-1.webp'],
+    ['The Winged Brooch', 'Brooches', 'rubies diamonds wings brooch', 'Le Couronnement 2027', 'winged-brooch', 'images/winged-brooch-1.webp'],
+    ['The Emerald Necklace', 'Necklaces', 'emeralds diamonds', 'Les Pierres de la Reine', 'emerald-necklace', 'images/emerald-necklace-1.webp'],
+    ['The Sovereign Ring', 'Rings', 'ruby diamonds', 'Les Pierres de la Reine', 'sovereign-ring', 'images/sovereign-ring-1.webp'],
+    ['The Emerald Ring', 'Rings', 'emerald diamonds', 'Les Pierres de la Reine', 'emerald-ring', 'images/emerald-ring-1.webp'],
+    ['The Garden Ring', 'Rings', 'sapphires diamonds', 'Les Pierres de la Reine', 'garden-ring', 'images/garden-ring-1.webp'],
+    ['The Bloom Ring', 'Rings', 'diamonds flower', 'Les Pierres de la Reine', 'bloom-ring', 'images/bloom-ring-1.webp'],
+    ['The Sapphire Bracelet', 'Bracelets', 'sapphires diamonds', 'Les Pierres de la Reine', 'sapphire-bracelet', 'images/sapphire-bracelet-1.webp'],
+    ['The Emerald Drops', 'Earrings', 'emeralds diamonds', 'Les Pierres de la Reine', 'emerald-drops', 'images/emerald-drops-1.webp'],
+    ['The Colour Hoops', 'Earrings', 'sapphires diamonds hoops', 'Les Pierres de la Reine', 'colour-hoops', 'images/colour-hoops-1.webp'],
+    ['The Leaf Pendant', 'Necklaces', 'diamonds leaf pendant', 'L’Héritage', 'leaf-pendant', 'images/leaf-pendant-1.webp'],
+    ['The Two-tone Leaf Pendant', 'Necklaces', 'diamonds leaf pendant', 'L’Héritage', 'two-tone-leaf-pendant', 'images/two-tone-leaf-pendant-1.webp'],
+    ['The White Leaf Pendant', 'Necklaces', 'diamonds leaf pendant', 'L’Héritage', 'white-leaf-pendant', 'images/white-leaf-pendant-1.webp'],
+    ['The Gold Lariat', 'Necklaces', 'gold lariat', 'L’Héritage', 'gold-lariat', 'images/gold-lariat-1.webp'],
+    ['The White Lariat', 'Necklaces', 'white gold lariat', 'L’Héritage', 'white-lariat', 'images/white-lariat-1.webp'],
+    ['The Diamond Lariat', 'Necklaces', 'diamonds lariat', 'L’Héritage', 'diamond-lariat', 'images/diamond-lariat-1.webp'],
+    ['The Leaf Earrings', 'Earrings', 'diamonds leaf', 'L’Héritage', 'leaf-earrings', 'images/leaf-earrings-1.webp'],
+    ['The Contour Ring', 'Rings', 'gold band', 'L’Héritage', 'contour-ring', 'images/contour-ring-1.webp'],
+    ['The Stacked Ring', 'Rings', 'diamonds stack', 'L’Héritage', 'stacked-ring', 'images/stacked-ring-1.webp'],
+    ['The Rivière Bracelet', 'Bracelets', 'diamonds riviere', 'L’Héritage', 'riviere-bracelet', 'images/riviere-bracelet-1.webp'],
+  ].map(([name, cat, words, col, img, src]) => ({ name, cat, words, col, img, src }));
   const CATS = ['Necklaces', 'Earrings', 'Rings', 'Bracelets', 'Tiaras'];
   const COLS = ['Le Couronnement 2027', 'Les Pierres de la Reine', 'L’Héritage'];
   // on the home page links stay in the page; elsewhere they lead back to it, and collections to their own pages
@@ -31,9 +42,9 @@
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const single = (c) => c.replace(/s$/, '');
   const stoneOf = (p) => { const w = p.words.split(' ')[0]; return STONE[w] || ''; };
-  const tile = (p) => `<li><a class="srp" href="product-${p.img}.html" data-sr-go><span class="srp__img"><img src="images/png/${p.img}.png" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
+  const tile = (p) => `<li><a class="srp" href="product-${p.img}.html" data-sr-go><span class="srp__img"><img src="${p.src}" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
-  const pick = ['ruby-drop', 'sovereign-ring', 'regent-tiara', 'necklace-ruby-riviere'].map((k) => P.find((p) => p.img === k));
+  const pick = ['emerald-necklace', 'sovereign-ring', 'ruby-cuff', 'diamond-lariat'].map((k) => P.find((p) => p.img === k));
 
   const sr = document.createElement('div');
   sr.className = 'sr'; sr.id = 'sr'; sr.setAttribute('aria-hidden', 'true'); sr.setAttribute('data-lenis-prevent', '');

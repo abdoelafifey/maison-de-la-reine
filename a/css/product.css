@@ -194,3 +194,6 @@ body.lb-open{overflow:hidden}
 .lb__nav{width:auto;min-width:48px;padding:0 12px;font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase}
 .lb__nav span{position:relative;padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}
 .lb__nav:hover span{background-size:100% 1px}
+.pd__detail-images{display:grid;gap:2px}
+.pd__detail .ped__f{max-height:380px}
+.pd__detail .ped__f img{height:100%;margin:0;object-fit:contain}

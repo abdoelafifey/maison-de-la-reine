@@ -276,3 +276,9 @@
   .hd__appt .ico{width:19px;height:19px}
 }
 @media (prefers-reduced-motion:reduce){.hd,.hd__logo{transition:none}}
+/* A worn view is available on hover only when there is also a standalone view. */
+.card__worn{display:none}
+@media (hover:hover) and (pointer:fine){
+  .card__worn{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f5f2ef;opacity:0;pointer-events:none;transition:opacity .3s}
+  .card__media:hover .card__worn{opacity:1}
+}

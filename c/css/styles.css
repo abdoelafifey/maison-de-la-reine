@@ -559,3 +559,6 @@ body.menu-open .hd--b{background:var(--white);color:var(--ink);box-shadow:0 1px 
 .link{border-bottom:0;padding-bottom:6px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
 .link:hover{gap:10px;animation:link-redraw .9s var(--ease)}
 @keyframes link-redraw{0%{background-position:100% 100%;background-size:100% 1px}45%{background-position:100% 100%;background-size:0 1px}46%{background-position:0 100%;background-size:0 1px}100%{background-position:0 100%;background-size:100% 1px}}
+
+/* cut-out cards */
+.card__img{filter:none}

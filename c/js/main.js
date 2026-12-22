@@ -129,27 +129,30 @@
 
   // signature creations: position indicator
   const sig = $('#sigRail'), pager = $('#sigPager');
-  const pages = () => Math.max(1, Math.round((sig.scrollWidth - sig.clientWidth) / step(sig)) + 1);
-  const buildPager = () => {
-    pager.innerHTML = '';
-    for (let i = 0; i < pages(); i++) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', `Go to position ${i + 1}`);
-      b.addEventListener('click', () => sig.scrollTo({ left: i * step(sig), behavior: 'smooth' }));
-      pager.appendChild(b);
-    }
-    markPager();
-  };
-  const markPager = () => {
-    const i = Math.round(sig.scrollLeft / step(sig));
-    [...pager.children].forEach((b, n) => b.setAttribute('aria-current', String(n === i)));
-  };
-  sig.addEventListener('scroll', markPager, { passive: true });
-  sig.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') sig.scrollBy({ left: step(sig), behavior: 'smooth' });
-    if (e.key === 'ArrowLeft') sig.scrollBy({ left: -step(sig), behavior: 'smooth' });
-  });
-  buildPager();
+  if (sig && pager) {
+    const pages = () => Math.max(1, Math.round((sig.scrollWidth - sig.clientWidth) / step(sig)) + 1);
+    const buildPager = () => {
+      pager.innerHTML = '';
+      for (let i = 0; i < pages(); i++) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', `Go to position ${i + 1}`);
+        b.addEventListener('click', () => sig.scrollTo({ left: i * step(sig), behavior: 'smooth' }));
+        pager.appendChild(b);
+      }
+      markPager();
+    };
+    const markPager = () => {
+      const i = Math.round(sig.scrollLeft / step(sig));
+      [...pager.children].forEach((b, n) => b.setAttribute('aria-current', String(n === i)));
+    };
+    sig.addEventListener('scroll', markPager, { passive: true });
+    sig.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') sig.scrollBy({ left: step(sig), behavior: 'smooth' });
+      if (e.key === 'ArrowLeft') sig.scrollBy({ left: -step(sig), behavior: 'smooth' });
+    });
+    buildPager();
+    window.addEventListener('resize', buildPager);
+  }
 
   // collections: the rail moves by drag, swipe, trackpad and keyboard (no arrow buttons)
   const col = $('#colRail');
@@ -157,6 +160,4 @@
     if (e.key === 'ArrowRight') col.scrollBy({ left: step(col), behavior: 'smooth' });
     if (e.key === 'ArrowLeft') col.scrollBy({ left: -step(col), behavior: 'smooth' });
   });
-
-  window.addEventListener('resize', () => { buildPager(); });
 })();

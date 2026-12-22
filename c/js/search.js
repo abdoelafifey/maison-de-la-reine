@@ -3,16 +3,16 @@
   const btns = [...document.querySelectorAll('[aria-controls="sr"]')];
   if (!btns.length) return;
   const P = [
-    ['The Ruby Drop', 'Earrings', 'rubies diamonds', 'Her Jewellery', 'ruby-drop'],
-    ['The Fan Drops', 'Earrings', 'pink sapphires diamonds pearls', 'Her Symbols', 'fan-drops'],
+    ['The Emerald Drops', 'Earrings', 'green clear stones', 'Her Jewellery', 'ruby-drop'],
+    ['The Leaf Earrings', 'Earrings', 'clear stones leaf', 'Her Symbols', 'fan-drops'],
     ['The Sapphire Clusters', 'Earrings', 'sapphires diamonds', 'Her Power Stones', 'earrings-sapphire-clusters'],
-    ['The Emerald Pendant', 'Necklaces', 'emerald diamond pendant', 'Her Jewellery', 'emerald-pendant'],
+    ['The Emerald Necklace', 'Necklaces', 'green clear stones', 'Her Jewellery', 'emerald-pendant'],
     ['The Ruby Rivière', 'Necklaces', 'rubies diamonds riviere', 'Her Legacy', 'necklace-ruby-riviere'],
     ['The Laurel Collar', 'Necklaces', 'diamonds laurel', 'Her Symbols', 'necklace-laurel-collar'],
-    ['The Sovereign Ring', 'Rings', 'sapphire diamonds', 'Her Power Stones', 'sovereign-ring'],
-    ['The Emerald Ring', 'Rings', 'emerald diamonds', 'Her Power Stones', 'emerald-ring'],
+    ['The Sovereign Ring', 'Rings', 'red clear stones', 'Her Power Stones', 'sovereign-ring'],
+    ['The Emerald Ring', 'Rings', 'green clear stones', 'Her Power Stones', 'emerald-ring'],
     ['The Ruby Bombé', 'Rings', 'rubies diamonds cocktail bombe', 'Her Power Stones', 'ring-ruby-bombe'],
-    ['The Ruby Cuff', 'Bracelets', 'rubies diamonds cuff', 'Her Legacy', 'ruby-cuff'],
+    ['The Ruby Cuff', 'Bracelets', 'red clear stones gold', 'Her Legacy', 'ruby-cuff'],
     ['The Emerald Line', 'Bracelets', 'emeralds diamonds', 'Her Legacy', 'bracelet-emerald-line'],
     ['The Laurel Bangle', 'Bracelets', 'diamonds laurel bangle', 'Her Symbols', 'bracelet-laurel-bangle'],
     ['The Regent Tiara', 'Tiaras', 'ruby diamonds pearls crown', 'Her Crown', 'regent-tiara'],
@@ -26,8 +26,16 @@
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const single = (c) => c.replace(/s$/, '');
-  const stoneOf = (p) => { const w = p.words.split(' ')[0]; return STONE[w] || ''; };
-  const tile = (p) => `<li><a class="srp" href="#creations" data-sr-go><span class="srp__img"><img src="images/png/${p.img}.png" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
+  const realPhotos = {
+    'sovereign-ring': 'Red and clear stones',
+    'ruby-cuff': 'Red and clear stones',
+    'emerald-pendant': 'Green and clear stones',
+    'emerald-ring': 'Green and clear stones',
+    'fan-drops': 'Clear stones',
+    'ruby-drop': 'Green and clear stones',
+  };
+  const stoneOf = (p) => { if (Object.hasOwn(realPhotos, p.img)) return realPhotos[p.img]; const w = p.words.split(' ')[0]; return STONE[w] || ''; };
+  const tile = (p) => `<li><a class="srp" href="#creations" data-sr-go><span class="srp__img"><img src="${Object.hasOwn(realPhotos, p.img) ? 'images/product-' + p.img + '.webp' : 'images/png/' + p.img + '.png'}" alt="" loading="lazy"></span><span class="srp__n">${esc(p.name.replace(/^The /, ''))}</span><span class="srp__m">${esc(single(p.cat))}${stoneOf(p) ? ', ' + esc(stoneOf(p)) : ''}</span></a></li>`;
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
   const pick = ['ruby-drop', 'sovereign-ring', 'regent-tiara', 'necklace-ruby-riviere'].map((k) => P.find((p) => p.img === k));
 
