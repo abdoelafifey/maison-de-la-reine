@@ -1,0 +1,86 @@
+/* Version A: collection pages. The way the great houses open a collection: the name set quietly
+   on white, one line, then the creations straight away, edge to edge, in the home page's cards.
+   Nothing on these pages starts hidden or waits for a script to be seen. */
+
+/* ---------- opening: the name, one line, the count ---------- */
+.ch{display:flex;flex-direction:column;align-items:center;gap:20px;padding:calc(96px + clamp(56px,6vw,88px)) var(--gut) clamp(48px,5vw,72px);text-align:center;color:var(--ink)}
+.ch__crumb{display:flex;align-items:center;gap:14px;font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.ch__crumb a{transition:color .3s}
+.ch__crumb a:hover{color:var(--ink)}
+.ch__crumb span{width:18px;height:1px;background:currentColor;opacity:.6}
+.ch__t{margin-top:8px;font:400 clamp(44px,5vw,76px)/1.04 var(--title);letter-spacing:-.005em;color:var(--ink)}
+.ch__sub{max-width:500px;font:400 16px/27px var(--text);color:var(--mute);text-wrap:balance}
+.ch__n{margin-top:8px;font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
+
+/* ---------- the creations: the home page's cards, edge to edge ---------- */
+.cc{padding:0}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0;padding:0;list-style:none}
+.cg__i{min-width:0}
+.cg .card{display:block;width:100%;height:540px}
+.cg .card:hover .card__img{transform:none}
+
+/* the collection's photograph closes the grid, so the last row is always full */
+.ce{position:relative;grid-column:span var(--s4);min-height:540px;overflow:hidden;background:var(--wine-deep);color:var(--ivory)}
+.ce__img,.ce__shade{position:absolute;inset:0;width:100%;height:100%}
+.ce__img{object-fit:cover;transition:transform 1.6s var(--ease)}
+.ce__shade{background:linear-gradient(180deg,rgba(24,1,4,0) 45%,rgba(24,1,4,.62) 100%)}
+.ce__copy{position:absolute;left:clamp(24px,3vw,48px);right:clamp(24px,3vw,48px);bottom:clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:14px;max-width:520px}
+.ce__k{font:400 11px/14px var(--text);letter-spacing:.2em;text-transform:uppercase;opacity:.88}
+.ce__t{font:400 clamp(24px,2.2vw,34px)/1.2 var(--title);text-wrap:balance}
+@media (hover:hover) and (pointer:fine){.ce:hover .ce__img{transform:scale(1.03)}}
+
+/* ---------- the house's words, and the appointment ---------- */
+.cx{display:flex;flex-direction:column;align-items:center;gap:24px;padding:var(--sec-y) var(--gut);text-align:center}
+.cx .eyebrow{margin:0;font-weight:400;font-size:11px;line-height:14px;letter-spacing:.2em}
+.cx__t{max-width:760px;font:400 clamp(28px,2.6vw,38px)/1.3 var(--title);color:var(--ink);text-wrap:balance}
+.cx__p{max-width:520px;font:400 16px/27px var(--text);color:var(--mute);text-wrap:balance}
+.cx__links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 40px;margin-top:8px}
+.link--quiet{color:var(--ink)}
+
+/* ---------- next collection ---------- */
+.cn{position:relative;display:flex;align-items:center;justify-content:center;min-height:max(60svh,440px);padding:96px var(--gut);color:var(--ivory);background:var(--wine-deep);overflow:hidden;text-align:center}
+.cn__img,.cn__shade{position:absolute;inset:0;width:100%;height:100%}
+.cn__img{object-fit:cover;transition:transform 1.6s var(--ease)}
+.cn__shade{background:rgba(24,1,4,.48);transition:background-color .8s}
+.cn__copy{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.cn__k{font:400 12px/16px var(--text);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.cn__t{font:400 clamp(44px,5.4vw,84px)/1.04 var(--title)}
+.cn__l{margin-top:10px;padding:10px 0 6px;font:400 12px/14px var(--text);letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .cn:hover .cn__img{transform:scale(1.03)}
+  .cn:hover .cn__shade{background:rgba(24,1,4,.56)}
+  .cn:hover .cn__l{background-size:30% 1px}
+}
+
+/* ---------- arrival: a short CSS fade, it plays with or without scripts ---------- */
+@keyframes c-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ch>*{animation:c-in 1.1s var(--ease) both}
+.ch__crumb{animation-delay:.1s}.ch__t{animation-delay:.2s}.ch__sub{animation-delay:.32s}.ch__n{animation-delay:.42s}
+.cg>li{animation:c-in 1.1s var(--ease) both}
+.cg>li:nth-child(1){animation-delay:.45s}.cg>li:nth-child(2){animation-delay:.53s}.cg>li:nth-child(3){animation-delay:.61s}
+.cg>li:nth-child(4){animation-delay:.69s}.cg>li:nth-child(n+5){animation-delay:.77s}
+@media (prefers-reduced-motion:reduce){.ch>*,.cg>li{animation:none}}
+
+/* ---------- sizes ---------- */
+@media (max-width:1100px){
+  .cg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ce{grid-column:span var(--s3)}
+}
+@media (max-width:720px){
+  .ch{gap:16px;padding-top:calc(64px + 48px);padding-bottom:40px}
+  .ch__t{font-size:clamp(40px,11vw,52px)}
+  .ch__sub{font-size:15px;line-height:25px}
+  .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ce{grid-column:span var(--s2);min-height:420px}
+  .cg .card{height:420px}
+  .cg .card__media{top:12px;height:236px}
+  .cg .card__media .card__img{padding:6px 12px}
+  .cg .card__sl--ph{padding:0 12px}
+  .cg .card__dots{top:252px}
+  .cg .card__text{top:288px;left:14px;right:14px;gap:6px}
+  .cg .card__name{font-size:16px;line-height:21px}
+  .cg .card__meta{font-size:12px;line-height:17px}
+  .cx__t{font-size:26px}
+  .cn{min-height:400px}
+}
+.ch__cover{display:block;width:min(100%,420px);height:clamp(150px,24vw,285px);object-fit:contain}
